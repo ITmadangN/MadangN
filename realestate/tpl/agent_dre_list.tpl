@@ -132,15 +132,33 @@
 				    </div><!-- Top Contents-->  
                                   </div>
 <!-- IF START 'INTRODUCTION' -->
+                                <!--
 				<div class="block-content border mb-2 mt-n1">
                                    <div class="child-cols-12 p-2">
 
 				   {{T_SELF_INTRODUCTION}}
 
 				   </div>
-               </div><!--자기소개 end-->    
-                   
-<!-- IF END 'INTRODUCTION' -->           
+               </div>
+-->
+<!--자기소개 end-->
+<!-- IF END 'INTRODUCTION' -->
+                                <div class="block-content border mb-2 mt-n1">
+                                    <div class="child-cols-12 p-2">
+                                        <!-- 6줄 제한 영역 -->
+                                        <div id="agentIntroText" class="intro-clamp">
+                                            {{T_SELF_INTRODUCTION}}
+                                        </div>
+
+                                        <!-- 더보기 / 접기 버튼 영역 -->
+                                        <div id="introToggleWrap" class="text-right mt-2">
+                                            <button type="button" id="introToggleBtn" class="btn btn-sm btn-outline-secondary" onclick="toggleIntro()">
+                                                더보기 ▼
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div><!--자기소개 end-->
+
 
 				 <!-- IF START 'T_WRITE' -->
                        <div class="tds2" style="margin-top:-2rem; margin-bottom:0.5rem;"><a href="agent_realestate_write.php" class="btn btn-primary2 btn-sm">매물등록</a> <a href="/advertisement/ad_03_update.php" class="btn btn-primary btn-sm">에이전트 정보 수정</a> </div>
@@ -188,6 +206,49 @@
 <script defer src="/js/file.js"></script>
 <script defer src="/js/iibiz_common.js"></script>
 
+<style>
+    /* 기본 6줄 제한 */
+    .intro-clamp {
+        display: -webkit-box;
+        -webkit-line-clamp: 4; /* 처음에 보여줄 줄 수 */
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        word-break: break-word;
+    }
+
+    /* 버튼 클릭 시 전체 펼침 */
+    .intro-clamp.expanded {
+        display: block;
+        -webkit-line-clamp: unset;
+        overflow: visible;
+    }
+</style>
+
+<script>
+    // 펼치기 / 접기 토글
+    function toggleIntro() {
+        var introText = document.getElementById('agentIntroText');
+        var toggleBtn = document.getElementById('introToggleBtn');
+
+        if (introText.classList.contains('expanded')) {
+            introText.classList.remove('expanded');
+            toggleBtn.innerHTML = '더보기 ▼';
+        } else {
+            introText.classList.add('expanded');
+            toggleBtn.innerHTML = '접기 ▲';
+        }
+    }
+
+    // 페이지 로드 시 글이 6줄 이하로 짧으면 버튼 자동 숨김
+    document.addEventListener("DOMContentLoaded", function() {
+        var introText = document.getElementById('agentIntroText');
+        var toggleWrap = document.getElementById('introToggleWrap');
+
+        if (introText && introText.scrollHeight <= introText.clientHeight + 2) {
+            toggleWrap.style.display = 'none';
+        }
+    });
+</script>
 
 <!-- INCLUDE FILE '../include/footer.php' -->
 
