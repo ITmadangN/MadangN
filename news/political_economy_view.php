@@ -57,27 +57,30 @@ unset($row);
      
       $array_img[$i]['img_url'] = $row->img_url;
       $array_img[$i]['can_use'] = $row->can_use;
-      
+      $img_index = $row->img_index;
+
       if($row->can_use == 1) {
 
           if($p_is_manual_input == 'Y') {
 
-              $img = $define_val->IMG_PROTECT . "?c=news&cc=news&d=img".($i+1)."&s=" . $id;
+//              $img = $define_val->IMG_PROTECT . "?c=news&cc=news&d=img".($i+1)."&s=" . $id;
+              $img = $define_val->IMG_PROTECT . "?c=news&cc=news&d=img".($img_index)."&s=" . $id;
 
               $temp_img = "<div class=\"mt-1 mb-1\" style=\"text-align:center;\">
                       <img src=\"".$img."\" data-src=\"".$img."\" alt=\"#\" data-uc-img=\"loading: lazy\">
                       </div>
                       ";
-
+              $p_content = str_replace('__IMG'.($img_index).'__' , $temp_img , $p_content);
           }
           else {
               $temp_img = "<div class=\"mt-1 mb-1\" style=\"text-align:center;\">
                       <img src=\"" . $row->img_url . "\" data-src=\"" . $row->img_url . "\" alt=\"#\" data-uc-img=\"loading: lazy\">
                       </div>
           ";
+              $p_content = str_replace('__IMG'.($i+1).'__' , $temp_img , $p_content);
           }
           
-           $p_content = str_replace('__IMG'.($i+1).'__' , $temp_img , $p_content);
+//           $p_content = str_replace('__IMG'.($i+1).'__' , $temp_img , $p_content);
                     
       }
       else {
