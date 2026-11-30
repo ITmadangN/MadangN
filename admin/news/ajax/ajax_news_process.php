@@ -257,6 +257,8 @@ if($ac == "news_delete") {
     FILE_DELETE("admin","news_files", "news", $id, "img1");
     FILE_DELETE("admin","news_files", "news", $id, "img2");
     FILE_DELETE("admin","news_files", "news", $id, "img3");
+    FILE_DELETE("admin","news_files", "news", $id, "img4");
+    FILE_DELETE("admin","news_files", "news", $id, "img5");
 
     $result_data = [
         "status" => "success",
