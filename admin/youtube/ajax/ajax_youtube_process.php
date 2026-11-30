@@ -156,6 +156,7 @@ if($ac == "page_madangn_youtube_list") {
         "s_channel_id" => $_GET['s_channel_id'] ?? "",
         "s_category_1" => $_GET['s_category_1'] ?? "",
         "s_category_2" => $_GET['s_category_2'] ?? "",
+        "s_kind" => $_GET['s_kind'] ?? "",
         "s_keyword" => $_GET['s_keyword'] ?? "",
         "page_set" =>  $_GET['s_cnt'] ? (int)$_GET['s_cnt']: 10,
         "block_set" => 10

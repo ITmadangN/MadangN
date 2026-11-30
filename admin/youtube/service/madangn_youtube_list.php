@@ -36,6 +36,8 @@ class madangn_youtube_list
     private string $q_category_1 = "";
     private string $q_category_2 = "";
 
+    private string $q_kind = "";
+
     public string $navigation_text = "";
 
 
@@ -48,6 +50,7 @@ class madangn_youtube_list
         $this->s_channel_id = $fn_params['s_channel_id'];
         $this->s_category_1 = $fn_params['s_category_1'];
         $this->s_category_2 = $fn_params['s_category_2'];
+        $this->s_kind = $fn_params['s_kind'];
         $this->s_keyword = $fn_params['s_keyword'];
         $this->page_set = $fn_params['page_set'];
         $this->block_set = $fn_params['block_set'];
@@ -71,6 +74,22 @@ class madangn_youtube_list
 
             $this->q_category_2 = "AND A.category_2 = '{$this->s_category_2}'";
         }
+//        saveLog("kind : ",$this->s_kind);
+        if($this->s_kind != "") {
+
+            $column = "A.home_pick";
+
+            switch($this->s_kind) {
+
+                case "home": $column = "A.home_pick"; break;
+                case "editor": $column = "A.editors_pick"; break;
+            }
+
+            $this->q_kind = "AND $column = 'Y'";
+
+        }
+
+
 
         if($this->s_keyword != "") {
 
@@ -84,7 +103,7 @@ class madangn_youtube_list
 
     private function init() {
 
-        $count_sql = "SELECT count(*) as cnt from youtube_featured_videos A left join youtube_channel_featured_videos B on A.youtube_channel_featured_videos_id = B.youtube_channel_featured_videos_id where A.youtube_featured_videos_id > 0 {$this->q_is_active}  {$this->q_channel_id} {$this->q_category_1} {$this->q_category_2} {$this->q_keyword}";
+        $count_sql = "SELECT count(*) as cnt from youtube_featured_videos A left join youtube_channel_featured_videos B on A.youtube_channel_featured_videos_id = B.youtube_channel_featured_videos_id where A.youtube_featured_videos_id > 0 {$this->q_is_active}  {$this->q_channel_id} {$this->q_category_1} {$this->q_category_2} {$this->q_kind} {$this->q_keyword}";
 
         $pagination = new Pagination(
             $this->db,
@@ -101,13 +120,13 @@ class madangn_youtube_list
         $row_sql = "SELECT A.*, B.default_image, B.channel_id, B.history_title FROM youtube_featured_videos A
                         left join youtube_channel_featured_videos B
                         on A.youtube_channel_featured_videos_id =  B.youtube_channel_featured_videos_id
-                        where A.youtube_featured_videos_id > 0 {$this->q_is_active}  {$this->q_channel_id} {$this->q_category_1} {$this->q_category_2} {$this->q_keyword}";
+                        where A.youtube_featured_videos_id > 0 {$this->q_is_active}  {$this->q_channel_id} {$this->q_category_1} {$this->q_category_2}  {$this->q_kind} {$this->q_keyword}";
 
 
         $row_sql .= " Limit ".$pagination->limit_regno.", ".$pagination->page_set;
 
         $this->db->query($row_sql);
-
+//        saveLog("youtube : ",$row_sql);
         $this->make_data();
 
         $this->navigation_text = "총 (".number_format($pagination->getTotal(),0).")개 [전체 :".number_format($this->page,0)."/".number_format($pagination->getTotalPage(),0)."] 페이지";

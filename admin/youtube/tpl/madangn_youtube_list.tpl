@@ -31,10 +31,15 @@
                                                 {{S_SELECT_CATEGORY_2}}
                                             </select>
                                         </div>
+                                        <div class="me-2">
+                                            <select class="form-control select-style-1" name="s_kind" id="s_kind">
+                                                {{S_SELECT_YOUTUBE_KIND}}
+                                            </select>
+                                        </div>
                                         <div class="col-12 col-lg-auto ps-lg-1">
                                             <div class="search search-style-1 search-style-1-lg mx-lg-auto">
                                                 <div class="input-group">
-                                                    <input type="text" class="search-term form-control" name="s_keyword" id="s_keyword" placeholder="검색 키워드를 입려하세요"  onkeydown="return event.keyCode !== 13;">
+                                                    <input type="text" class="search-term form-control" name="s_keyword" id="s_keyword" placeholder="검색 키워드를 입력하세요"  onkeydown="return event.keyCode !== 13;">
                                                     <button class="btn btn-default" type="button"  onclick="GO_PAGE(1)"><i class="bx bx-search"></i></button>
                                                 </div>
                                             </div>

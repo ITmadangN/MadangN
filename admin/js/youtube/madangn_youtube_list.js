@@ -19,6 +19,7 @@ function GET_PAGE() {
             s_channel_id : $("#s_channel_id").val(),
             s_category_1 : $("#s_category_1").val(),
             s_category_2 : $("#s_category_2").val(),
+            s_kind : $("#s_kind").val(),
             s_keyword : $("#s_keyword").val(),
             s_cnt : $("#s_cnt").val()
         },

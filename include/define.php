@@ -61,6 +61,7 @@ class define_val {
                                                     'rogg' => array('','전체','styb','Save This Yellow Bus','rogg','ROGG 아이티 선교기')
                                                  );
 
+    public array $DEFINE_youtube_kind       = array('','전체','home','상단 Pick','editor','Editor Pick');
 
 
 /*public array  $DEFINE_youtube_category2_madangntv     = array('','전체','miburi','미부리','nowusa','지금미국','cafe','미국지식카페','people','보통이 아닌 사람들','heart','마음이 왜이래','mshorts','마당앤쇼츠');
