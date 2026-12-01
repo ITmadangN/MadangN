@@ -66,6 +66,7 @@ $tpl->setVar("S_SELECT_CATEGORY_1",ARRAY_ARRAY_RETURN($define_val->DEFINE_youtub
 // $tpl->setVar("S_SELECT_CATEGORY_2",ARRAY_ARRAY_RETURN($define_val->DEFINE_blank,-1,$s_category_2,'중분류'));
 $tpl->setVar("S_SELECT_CATEGORY_2",ARRAY_ARRAY_RETURN($define_val->DEFINE_youtube_category2[$s_category_1],0,$s_category_2));
 $tpl->setVar("S_SELECT_YOUTUBE_KIND",ARRAY_ARRAY_RETURN($define_val->DEFINE_youtube_kind,0,$s_kind));
+$tpl->setVar("S_KEYWORD",$s_keyword);
 $tpl->setVar("S_SELECT_CNT",ARRAY_ARRAY_RETURN($define_val->DEFINE_list_count,0,$s_cnt));
 
 $tpl->setVar("G_PAGE", $g_page);

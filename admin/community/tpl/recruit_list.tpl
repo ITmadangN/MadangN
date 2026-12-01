@@ -47,7 +47,7 @@
                                                       <div class="col-12 col-lg-auto ps-lg-1">
                                                            <div class="search search-style-1 search-style-1-lg mx-lg-auto">
                                                                <div class="input-group">
-                                                                <input type="text" class="search-term form-control" name="s_keyword" id="s_keyword" placeholder="검색 키워드를 입려하세요" onkeydown="return event.keyCode !== 13;">
+                                                                <input type="text" class="search-term form-control" name="s_keyword" id="s_keyword" value="{{S_KEYWORD}}" placeholder="검색 키워드를 입려하세요" onkeydown="return event.keyCode !== 13;">
                                                                <button type="button" class="btn btn-default" onclick="GO_PAGE(1)"><i
                                                                 class="bx bx-search"></i></button>
                                                               </div>
@@ -121,11 +121,15 @@
                             </div>
                         </div>
                     </div>
+<script>
 
-                         <script src="../vendor/jquery/jquery.js"></script>
-                         <script src="../js/community/recruit_list.js"></script>
-                         <script src="../js/youtube/iibiz_common.js"></script>
-        <script src="/js/js.cookie.min.js"></script>
-        <script src="/js/multi_select.js" ></script>
-        <script src="/js/libs/jquery.mask.js"></script>
-                         <!-- INCLUDE FILE '../include/footer.php' -->
+   var g_page = {{G_PAGE}};
+
+</script>
+<script src="../vendor/jquery/jquery.js"></script>
+<script src="../js/community/recruit_list.js"></script>
+<script src="../js/youtube/iibiz_common.js"></script>
+<script src="/js/js.cookie.min.js"></script>
+<script src="/js/multi_select.js" ></script>
+<script src="/js/libs/jquery.mask.js"></script>
+<!-- INCLUDE FILE '../include/footer.php' -->
