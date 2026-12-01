@@ -24,15 +24,37 @@ $stitle="구인구직 관리";
 $ytitle = "";
 $page = "";
 
-$g_page = $_COOKIE['a_page'] ?? 1;
-$s_is_active = $_COOKIE['a_s_is_active'] ?? '';
-$s_is_modify_yn = $_COOKIE['a_s_is_modify_yn'] ?? '';
-$s_advertising_level = $_COOKIE['a_s_advertising_level'] ?? '';
-$s_state_code = $_COOKIE['a_s_state_code'] ?? '';
-$s_city_name = $_COOKIE['a_s_city_name'] ?? '';
-$s_kind = $_COOKIE['a_s_kind'] ?? '';
-$s_keyword = $_COOKIE['a_s_keyword'] ?? '';
-$s_cnt = $_COOKIE['a_s_cnt'] ?? 10;
+// 1. 마지막으로 머물렀던 페이지 확인 (현재 페이지와 다르면 다른 메뉴에서 처음 들어온 것)
+$is_first_visit = (($_COOKIE['a_last_page'] ?? '') !== $_SERVER['PHP_SELF']);
+if ($is_first_visit) {
+    // 다른 화면에서 처음 진입했을 때 기본값으로 초기화
+    $g_page       = 1;
+    $s_is_active  = '';
+    $s_is_modify_yn = '';
+    $s_advertising_level = '';
+    $s_state_code = '';
+    $s_city_name='';
+    $s_kind       = '';
+    $s_keyword    = '';
+    $s_cnt        = 10;
+
+    // 브라우저에 남아있는 기존 쿠키도 초기화 및 현재 페이지 기록
+    $cookies = ['a_page', 'a_s_is_active', 'a_s_is_modify_yn', 'a_s_advertising_level', 'a_s_state_code','a_s_city_name', 'a_s_kind', 'a_s_keyword', 'a_s_cnt'];
+    foreach ($cookies as $name) {
+        setcookie($name, '', time() - 3600, '/admin/community');
+    }
+    setcookie('a_last_page', $_SERVER['PHP_SELF'], time() + 86400, '/admin/community');
+} else {
+    $g_page = $_COOKIE['a_page'] ?? 1;
+    $s_is_active = $_COOKIE['a_s_is_active'] ?? '';
+    $s_is_modify_yn = $_COOKIE['a_s_is_modify_yn'] ?? '';
+    $s_advertising_level = $_COOKIE['a_s_advertising_level'] ?? '';
+    $s_state_code = $_COOKIE['a_s_state_code'] ?? '';
+    $s_city_name = $_COOKIE['a_s_city_name'] ?? '';
+    $s_kind = $_COOKIE['a_s_kind'] ?? '';
+    $s_keyword = $_COOKIE['a_s_keyword'] ?? '';
+    $s_cnt = $_COOKIE['a_s_cnt'] ?? 10;
+}
 
 $tpl = new BearTemplate("./tpl");
 $tpl->setFile("main", "recruit_list.tpl");

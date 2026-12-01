@@ -1,4 +1,4 @@
-let g_page = 1;
+// let g_page = 1;
 
 function GO_PAGE(page) {
     g_page = page;
@@ -6,6 +6,20 @@ function GO_PAGE(page) {
 }
 
 function GET_PAGE() {
+
+
+    Cookies.set('a_page', g_page, { expires: 1 });
+
+    Cookies.set('a_s_is_active', $("#s_is_active").val(), { expires: 1 });
+    Cookies.set('a_s_is_modify_yn', $("#s_is_modify_yn").val(), { expires: 1 });
+    Cookies.set('a_s_is_approved', $("#s_is_approved").val(), { expires: 1 });
+    Cookies.set('a_s_state_code', $("#s_state_code").val(), { expires: 1 });
+    Cookies.set('a_s_city_name', $("#s_city_name").val(), { expires: 1 });
+    Cookies.set('a_s_has_active_advertisement', $("#s_has_active_advertisement").val(), { expires: 1 });
+    Cookies.set('a_s_kind', $("#s_kind").val(), { expires: 1 });
+    Cookies.set('a_s_keyword', $("#s_keyword").val(), { expires: 1 });
+    Cookies.set('a_s_cnt', $("#s_cnt").val(), { expires: 1 });
+
     $.ajax({
         url: '/admin/community/ajax/ajax_recruit_pay_process.php',
         type: 'GET',
@@ -67,5 +81,6 @@ function GET_CITY_NAME() {
 }
 
 $(document).ready(function() {
-    GO_PAGE(1);
+    // GO_PAGE(1);
+    GO_PAGE(g_page);
 });
