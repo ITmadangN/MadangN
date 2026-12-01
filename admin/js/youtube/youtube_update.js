@@ -39,6 +39,15 @@ function showResponse(responseText, statusText, xhr, $form)  {
 
     if(statusText === "success") {
         alert('업데이트가 정상적으로 수행되었습니다.');
+
+        var ac = $('#formp input[name="ac"]').val();
+
+        if (ac === 'madangn_update_movie') {
+            location.href = "/admin/youtube/madangn_youtube_list.php";
+        } else {
+            location.href = "/admin/youtube/youtube_list.php";
+        }
+
     }
     else {
         alert('업데이트에 오류가 발생했습니다.');

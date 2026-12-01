@@ -1,4 +1,4 @@
-let g_page = 1;
+
 
 function GO_PAGE(page) {
 
@@ -7,6 +7,16 @@ function GO_PAGE(page) {
 
 }
 function GET_PAGE() {
+
+    Cookies.set('a_page', g_page, { expires: 1 });
+
+    Cookies.set('a_s_is_active', $("#s_is_active").val(), { expires: 1 });
+    Cookies.set('a_s_channel_id', $("#s_channel_id").val(), { expires: 1 });
+    Cookies.set('a_s_category_1', $("#s_category_1").val(), { expires: 1 });
+    Cookies.set('a_s_category_2', $("#s_category_2").val(), { expires: 1 });
+    Cookies.set('a_s_kind', $("#s_kind").val(), { expires: 1 });
+    Cookies.set('a_s_keyword', $("#s_keyword").val(), { expires: 1 });
+    Cookies.set('a_s_cnt', $("#s_cnt").val(), { expires: 1 });
 
     $.ajax({
         url : '/admin/youtube/ajax/ajax_youtube_process.php',
@@ -61,5 +71,6 @@ function GET_PAGE() {
 
 
 $(document).ready(function() {
-    GO_PAGE(1);
+    // GO_PAGE(1);
+    GO_PAGE(g_page);
 });

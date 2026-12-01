@@ -114,7 +114,7 @@ if($ac == "madangn_update_movie") {
 }
 
 if($ac == "page_youtube_list") {
-
+//    saveLog("A : ",$ac);
     $fn_params = array(
         "page" => $_GET['page'] ?? 1,
         "s_is_active" => $_GET['s_is_active'] ?? "",
