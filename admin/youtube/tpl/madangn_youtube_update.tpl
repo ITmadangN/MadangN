@@ -106,7 +106,7 @@
 
 	<div class="row mt-2">
 		<div class="col-12 col-md-auto">
-			<a href="youtube_list.php" class="cancel-button btn btn-light btn-px-4 py-3 border font-weight-semibold text-color-dark text-3">목록</a>
+			<a href="madangn_youtube_list.php" class="cancel-button btn btn-light btn-px-4 py-3 border font-weight-semibold text-color-dark text-3">목록</a>
 		</div>
 
 
