@@ -107,6 +107,12 @@
         </div>
     </div>
 
+<script>
+
+        var g_page = {{G_PAGE}};
+
+ </script>
+
     <script src="../vendor/jquery/jquery.js"></script>
     <script src="../js/youtube/madangn_youtube_list.js"></script>
     <script src="../js/youtube/iibiz_common.js"></script>
