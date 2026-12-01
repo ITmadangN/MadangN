@@ -1,4 +1,4 @@
-let g_page = 1;
+// let g_page = 1;
 
 function GO_PAGE(page) {
     // console.log ("a");
@@ -11,6 +11,17 @@ function GET_PAGE() {
     // console.log ("a");
     // console.log ("s_listing_type "+ $("#s_listing_type").val());
     // console.log ("s_state_code "+ $("#s_state_code").val());
+
+    Cookies.set('a_page', g_page, { expires: 1 });
+
+    Cookies.set('a_s_is_active', $("#s_is_active").val(), { expires: 1 });
+    Cookies.set('a_s_listing_type', $("#s_listing_type").val(), { expires: 1 });
+    Cookies.set('a_s_state_code', $("#s_state_code").val(), { expires: 1 });
+    Cookies.set('a_s_city_name', $("#s_city_name").val(), { expires: 1 });
+    Cookies.set('a_s_kind', $("#s_kind").val(), { expires: 1 });
+    Cookies.set('a_s_keyword', $("#s_keyword").val(), { expires: 1 });
+    Cookies.set('a_s_cnt', $("#s_cnt").val(), { expires: 1 });
+
     $.ajax({
         url : '/admin/community/ajax/ajax_market_process.php',
         type : 'GET',
