@@ -82,6 +82,8 @@ function GET_CITY_NAME() {
 
     if(s_state_code == '-1') return;
 
+    Cookies.set('a_s_state_code', $("#s_state_code").val(), { expires: 1 });
+
     $.ajax({
         url : '/admin/community/ajax/ajax_common_process.php',
         type : 'GET',

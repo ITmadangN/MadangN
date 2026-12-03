@@ -26,6 +26,8 @@ $page = "";
 
 // 1. 마지막으로 머물렀던 페이지 확인 (현재 페이지와 다르면 다른 메뉴에서 처음 들어온 것)
 $is_first_visit = (($_COOKIE['a_last_page'] ?? '') !== $_SERVER['PHP_SELF']);
+//saveLog("a_last_page : ",($_COOKIE['a_last_page'] ?? ''));
+//saveLog("PHP_SELF : ",$_SERVER['PHP_SELF']);
 if ($is_first_visit) {
     // 다른 화면에서 처음 진입했을 때 기본값으로 초기화
     $g_page       = 1;
@@ -55,7 +57,7 @@ if ($is_first_visit) {
     $s_keyword = $_COOKIE['a_s_keyword'] ?? '';
     $s_cnt = $_COOKIE['a_s_cnt'] ?? 10;
 }
-
+//saveLog("state_code : ",$s_state_code);
 $tpl = new BearTemplate("./tpl");
 $tpl->setFile("main", "recruit_list.tpl");
 
