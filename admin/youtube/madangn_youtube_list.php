@@ -52,7 +52,7 @@ if ($is_first_visit) {
     $s_kind = $_COOKIE['a_s_kind'] ?? '';
     $s_keyword = $_COOKIE['a_s_keyword'] ?? '';
     $s_cnt = $_COOKIE['a_s_cnt'] ?? 10;
-    saveLog("page1 : ",$g_page);
+//    saveLog("page1 : ",$g_page);
 }
 //echo $g_page;
 /*
@@ -88,11 +88,16 @@ $tpl->setVar("S_SELECT_CHANNEL_ID",ARRAY_ARRAY_RETURN($define_val->DEFINE_youtub
 $tpl->setVar("S_SELECT_CATEGORY_1",ARRAY_ARRAY_RETURN($define_val->DEFINE_youtube_category1,-1,$s_category_1,"대분류"));
 // $tpl->setVar("S_SELECT_CATEGORY_2",ARRAY_ARRAY_RETURN($define_val->DEFINE_blank,-1,$s_category_2,'중분류'));
 //$tpl->setVar("S_SELECT_CATEGORY_2",ARRAY_ARRAY_RETURN($define_val->DEFINE_youtube_category2[$s_category_1],0,$s_category_2));
-$tpl->setVar("S_SELECT_CATEGORY_2", ARRAY_ARRAY_RETURN($define_val->DEFINE_youtube_category2[$s_category_1] ?? [], 0, $s_category_2));
+//$tpl->setVar("S_SELECT_CATEGORY_2", ARRAY_ARRAY_RETURN($define_val->DEFINE_youtube_category2[$s_category_1] ?? [], 0, $s_category_2));
+if($s_category_1 != "") $tpl->setVar("S_SELECT_CATEGORY_2", ARRAY_ARRAY_RETURN($define_val->DEFINE_youtube_category2[$s_category_1] ?? [], 0, $s_category_2));
+else $tpl->setVar("S_SELECT_CATEGORY_2",ARRAY_ARRAY_RETURN($define_val->DEFINE_blank,-1,$s_category_2,'중분류'));
+
+//saveLog("s_category_1 : ",$s_category_1);
+
 $tpl->setVar("S_SELECT_YOUTUBE_KIND",ARRAY_ARRAY_RETURN($define_val->DEFINE_youtube_kind,0,$s_kind));
 $tpl->setVar("S_KEYWORD",$s_keyword);
 $tpl->setVar("S_SELECT_CNT",ARRAY_ARRAY_RETURN($define_val->DEFINE_list_count,0,$s_cnt));
-saveLog("page : ",$g_page);
+//saveLog("page : ",$g_page);
 $tpl->setVar("G_PAGE", $g_page);
 
 include("$DOCUMENT_ROOT/admin/include/common.php");

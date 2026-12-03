@@ -1,5 +1,7 @@
 function CHANGE_CATEGORY1(sp,id) {
 
+    Cookies.set('a_s_category_1', $("#"+id+"category_1").val());
+
     $.ajax({
         url : '/admin/youtube/ajax/ajax_youtube_process.php',
         type : 'GET',

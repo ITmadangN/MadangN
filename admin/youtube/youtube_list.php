@@ -68,7 +68,9 @@ $tpl->setFile("main", "youtube_list.tpl");
 $tpl->setVar("S_SELECT_S_IS_ACTIVE",ARRAY_ARRAY_RETURN($define_val->DEFINE_is_active,-1,$s_is_active,"Active 여부"));
 $tpl->setVar("S_SELECT_CHANNEL_ID",ARRAY_ARRAY_RETURN($define_val->DEFINE_youtube_channel,-1,$s_channel_id,"채널"));
 $tpl->setVar("S_SELECT_CATEGORY_1",ARRAY_ARRAY_RETURN($define_val->DEFINE_youtube_category1,-1,$s_category_1,"대분류"));
-$tpl->setVar("S_SELECT_CATEGORY_2", ARRAY_ARRAY_RETURN($define_val->DEFINE_youtube_category2[$s_category_1] ?? [], 0, $s_category_2));
+//$tpl->setVar("S_SELECT_CATEGORY_2", ARRAY_ARRAY_RETURN($define_val->DEFINE_youtube_category2[$s_category_1] ?? [], 0, $s_category_2));
+if($s_category_1 != "") $tpl->setVar("S_SELECT_CATEGORY_2", ARRAY_ARRAY_RETURN($define_val->DEFINE_youtube_category2[$s_category_1] ?? [], 0, $s_category_2));
+else $tpl->setVar("S_SELECT_CATEGORY_2",ARRAY_ARRAY_RETURN($define_val->DEFINE_blank,-1,$s_category_2,'중분류'));
 $tpl->setVar("S_SELECT_YOUTUBE_KIND",ARRAY_ARRAY_RETURN($define_val->DEFINE_youtube_kind,0,$s_kind));
 $tpl->setVar("S_SELECT_CNT",ARRAY_ARRAY_RETURN($define_val->DEFINE_list_count,0,$s_cnt));
 
