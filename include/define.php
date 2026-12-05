@@ -276,8 +276,9 @@ public array $DEFINE_vehicle_car_maker_eng = array(
 
     public array $DEFINE_validity_period = array('','전체','1','1개월','3','3개월','6','6개월');
 
-    public array $DEFINE_pay_kind = array('','전체', 'company_name','회사명','title','제목','user_id','사용자 id','contact_name','담당자','desired_start_date','광고 희망게시일','start_date','광고 게시일');
-    
+//    public array $DEFINE_pay_kind = array('','전체', 'company_name','회사명','title','제목','user_id','사용자 id','contact_name','담당자','desired_start_date','광고 희망게시일','start_date','광고 게시일');
+    public array $DEFINE_pay_kind = array('','전체', 'company_name','회사명','title','제목','user_id','사용자 id','contact_name','담당자');
+
     public array $DEFINE_dealer_pay_kind = array('','전체', 'company_name','회사명','user_id','사용자 id','contact_name','딜러명','desired_start_date','광고 희망게시일','start_date','광고 게시일');
     
     public array $DEFINE_agent_pay_kind = array('','전체','id','유저 ID', 'name','에이전트명','dre','DRE Lic#','desired_start_date','광고 희망게시일','start_date','광고 게시일');

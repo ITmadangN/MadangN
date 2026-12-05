@@ -609,23 +609,45 @@
     }
 
     document.addEventListener('DOMContentLoaded', function () {
-        // 1. 새 탭 여부 판별: 이 탭에서 수동으로 지역을 바꾼 적이 없는데 서버가 ?region= 없이 이전 값을 물고 있다면 기본값으로 리셋
+        // // 1. 새 탭 여부 판별: 이 탭에서 수동으로 지역을 바꾼 적이 없는데 서버가 ?region= 없이 이전 값을 물고 있다면 기본값으로 리셋
+        // var urlParams = new URLSearchParams(window.location.search);
+        // var hasRegionParam = urlParams.has('region');
+        // var tabManualRegion = sessionStorage.getItem('mn_tab_region_manual');
+        //
+        // if (hasRegionParam) {
+        //     sessionStorage.setItem('mn_tab_region_manual', urlParams.get('region'));
+        // } else if (!tabManualRegion && !sessionStorage.getItem('mn_tab_initialized')) {
+        //     // 새 탭 최초 진입 표시
+        //     sessionStorage.setItem('mn_tab_initialized', '1');
+        //     // 새 탭에서 뉴스/로컬 페이지로 바로 들어온 경우 기본 지역(state_code 또는 IP)으로 재설정
+        //     if (window.location.pathname.toLowerCase().indexOf('/news') === 0) {
+        //         window.location.replace(window.location.pathname + '?reset_region=1');
+        //         return;
+        //     }
+        // }
+// 1. 새 탭 여부 판별: 이 탭에서 수동으로 지역을 바꾼 적이 없는데 서버가 ?region= 없이 이전 값을 물고 있다면 기본값으로 리셋
         var urlParams = new URLSearchParams(window.location.search);
         var hasRegionParam = urlParams.has('region');
         var tabManualRegion = sessionStorage.getItem('mn_tab_region_manual');
 
         if (hasRegionParam) {
             sessionStorage.setItem('mn_tab_region_manual', urlParams.get('region'));
-        } else if (!tabManualRegion && !sessionStorage.getItem('mn_tab_initialized')) {
-            // 새 탭 최초 진입 표시
             sessionStorage.setItem('mn_tab_initialized', '1');
-            // 새 탭에서 뉴스/로컬 페이지로 바로 들어온 경우 기본 지역(state_code 또는 IP)으로 재설정
-            if (window.location.pathname.toLowerCase().indexOf('/news') === 0) {
-                window.location.replace(window.location.pathname + '?reset_region=1');
+        } else if (!tabManualRegion && !sessionStorage.getItem('mn_tab_initialized')) {
+            // 새 탭 최초 진입 표시 (메인 포함 모든 페이지 진입 시 기록)
+            sessionStorage.setItem('mn_tab_initialized', '1');
+
+            var pathLower = window.location.pathname.toLowerCase();
+            var isNewsSection = (pathLower.indexOf('/news') === 0);
+            var isViewPage = (pathLower.indexOf('_view.php') !== -1 || urlParams.has('news_id') || urlParams.has('id'));
+
+            // 뉴스 목록 페이지로 새 탭 바로 진입한 경우에만 기존 파라미터를 유지한 채 reset_region=1 추가
+            if (isNewsSection && !isViewPage && !urlParams.has('reset_region')) {
+                urlParams.set('reset_region', '1');
+                window.location.replace(window.location.pathname + '?' + urlParams.toString());
                 return;
             }
         }
-
         // 2. 상단 드롭다운 표시/숨김 동기화
         var wrap = document.getElementById('mnNewsRegionWrap');
         if (!wrap) return;

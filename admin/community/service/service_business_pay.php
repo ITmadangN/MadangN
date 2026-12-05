@@ -124,7 +124,7 @@ class business_pay_list
                     break;
             }
 
-            $temp = $this->s_keyword . "%";
+            $temp = "%".$this->s_keyword . "%";
             $this->q_keyword = "AND $column like '$temp'";
 
             if($this->s_kind == "") {
@@ -174,7 +174,7 @@ class business_pay_list
         $row_sql .= " Limit " . $pagination->limit_regno . ", " . $pagination->page_set;
 
         $this->db->query($row_sql);
-
+//        saveLog("sql : ",$row_sql);
         $this->make_data();
 
         $this->navigation_text = "Total(" . number_format($pagination->getTotal(), 0) . ") [Page : " . number_format($this->page, 0) . "/" . number_format($pagination->getTotalPage(), 0) . "]";
