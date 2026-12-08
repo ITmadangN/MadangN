@@ -452,7 +452,7 @@
                                                             </div>
                                                            
                                                         </div>
-                                                        <h3 class="post-title h5 lg:h4 m-0 text-truncate-2">
+                                                        <h3 class="post-title h5 lg:h4 m-0 text-truncate-1">
                                                             <a class="text-none hover:text-primary duration-150" href="{{MIDDLE_1_LINK}}">{{MIDDLE_1_TITLE}}</a>
                                                         </h3>
                                                         <p class="fs-5 opacity-80 text-truncate-2 my-1 mb-3">{{MIDDLE_1_CONTENT}}</p>
