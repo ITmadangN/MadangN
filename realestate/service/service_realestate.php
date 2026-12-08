@@ -392,7 +392,9 @@ class realestate_list
                 ";
                 
             }
-            
+            $listing_come_from = '';
+            if($row->listing_id == '' || $row->listing_id == null ){$listing_come_from = 'Pocket Listing';}
+//            saveLog("listing_come_from : ",$listing_come_from);
             $this->loop[$i] = array(
                 'T_NUM' => $i+1,
                 'T_LISTING_KEY' => $row->listing_key,
@@ -415,11 +417,12 @@ class realestate_list
                 'T_ASSOCIATION_FEE' => $row->association_fee,   //HOA 비용
                 'T_TAX_ANNUAL_AMOUNT' => $row->tax_annual_amount, // 연간 제산세                
                 'T_BATHROOMS_TOTAL' => $baths,
-                'T_YEAR_BUILT' => $row->year_built,
+//                'T_YEAR_BUILT' => $row->year_built,
                 'T_CREATE_AT' => DATETOSTRING_USA2($created_at, "/"),
-                'T_ACTIVE_IMG' => $is_active_img,
+//                'T_ACTIVE_IMG' => $is_active_img,
                 'T_IS_ACTIVE' => $row->standard_status,
-                'T_FEATURE' => $public
+                'T_FEATURE' => $public,
+                'T_LISTING_COME_FROM' => $listing_come_from
             );
                         
             $i++;

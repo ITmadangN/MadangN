@@ -2,9 +2,18 @@
 <div>
     <article class="post type-post panel uc-transition-toggle vstack gap-2 border">
                     <div class="post-media panel overflow-hidden">
-                    
-                    <div class="sale" style="background:#130a47; width:180px">{{T_LOOP.T_SITE_PROPERTY_NAME}}</div>
-                    
+
+                        <!--
+                    <div class="sale" style="background:#130a47; width:300px">{{T_LOOP.T_SITE_PROPERTY_NAME}}</div>
+                    <div class="sale" style="background:#130a47; width:160px; left: auto; right: 0; text-align: right; color: #ff4d4d;">{{T_LOOP.T_LISTING_COME_FROM}}</div>
+                        -->
+                        <!-- 1. 왼쪽: 항상 가로 100% 끝까지 남색 배경 -->
+                        <div class="sale" style="background:#130a47; width:50%;">{{T_LOOP.T_SITE_PROPERTY_NAME}}</div>
+
+                        <!-- 2. 오른쪽: 값이 있을 때만 50% 너비의 빨간 배경으로 덮음 (값이 없으면 CSS로 자동 숨김) -->
+                        <div class="sale come-from-badge" style="background:#dc1e44; width:50%; left: auto; right: 0; text-align: right; z-index: 2;">{{T_LOOP.T_LISTING_COME_FROM}}</div>
+
+
                         <div class="featured-image bg-gray-25 ratio ratio-3x2">
                             <img class="media-cover image uc-transition-opaque" src="{{T_LOOP.T_IMG}}" data-src="{{T_LOOP.T_IMG}}" alt="#" data-uc-img="loading: lazy">
                         </div>
@@ -33,4 +42,29 @@
                     </div>
        </article>
 </div>
+
+<script>
+    document.querySelectorAll('.come-from-badge').forEach(function(el) {
+        if (el.textContent.trim() === '') {
+            el.style.setProperty('display', 'none', 'important');
+        }
+    });
+</script>
+
+<!--
+<script>
+    document.querySelectorAll('.come-from-badge').forEach(function(el) {
+        if (el.textContent.trim() === '') {
+            // 오른쪽 값이 없으면 오른쪽 뱃지 숨기기
+            el.style.setProperty('display', 'none', 'important');
+
+            // 바로 앞에 있는 왼쪽 뱃지의 너비를 100%로 늘리기
+            var leftBadge = el.previousElementSibling;
+            if (leftBadge) {
+                leftBadge.style.setProperty('width', '100%', 'important');
+            }
+        }
+    });
+</script>
+-->
 <!-- LOOP END 'T_LOOP' -->
