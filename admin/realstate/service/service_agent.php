@@ -91,9 +91,9 @@ class agent_list
                 case "name":
                     $column = "A.agent_full_name";
                     break;
-                case "field":
-                    $column = "A.specialized_field";
-                    break;
+//                case "field":
+//                    $column = "A.specialized_field";
+//                    break;
                 case "drelicense":
                     $column = "A.agent_dre_license";
                     break;
@@ -106,7 +106,8 @@ class agent_list
             $this->q_keyword = "AND $column like '$temp'";
 
             if ($this->s_kind == "") {
-                $this->q_keyword = "AND (A.user_id like '$temp' OR A.agent_full_name like '$temp' OR A.specialized_field like '$temp' OR A.office_name like '$temp')";
+//                $this->q_keyword = "AND (A.user_id like '$temp' OR A.agent_full_name like '$temp' OR A.specialized_field like '$temp' OR A.office_name like '$temp')";
+                $this->q_keyword = "AND (A.user_id like '$temp' OR A.agent_full_name like '$temp' OR A.agent_dre_license like '$temp' OR A.office_name like '$temp')";
             }
         }
 
