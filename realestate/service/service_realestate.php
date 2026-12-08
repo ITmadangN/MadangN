@@ -173,8 +173,11 @@ class realestate_list
             
             $this->q_agent = "AND A.list_agent_key in({$agent_key_merge})";
         }
-                
-        if($this->office_key != "") {
+
+        if($this->office_key == "3288918" || $this->office_key == "5602073") {
+            $this->q_office_key = "AND A.list_office_key in('3288918' ,'5602073') ";
+        }
+        else if($this->office_key != "") {
             
             $this->q_office_key = "AND A.list_office_key = '{$this->office_key}' ";
         }
@@ -259,7 +262,7 @@ class realestate_list
         }
         
         $this->db->query($row_sql);
-                
+//        saveLog("dre list : ",$row_sql);
         // ③ 메인 결과를 배열에 담기
         $rows = [];
         while ($row = $this->db->fetch()) {

@@ -96,11 +96,24 @@ class agent_list
         
         
         //$row_sql = "SELECT A.* FROM realestate_agents A where A.is_active = 1 and A.office_key in ('3288918','3285640','3286864') and A.is_approved = '1'
-        $row_sql = "SELECT A.* FROM realestate_agents A where A.is_active = 1 and ( A.is_preminum_agent = 1  or A.has_active_listings = 1 or ( A.has_active_advertisement = 1 and A.is_approved = 1 ) )
+//        $row_sql = "SELECT A.* FROM realestate_agents A where A.is_active = 1 and ( A.is_preminum_agent = 1  or A.has_active_listings = 1 or ( A.has_active_advertisement = 1 and A.is_approved = 1 ) )
+//                        {$this->q_office_name}
+//                        {$this->q_agent_full_name}
+//                        ";
+
+        $row_sql = "SELECT A.* ,B.listing_contract_date
+                    FROM realestate_agents A 
+                    left join ( select  list_agent_key,max(listing_contract_date) as listing_contract_date
+                                from realestate_listing
+                                where standard_status in('Active','ComingSoon')
+                                and list_office_key in('3288918' ,'3285640' ,'3286864','5602073')
+                                group by list_agent_key ) B on A.agent_key = B.list_agent_key
+                    where A.is_active = 1 
+                      and ( A.is_preminum_agent = 1  or A.has_active_listings = 1 or ( A.has_active_advertisement = 1 and A.is_approved = 1 ) )
                         {$this->q_office_name} 
                         {$this->q_agent_full_name}                         
                         ";
-                        
+
         $pagination = new Pagination(
             $this->db,
             $count_sql,
@@ -118,11 +131,12 @@ class agent_list
             $row_sql = $row_sql." order by RAND() LIMIT ".$this->page_set;
         }
         else {
-            $row_sql .= " order by A.agent_full_name asc";
+//            $row_sql .= " order by A.agent_full_name asc";
+            $row_sql .= " order by (B.listing_contract_date IS NULL) ASC,B.listing_contract_date DESC, RAND() ";
             $row_sql .= " LIMIT " . $pagination->limit_regno . ", " . $pagination->page_set;
         }
 
-
+//        saveLog("AGENT : ",$row_sql);
         $this->db->query($row_sql);
         
         $this->make_data();
