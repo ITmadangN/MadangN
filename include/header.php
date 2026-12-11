@@ -449,7 +449,7 @@
                                 <a href="javascript:return false;"  onclick="goUrl('/news/');" {{MAIN1}}>뉴스<span data-uc-navbar-parent-icon></span></a>
                                 <div class="uc-navbar-dropdown ft-primary text-unset fs-5 fw-medium p-3 rounded-0 hide-scrollbar w-auto" data-uc-drop=" offset: 0; boundary: !.uc-navbar; animation: uc-animation-slide-top-small; duration: 150;">
                                     <ul class="uc-nav uc-navbar-dropdown-nav" style="margin-top:-15px;">
-                                        <li><a href="javascript:return false;" onclick="goUrl('/news/');" style="color:#22548f"><b>뉴스홈h2</b></span></a></li>
+                                        <li><a href="javascript:return false;" onclick="goUrl('/news/');" style="color:#22548f"><b>뉴스홈</b></span></a></li>
 <!--                                        <li><a href="javascript:return false;" onclick="goUrl('/news/society.php');">사회</a></li>-->
 <!--                                        <li><a href="javascript:return false;" onclick="goUrl('/news/global.php');">세계</a></li>-->
 <!--                                        <li><a href="javascript:return false;" onclick="goUrl('/news/political_economy.php');">정치경제</a></li>-->
