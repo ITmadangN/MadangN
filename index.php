@@ -194,7 +194,7 @@ function make_realestate_html($db,$define_val,$page_set)  {
 
 $fn_params = array(
     "page" => 1,
-    "section" => 'so',
+    "section" => 'society',
     "s_kind" => '',
     "s_keyword" => '',        
     "page_set" => 30,
@@ -205,21 +205,27 @@ $fn_params = array(
     
 );
 
-$so_list = new service_news_list($db, $define_val, $fn_params);
+$society_list = new service_news_list($db, $define_val, $fn_params);
 
-$fn_params['section'] = 'pe';
-$pe_list = new service_news_list($db, $define_val, $fn_params);    
+//$fn_params['section'] = 'pe';
+//$pe_list = new service_news_list($db, $define_val, $fn_params);
+$fn_params['section'] = 'politics';
+$politics_list = new service_news_list($db, $define_val, $fn_params);
 
-$fn_params['section'] = 'en';
+$fn_params['section'] = 'economy';
+$economy_list = new service_news_list($db, $define_val, $fn_params);
+
+$fn_params['section'] = 'entertainment';
 $fn_params['page_set'] = 5;
-$en_list = new service_news_list($db, $define_val, $fn_params);    
+$entertainment_list = new service_news_list($db, $define_val, $fn_params);
 
-$fn_params['section'] = 'st';
+$fn_params['section'] = 'sports';
 $fn_params['page_set'] = 9;
-$st_list = new service_news_list($db, $define_val, $fn_params);    
+$sports_list = new service_news_list($db, $define_val, $fn_params);
 
-$fn_params['section'] = 'lo';
-$lo_list = new service_news_list($db, $define_val, $fn_params); 
+$fn_params['section'] = 'international';
+$fn_params['page_set'] = 20;
+$international_list = new service_news_list($db, $define_val, $fn_params);
 
 $news_html = makeRight1Html($db,$define_val);
 
@@ -360,91 +366,91 @@ $tpl = new BearTemplate("./tpl");
 $tpl->setFile("main", "index.tpl");
 
 // 뉴스 큰 사진
-$tpl->setVar("TOP_1_IMG",$pe_list->loop[0]['T_IMG']);
-$tpl->setVar("TOP_1_TITLE",$pe_list->loop[0]['T_TITLE']);
-$tpl->setVar("TOP_1_CONTENT",TRUNCATE_TITLE($pe_list->loop[0]['T_CONTENT'],250));
-$tpl->setVar("TOP_1_LINK",$pe_list->loop[0]['T_LINK']);
+$tpl->setVar("TOP_1_IMG",$economy_list->loop[0]['T_IMG']);
+$tpl->setVar("TOP_1_TITLE",$economy_list->loop[0]['T_TITLE']);
+$tpl->setVar("TOP_1_CONTENT",TRUNCATE_TITLE($economy_list->loop[0]['T_CONTENT'],250));
+$tpl->setVar("TOP_1_LINK",$economy_list->loop[0]['T_LINK']);
 
-$tpl->setVar("TOP_3_IMG",$pe_list->loop[2]['T_IMG']);
-$tpl->setVar("TOP_3_TITLE",$pe_list->loop[2]['T_TITLE']);
-$tpl->setVar("TOP_3_LINK",$pe_list->loop[2]['T_LINK']);
-$tpl->setVar("TOP_3_DATE",$pe_list->loop[2]['T_REPORT_DATE']);
+$tpl->setVar("TOP_3_IMG", $politics_list->loop[0]['T_IMG']);
+$tpl->setVar("TOP_3_TITLE", $politics_list->loop[0]['T_TITLE']);
+$tpl->setVar("TOP_3_LINK", $politics_list->loop[0]['T_LINK']);
+$tpl->setVar("TOP_3_DATE", $politics_list->loop[0]['T_REPORT_DATE']);
 
-$tpl->setVar("TOP_4_IMG",$st_list->loop[0]['T_IMG']);
-$tpl->setVar("TOP_4_TITLE",$st_list->loop[0]['T_TITLE']);
-$tpl->setVar("TOP_4_LINK",$st_list->loop[0]['T_LINK']);
-$tpl->setVar("TOP_4_DATE",$st_list->loop[0]['T_REPORT_DATE']);
+$tpl->setVar("TOP_4_IMG",$sports_list->loop[0]['T_IMG']);
+$tpl->setVar("TOP_4_TITLE",$sports_list->loop[0]['T_TITLE']);
+$tpl->setVar("TOP_4_LINK",$sports_list->loop[0]['T_LINK']);
+$tpl->setVar("TOP_4_DATE",$sports_list->loop[0]['T_REPORT_DATE']);
 
-$tpl->setVar("TOP_5_IMG",$so_list->loop[0]['T_IMG']);
-$tpl->setVar("TOP_5_TITLE",$so_list->loop[0]['T_TITLE']);
-$tpl->setVar("TOP_5_LINK",$so_list->loop[0]['T_LINK']);
-$tpl->setVar("TOP_5_DATE",$so_list->loop[0]['T_REPORT_DATE']);
+$tpl->setVar("TOP_5_IMG",$society_list->loop[0]['T_IMG']);
+$tpl->setVar("TOP_5_TITLE",$society_list->loop[0]['T_TITLE']);
+$tpl->setVar("TOP_5_LINK",$society_list->loop[0]['T_LINK']);
+$tpl->setVar("TOP_5_DATE",$society_list->loop[0]['T_REPORT_DATE']);
 
-$tpl->setVar("TOP_6_IMG",$lo_list->loop[0]['T_IMG']);
-$tpl->setVar("TOP_6_TITLE",$lo_list->loop[0]['T_TITLE']);
-$tpl->setVar("TOP_6_LINK",$lo_list->loop[0]['T_LINK']);
-$tpl->setVar("TOP_6_DATE",$lo_list->loop[0]['T_REPORT_DATE']);
+$tpl->setVar("TOP_6_IMG",$international_list->loop[0]['T_IMG']);
+$tpl->setVar("TOP_6_TITLE",$international_list->loop[0]['T_TITLE']);
+$tpl->setVar("TOP_6_LINK",$international_list->loop[0]['T_LINK']);
+$tpl->setVar("TOP_6_DATE",$international_list->loop[0]['T_REPORT_DATE']);
 
-$tpl->setVar("TOP_7_IMG",$en_list->loop[0]['T_IMG']);
-$tpl->setVar("TOP_7_TITLE",$en_list->loop[0]['T_TITLE']);
-$tpl->setVar("TOP_7_LINK",$en_list->loop[0]['T_LINK']);
-$tpl->setVar("TOP_7_DATE",$en_list->loop[0]['T_REPORT_DATE']);
+$tpl->setVar("TOP_7_IMG",$entertainment_list->loop[0]['T_IMG']);
+$tpl->setVar("TOP_7_TITLE",$entertainment_list->loop[0]['T_TITLE']);
+$tpl->setVar("TOP_7_LINK",$entertainment_list->loop[0]['T_LINK']);
+$tpl->setVar("TOP_7_DATE",$entertainment_list->loop[0]['T_REPORT_DATE']);
 
-// 중앙 - 정치 경제
-$tpl->setVar("MIDDLE_2_1_IMG",$pe_list->loop[6]['T_IMG']);
-$tpl->setVar("MIDDLE_2_1_REPORTER_NAME",$pe_list->loop[6]['T_REPORTER_NAME']);
-$tpl->setVar("MIDDLE_2_1_TITLE",$pe_list->loop[6]['T_TITLE']);
-$tpl->setVar("MIDDLE_2_1_LINK",$pe_list->loop[6]['T_LINK']);
-$tpl->setVar("MIDDLE_2_1_LINK",$pe_list->loop[6]['T_LINK']);
-$tpl->setVar("MIDDLE_2_1_DATE",$pe_list->loop[6]['T_REPORT_DATE']);
+// 중앙 - 경제
+$tpl->setVar("MIDDLE_2_1_IMG",$economy_list->loop[3]['T_IMG']);
+$tpl->setVar("MIDDLE_2_1_REPORTER_NAME",$economy_list->loop[3]['T_REPORTER_NAME']);
+$tpl->setVar("MIDDLE_2_1_TITLE",$economy_list->loop[3]['T_TITLE']);
+$tpl->setVar("MIDDLE_2_1_LINK",$economy_list->loop[3]['T_LINK']);
+$tpl->setVar("MIDDLE_2_1_LINK",$economy_list->loop[3]['T_LINK']);
+$tpl->setVar("MIDDLE_2_1_DATE",$economy_list->loop[3]['T_REPORT_DATE']);
 
-$tpl->setVar("MIDDLE_2_2_IMG",$pe_list->loop[7]['T_IMG']);
-$tpl->setVar("MIDDLE_2_2_REPORTER_NAME",$pe_list->loop[7]['T_REPORTER_NAME']);
-$tpl->setVar("MIDDLE_2_2_TITLE",$pe_list->loop[7]['T_TITLE']);
-$tpl->setVar("MIDDLE_2_2_LINK",$pe_list->loop[7]['T_LINK']);
-$tpl->setVar("MIDDLE_2_2_DATE",$pe_list->loop[7]['T_REPORT_DATE']);
+$tpl->setVar("MIDDLE_2_2_IMG",$economy_list->loop[5]['T_IMG']);
+$tpl->setVar("MIDDLE_2_2_REPORTER_NAME",$economy_list->loop[5]['T_REPORTER_NAME']);
+$tpl->setVar("MIDDLE_2_2_TITLE",$economy_list->loop[5]['T_TITLE']);
+$tpl->setVar("MIDDLE_2_2_LINK",$economy_list->loop[5]['T_LINK']);
+$tpl->setVar("MIDDLE_2_2_DATE",$economy_list->loop[5]['T_REPORT_DATE']);
 
-$tpl->setVar("MIDDLE_2_3_TITLE",$pe_list->loop[8]['T_TITLE']);
-$tpl->setVar("MIDDLE_2_3_LINK",$pe_list->loop[8]['T_LINK']);
+$tpl->setVar("MIDDLE_2_3_TITLE",$economy_list->loop[6]['T_TITLE']);
+$tpl->setVar("MIDDLE_2_3_LINK",$economy_list->loop[6]['T_LINK']);
 
-$tpl->setVar("MIDDLE_2_4_TITLE",$pe_list->loop[9]['T_TITLE']);
-$tpl->setVar("MIDDLE_2_4_LINK",$pe_list->loop[9]['T_LINK']);
+$tpl->setVar("MIDDLE_2_4_TITLE",$economy_list->loop[7]['T_TITLE']);
+$tpl->setVar("MIDDLE_2_4_LINK",$economy_list->loop[7]['T_LINK']);
 
-$tpl->setVar("MIDDLE_2_5_TITLE",$pe_list->loop[10]['T_TITLE']);
-$tpl->setVar("MIDDLE_2_5_LINK",$pe_list->loop[10]['T_LINK']);
+$tpl->setVar("MIDDLE_2_5_TITLE",$economy_list->loop[8]['T_TITLE']);
+$tpl->setVar("MIDDLE_2_5_LINK",$economy_list->loop[8]['T_LINK']);
 
-$tpl->setVar("MIDDLE_2_6_TITLE",$pe_list->loop[11]['T_TITLE']);
-$tpl->setVar("MIDDLE_2_6_LINK",$pe_list->loop[11]['T_LINK']);
+$tpl->setVar("MIDDLE_2_6_TITLE",$economy_list->loop[9]['T_TITLE']);
+$tpl->setVar("MIDDLE_2_6_LINK",$economy_list->loop[9]['T_LINK']);
 
 
 // 세계뉴스
-$tpl->setVar("MIDDLE_3_1_IMG",$lo_list->loop[1]['T_IMG']);
-$tpl->setVar("MIDDLE_3_1_REPORTER_NAME",$lo_list->loop[1]['T_REPORTER_NAME']);
-$tpl->setVar("MIDDLE_3_1_TITLE",$lo_list->loop[1]['T_TITLE']);
-$tpl->setVar("MIDDLE_3_1_LINK",$lo_list->loop[1]['T_LINK']);
-$tpl->setVar("MIDDLE_3_1_LINK",$lo_list->loop[1]['T_LINK']);
-$tpl->setVar("MIDDLE_3_1_DATE",$lo_list->loop[1]['T_REPORT_DATE']);
+$tpl->setVar("MIDDLE_3_1_IMG",$international_list->loop[1]['T_IMG']);
+$tpl->setVar("MIDDLE_3_1_REPORTER_NAME",$international_list->loop[1]['T_REPORTER_NAME']);
+$tpl->setVar("MIDDLE_3_1_TITLE",$international_list->loop[1]['T_TITLE']);
+$tpl->setVar("MIDDLE_3_1_LINK",$international_list->loop[1]['T_LINK']);
+$tpl->setVar("MIDDLE_3_1_LINK",$international_list->loop[1]['T_LINK']);
+$tpl->setVar("MIDDLE_3_1_DATE",$international_list->loop[1]['T_REPORT_DATE']);
 
-$tpl->setVar("MIDDLE_3_2_IMG",$lo_list->loop[2]['T_IMG']);
-$tpl->setVar("MIDDLE_3_2_REPORTER_NAME",$lo_list->loop[2]['T_REPORTER_NAME']);
-$tpl->setVar("MIDDLE_3_2_TITLE",$lo_list->loop[2]['T_TITLE']);
-$tpl->setVar("MIDDLE_3_2_LINK",$lo_list->loop[2]['T_LINK']);
-$tpl->setVar("MIDDLE_3_2_DATE",$lo_list->loop[2]['T_REPORT_DATE']);
+$tpl->setVar("MIDDLE_3_2_IMG",$international_list->loop[2]['T_IMG']);
+$tpl->setVar("MIDDLE_3_2_REPORTER_NAME",$international_list->loop[2]['T_REPORTER_NAME']);
+$tpl->setVar("MIDDLE_3_2_TITLE",$international_list->loop[2]['T_TITLE']);
+$tpl->setVar("MIDDLE_3_2_LINK",$international_list->loop[2]['T_LINK']);
+$tpl->setVar("MIDDLE_3_2_DATE",$international_list->loop[2]['T_REPORT_DATE']);
 
-$tpl->setVar("MIDDLE_3_3_TITLE",$lo_list->loop[3]['T_TITLE']);
-$tpl->setVar("MIDDLE_3_3_LINK",$lo_list->loop[3]['T_LINK']);
+$tpl->setVar("MIDDLE_3_3_TITLE",$international_list->loop[3]['T_TITLE']);
+$tpl->setVar("MIDDLE_3_3_LINK",$international_list->loop[3]['T_LINK']);
 
-$tpl->setVar("MIDDLE_3_4_TITLE",$lo_list->loop[4]['T_TITLE']);
-$tpl->setVar("MIDDLE_3_4_LINK",$lo_list->loop[4]['T_LINK']);
+$tpl->setVar("MIDDLE_3_4_TITLE",$international_list->loop[4]['T_TITLE']);
+$tpl->setVar("MIDDLE_3_4_LINK",$international_list->loop[4]['T_LINK']);
 
-$tpl->setVar("MIDDLE_3_5_TITLE",$lo_list->loop[5]['T_TITLE']);
-$tpl->setVar("MIDDLE_3_5_LINK",$lo_list->loop[5]['T_LINK']);
+$tpl->setVar("MIDDLE_3_5_TITLE",$international_list->loop[5]['T_TITLE']);
+$tpl->setVar("MIDDLE_3_5_LINK",$international_list->loop[5]['T_LINK']);
 
-$tpl->setVar("MIDDLE_3_6_TITLE",$lo_list->loop[6]['T_TITLE']);
-$tpl->setVar("MIDDLE_3_6_LINK",$lo_list->loop[6]['T_LINK']);
+$tpl->setVar("MIDDLE_3_6_TITLE",$international_list->loop[6]['T_TITLE']);
+$tpl->setVar("MIDDLE_3_6_LINK",$international_list->loop[6]['T_LINK']);
 
 // 사용한것 배열 삭제
-$temp_en = $en_list->loop;
+$temp_en = $entertainment_list->loop;
 unset($temp_en[0]);
 $sort_en = array_values($temp_en);
 
