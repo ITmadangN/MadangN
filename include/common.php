@@ -12,7 +12,7 @@
 
     $tpl->setVar("MAIN",$main);
 
-    if($main==0) { $tpl->setVar("MAIN0", true); }
+    if($main==0) { $tpl->setVar("MAIN0", true); $tpl->setVar("MAIN_BUTTON","btn-primary"); }
     if($main==1) { $tpl->setVar("MAIN1"," class=\"nactive\""); $tpl->setVar("MAIN1_NAV",true); $news_html = makeRight1Html($db,$define_val); $tpl->setVar("RIGHT_HTML",$news_html['html']); $tpl->setVar("MAIN_BUTTON","btn-primary"); $tpl->setLoop("R1_1", $news_html['R1_1']); $tpl->setLoop("R1_2", $news_html['R1_2']);   $tpl->setLoop("R1_3", $news_html['R1_3']); }
     if($main==2) { $tpl->setVar("MAIN2"," class=\"nactive\""); $tpl->setVar("MAIN2_NAV",true); $tpl->setVar("RIGHT_HTML",makeRight2Html($db,$define_val)); $tpl->setVar("MAIN_BUTTON","btn-primary2"); }
     if($main==3) { $tpl->setVar("MAIN3"," class=\"nactive\""); $tpl->setVar("MAIN3_NAV",true); $community_html = makeRight3Html($db,$define_val); $tpl->setVar("RIGHT_HTML",$community_html['html']); $tpl->setVar("MAIN_BUTTON","btn-primary"); }

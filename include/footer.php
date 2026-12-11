@@ -24,6 +24,7 @@
 </div>
 <!-- Wrapper end -->
 
+
 <!-- Footer start -->
 <footer id="uc-footer" class="uc-footer panel uc-dark">
             <div class="footer-outer py-2 bg-white dark:bg-gray-700 dark:text-white">
@@ -45,8 +46,10 @@
                             <i class="icon icon-narrow unicon-email fw-bold"></i>
                         </button>
                     </div>
+                        </div>
+
                         <hr class="m-0">
-                        
+
                         <div class="uc-footer-bottom panel vstack lg:hstack gap-4 justify-between fs-6 text-center lg:text-start py-4">
                             <div class="vstack lg:hstack gap-2">
                                 <div class="footer-logo text-center">
@@ -64,7 +67,7 @@
                                     <li><a class="uc-link text-underline hover:text-gray-900 dark:hover:text-white duration-150" href="/member/email.php">이메일무단수집거부</a></li>
                                 </ul>
                             </div>
-                          
+
                     </div>
                 </div>
             </div>
