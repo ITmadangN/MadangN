@@ -99,7 +99,8 @@ unset($row);
       
  
 $main="1";
-$sub="7";
+//$sub="7";
+$sub="2";
 $page = "";
 
 $tpl = new BearTemplate("./tpl");

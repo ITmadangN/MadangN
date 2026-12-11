@@ -1,11 +1,13 @@
 <!-- IF START 'MAIN1_NAV' -->
 <li {{SUB1}}><a href="javascript:return false;" onclick="goUrl('/news/');">뉴스홈</a></li>
-<li {{SUB2}}><a href="javascript:return false;" onclick="goUrl('/news/society.php');">사회</a></li>
-<li {{SUB3}}><a href="javascript:return false;" onclick="goUrl('/news/global.php');">세계</a></li>
-<li {{SUB4}}><a href="javascript:return false;" onclick="goUrl('/news/political_economy.php');">정치경제</a></li>
-<li {{SUB5}}><a href="javascript:return false;" onclick="goUrl('/news/entertainment.php');">연예</a></li>
-<li {{SUB6}}><a href="javascript:return false;" onclick="goUrl('/news/sports.php');">스포츠</a></li>
-<li {{SUB7}}><a href="javascript:return false;" onclick="goUrl('/news/localnews.php');">로컬</a></li>
+<li {{SUB2}}><a href="javascript:return false;" onclick="goUrl('/news/localnews.php');">로컬</a></li>
+<li {{SUB3}}><a href="javascript:return false;" onclick="goUrl('/news/economy.php');">경제</a></li>
+<li {{SUB4}}><a href="javascript:return false;" onclick="goUrl('/news/global.php');">세계</a></li>
+<li {{SUB5}}><a href="javascript:return false;" onclick="goUrl('/news/society.php');">사회</a></li>
+<li {{SUB6}}><a href="javascript:return false;" onclick="goUrl('/news/politics.php');">정치</a></li>
+<li {{SUB7}}><a href="javascript:return false;" onclick="goUrl('/news/entertainment.php');">연예</a></li>
+<li {{SUB8}}><a href="javascript:return false;" onclick="goUrl('/news/sports.php');">스포츠</a></li>
+
 <!-- IF END 'MAIN1_NAV' -->
 
 <!-- IF START 'MAIN2_NAV' -->

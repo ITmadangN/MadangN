@@ -107,7 +107,7 @@ preview-item { position: relative; overflow: hidden; border-radius: 8px; }
                                                   <div class="row g-1 gx-3">
 						    <div class="col-12 md:col-6">
                                                      <div class="post-meta panel hstack justify-start gap-1 fs-63 fw-bold text-gray-900 text-opacity-60  md:d-flex z-1">
-                                                                  <div class="min-w-180px">Property Type </div>
+                                                                  <div class="min-w-180px">Property Type(*)</div>
                                                                   <div class="w-full">
                                                                        <select class="form-select rounded text-gray-900 fs-63 w-full h-32px p-narrow text-opacity-60" id="property_type" name="property_type" onchange="GET_PROPERTY_TYPE_SUB();" required>
                                                                             {{S_SELECT_PROPERTY_TYPE}}
@@ -136,7 +136,7 @@ preview-item { position: relative; overflow: hidden; border-radius: 8px; }
 
 						<div class="col-12 md:col-6">
                                                      <div class="post-meta panel hstack justify-start gap-1 fs-63 fw-bold text-gray-900 text-opacity-60  md:d-flex z-1">
-                                                                  <div class="min-w-130px">Listing Contract Date</div>
+                                                                  <div class="min-w-130px">Listing Date(*)</div>
                                                                   <div class="w-full"><input class="form-control h-32px w-full p-1 fs-63 bg-white" type="text" name="listing_contract_date" id="listing_contract_date" value="{{T_LISTING_CONTRACT_DATE}}" readonly></div>
                                                      </div>
                                                          
@@ -145,7 +145,7 @@ preview-item { position: relative; overflow: hidden; border-radius: 8px; }
 
                                                 <div class="col-12 md:col-6">
                                                     <div class="post-meta panel hstack justify-start gap-1 fs-63 fw-bolder text-dark  md:d-flex z-1">
-                                                                  <div class="min-w-180px">List Price</div>
+                                                                  <div class="min-w-180px">List Price(*)</div>
                                                                   <div class="w-full"><input class="form-control h-32px w-full fs-63 p-1 bg-white" type="text" name="list_price" id="list_price" placeholder="$" value="{{T_LIST_PRICE}}" required></div>
                                                      </div>
                                                 </div>
@@ -235,7 +235,7 @@ preview-item { position: relative; overflow: hidden; border-radius: 8px; }
                                                     <div class="post-meta panel hstack justify-start gap-1 fs-63 fw-bold text-gray-900 text-opacity-60  md:d-flex z-1">
                                                           <div class="min-w-100px">County </div>
                                                           <div class="w-full">
-                                                                       <select class="form-select rounded text-gray-900 fs-63 w-full h-32px p-narrow text-opacity-60" id="county_or_parish" name="county_or_parish">
+                                                                       <select class="form-select rounded text-gray-900 fs-63 w-full h-32px p-narrow text-opacity-60" id="county_or_parish" name="county_or_parish" required>
                                                                             {{S_SELECT_COUNTY_OR_PARISH}}
                                                                         </select>
                                                                        
@@ -296,8 +296,8 @@ preview-item { position: relative; overflow: hidden; border-radius: 8px; }
                                                   <div class="row g-1 gx-3">
 						 <div class="col-12 md:col-6">
                                                     <div class="post-meta panel hstack justify-start gap-1 fs-63 fw-bold text-gray-900 text-opacity-60  md:d-flex z-1">
-						                  <div class="min-w-100px">Living Area</div>
-                                                                  <div class="w-full"><input class="form-control h-32px w-full fs-62 bg-white p-1" type="text" name="living_area" id="living_area" value="{{T_LIVING_AREA}}"></div>
+						                  <div class="min-w-100px">Living Area(*)</div>
+                                                                  <div class="w-full"><input class="form-control h-32px w-full fs-62 bg-white p-1" type="text" name="living_area" id="living_area" required value="{{T_LIVING_AREA}}"></div>
                                                      </div>
                                                 </div>
 
@@ -553,8 +553,8 @@ preview-item { position: relative; overflow: hidden; border-radius: 8px; }
                                              <div class="col-12">
 					                              <div class="fw-bold text-agent fs-62 mt-1 mb-1 mb-1"> <i class="fa fa-arrow-circle-right" aria-hidden="true"></i> 추가정보</div>
                                                   <textarea class="form-control h-100px w-full fs-6 bg-white" type="text" name="public_remarks" id="public_remarks">{{T_PUBLIC_REMARKS}}</textarea>
-                                                  <div class="fw-bold text-agent fs-62 mt-1 mb-1 mb-1"> <i class="fa fa-arrow-circle-right" aria-hidden="true"></i> 매물소개정보</div>
-                                                  <textarea class="form-control h-150px w-full fs-6 bg-white" type="text" name="agent_comment" id="agent_comment">{{T_AGENT_COMMENT}}</textarea>
+                                                  <div class="fw-bold text-agent fs-62 mt-1 mb-1 mb-1"> <i class="fa fa-arrow-circle-right" aria-hidden="true"></i> 매물소개정보(*)</div>
+                                                  <textarea class="form-control h-150px w-full fs-6 bg-white" type="text" name="agent_comment" id="agent_comment" required >{{T_AGENT_COMMENT}}</textarea>
                                                   <input type="hidden" name="h_del_img" id="h_del_img" value="">
                                                   <input type="hidden" name="h_exist_image" id="h_exist_image" value="{{T_EXIST_IMAGE}}">
                                                   <div id="file-wrapper" class="mt-1">

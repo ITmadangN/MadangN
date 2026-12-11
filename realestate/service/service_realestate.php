@@ -262,7 +262,7 @@ class realestate_list
         }
         
         $this->db->query($row_sql);
-//        saveLog("dre list : ",$row_sql);
+//        saveLog("service list : ",$row_sql);
         // ③ 메인 결과를 배열에 담기
         $rows = [];
         while ($row = $this->db->fetch()) {

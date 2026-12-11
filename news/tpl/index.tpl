@@ -126,7 +126,7 @@
                                                         <div class="row child-cols g-2 lg:g-2 uc-grid" data-uc-grid="">
                                                             <div class="uc-first-column">
                                                                 <div class="post-header panel vstack justify-between gap-1">
-                                                                   <div class="cate1"><a class="text-none text-secondary" href="/news/political_economy.php">[정치경제]</a></div>
+                                                                   <div class="cate1"><a class="text-none text-secondary" href="/news/political_economy.php">[정치]</a></div>
                                                                    <h3 class="post-title h6 m-1 text-truncate-2">
                                                                         <a class="text-none hover:text-primary duration-150" href="{{TOP_3_LINK}}">{{TOP_3_TITLE}}</a>
                                                                     </h3>
@@ -441,7 +441,7 @@
                                                         <div class="post-meta panel hstack justify-start gap-1 fs-7 fw-medium text-gray-900 text-opacity-60 d-none md:d-flex z-1">
                                                             <div>
                                                                 <div class="post-category hstack gap-narrow fw-medium">
-                                                                    <a class="text-none text-secondary" href="/news/political_economy.php">정치경제</a>
+                                                                    <a class="text-none text-secondary" href="/news/political_economy.php">경제</a>
                                                                 </div>
                                                             </div>
                                                             <div class="sep d-none md:d-block">❘</div>
@@ -481,7 +481,7 @@
                                                                     <div class="post-meta panel hstack justify-start gap-1 fs-7 fw-medium text-gray-900 text-opacity-60 d-none md:d-flex z-1">
                                                                         <div>
                                                                             <div class="post-category hstack gap-narrow fw-medium">
-                                                                                <a class="text-none text-secondary" href="/news/political_economy.php">정치경제</a>
+                                                                                <a class="text-none text-secondary" href="/news/political_economy.php">정치</a>
                                                                             </div>
                                                                         </div>
                                                                         <div class="sep d-none md:d-block">❘</div>
@@ -549,7 +549,7 @@
                                                                     <div class="post-meta panel hstack justify-start gap-1 fs-7 fw-medium text-gray-900 text-opacity-60 d-none md:d-flex z-1">
                                                                         <div>
                                                                             <div class="post-category hstack gap-narrow fw-medium">
-                                                                                <a class="text-none text-secondary" href="/news/political_economy.php">정치경제</a>
+                                                                                <a class="text-none text-secondary" href="/news/political_economy.php">세계</a>
                                                                             </div>
                                                                         </div>
                                                                         <div class="sep d-none md:d-block">❘</div>
@@ -630,7 +630,7 @@
                                     <div class="block-layout grid-layout vstack gap-3 lg:gap-4 panel overflow-hidden">
                                         <div class="block-header panel pt-2">
                                             <h2 class="h5  -ls-1 xl:-ls-2 m-0 text-inherit hstack gap-1">
-                                                <a class="text-none fw-bold hover:text-primary duration-150" href="/news/political_economy.php">정치경제</a>
+                                                <a class="text-none fw-bold hover:text-primary duration-150" href="/news/political_economy.php">경제</a>
                                             </h2>
                                         </div>
                                         <div class="block-content">
@@ -919,7 +919,7 @@
                         <div class="section-inner panel vstack gap-4">
                             <div class="section-header panel vstack items-center justify-center text-center gap-1 mt-2">
                                  <h2 class="h5  fw-bold -ls-1 xl:-ls-2 m-0 text-inherit hstack gap-1">
-                                                <a class="text-none hover:text-primary duration-150" href="/news/entertainment.php">연예뉴스1</a>
+                                                <a class="text-none hover:text-primary duration-150" href="/news/entertainment.php">연예뉴스</a>
                                             </h2>
                             </div>
                             <div class="section-content">

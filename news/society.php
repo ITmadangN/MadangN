@@ -19,7 +19,7 @@ include("$DOCUMENT_ROOT/news/service/service_news_list.php");
 
 $fn_params = array(
     "page" => 1,
-    "section" => 'so',
+    "section" => 'society',
     "s_kind" => '',
     "s_keyword" => '',        
     "page_set" => 30,
@@ -30,16 +30,16 @@ $fn_params = array(
     
 );
 
-$so_list = new service_news_list($db, $define_val, $fn_params);
+$society_list = new service_news_list($db, $define_val, $fn_params);
 
 $main="1";
-$sub="2";
+$sub="5";
 $page = "";
 
 $tpl = new BearTemplate("./tpl");
 $tpl->setFile("main", "society.tpl");
 
-$tpl->setLoop("T_SO", $so_list->loop);
+$tpl->setLoop("T_SO", $society_list->loop);
 
 include("$DOCUMENT_ROOT/include/common.php");
 

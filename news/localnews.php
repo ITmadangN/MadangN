@@ -33,7 +33,8 @@ $fn_params = array(
 $st_list = new service_news_list($db, $define_val, $fn_params);
 
 $main="1";
-$sub="7";
+//$sub="7";
+$sub="2";
 $page = "";
 
 $tpl = new BearTemplate("./tpl");

@@ -110,7 +110,20 @@ function GET_CITYNAME() {
 
 
 $('#formp').on('submit', function (e) {
-    
+
+    $listing_contract_date = $("#listing_contract_date").val();
+    if($listing_contract_date == '' || $listing_contract_date == null){
+        alert('Listing Date 를 입력해 주세요.');
+        return false;
+    }
+
+    $property_type = $("#property_type").val();
+    $business_type = $("#business_type").val();
+    if( $property_type == 'BusinessOpportunity' && ($business_type == '' || $business_type == null)){
+        alert('Business Type 을 입력해 주세요.');
+        return false;
+    }
+
     e.preventDefault();
     
     window.syncUploadInput();

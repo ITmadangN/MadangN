@@ -7,8 +7,9 @@
         global $page;
         
         if($page == "index") $cut_str = 40;
-        
+//        가장 많이 본 뉴스
         $sql = "SELECT A.* FROM news A where A.is_active = 1 and A.can_use = 1 and section <> 'expertcolumn'
+                       and section in('local','economy','international','society','politics','entertainment','sports')
                 order by view_count desc
                 limit 0,15";
 
@@ -20,13 +21,19 @@
         while ($row = $db->fetch()) {
             
             switch($row->section) {
-               case "so" : $view = "society_view"; break;
-               case "lo" : $view = "global_view"; break;
-               case "pe" : $view = "political_economy_view"; break;
-               case "en" : $view = "entertainment_view"; break;
-               case "st" : $view = "sports_view"; break;
-               case "local" : $view = "localnews_view"; break;
-               
+//               case "so" : $view = "society_view"; break;
+//               case "lo" : $view = "global_view"; break;
+//               case "pe" : $view = "political_economy_view"; break;
+//               case "en" : $view = "entertainment_view"; break;
+//               case "st" : $view = "sports_view"; break;
+//               case "local" : $view = "localnews_view"; break;
+                case "local" : $view = "localnews_view"; break;
+                case "economy" : $view = "economy_view"; break;
+                case "international" : $view = "global_view"; break;
+                case "society" : $view = "society_view"; break;
+                case "politics" : $view = "politics_view"; break;
+                case "entertainment" : $view = "entertainment_view"; break;
+                case "sports" : $view = "sports_view"; break;
            }
         
             $link = "/news/".$view.".php?id=" . $row->news_id;
@@ -39,8 +46,9 @@
             
             $temp_cnt++;
         }
-              
+//             최신뉴스
         $sql = "SELECT A.* FROM news A where A.is_active = 1 and A.can_use = 1 and section <> 'expertcolumn'
+                       and section in('local','economy','international','society','politics','entertainment','sports')
                 order by report_date desc
                 limit 0,15";
 
@@ -52,12 +60,19 @@
         while ($row = $db->fetch()) {
             
             switch($row->section) {
-               case "so" : $view = "society_view"; break;
-               case "lo" : $view = "global_view"; break;
-               case "pe" : $view = "political_economy_view"; break;
-               case "en" : $view = "entertainment_view"; break;
-               case "st" : $view = "sports_view"; break;
-               case "local" : $view = "localnews_view"; break;
+//               case "so" : $view = "society_view"; break;
+//               case "lo" : $view = "global_view"; break;
+//               case "pe" : $view = "political_economy_view"; break;
+//               case "en" : $view = "entertainment_view"; break;
+//               case "st" : $view = "sports_view"; break;
+//               case "local" : $view = "localnews_view"; break;
+                case "local" : $view = "localnews_view"; break;
+                case "economy" : $view = "economy_view"; break;
+                case "international" : $view = "global_view"; break;
+                case "society" : $view = "society_view"; break;
+                case "politics" : $view = "politics_view"; break;
+                case "entertainment" : $view = "entertainment_view"; break;
+                case "sports" : $view = "sports_view"; break;
                
            }
         
@@ -71,10 +86,13 @@
             $temp_cnt++;
         }
                               
-        $sql = "SELECT A.* FROM news A where A.is_active = 1 and A.can_use = 1 and section = 'lo'
+//        $sql = "SELECT A.* FROM news A where A.is_active = 1 and A.can_use = 1 and section = 'lo'
+//                order by report_date desc
+//                limit 0,5";
+//        세계뉴스 5개
+        $sql = "SELECT A.* FROM news A where A.is_active = 1 and A.can_use = 1 and section = 'international'
                 order by report_date desc
                 limit 0,5";
-
         $db->query($sql);
         
         $temp_cnt = 0;
@@ -84,13 +102,14 @@
         while ($row = $db->fetch()) {
             
             switch($row->section) {
-               case "so" : $view = "society_view"; break;
-               case "lo" : $view = "global_view"; break;
-               case "pe" : $view = "political_economy_view"; break;
-               case "en" : $view = "entertainment_view"; break;
-               case "st" : $view = "sports_view"; break;
-               case "local" : $view = "localnews_view"; break;
-               
+//               case "so" : $view = "society_view"; break;
+//               case "lo" : $view = "global_view"; break;
+//               case "pe" : $view = "political_economy_view"; break;
+//               case "en" : $view = "entertainment_view"; break;
+//               case "st" : $view = "sports_view"; break;
+//               case "local" : $view = "localnews_view"; break;
+                case "international" : $view = "global_view"; break;
+
            }
         
             $link = "/news/".$view.".php?id=" . $row->news_id;

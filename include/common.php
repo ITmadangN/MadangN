@@ -27,6 +27,7 @@
     if($sub == 5) $tpl->setVar("SUB5"," class=\"on\"");
     if($sub == 6) $tpl->setVar("SUB6"," class=\"on\"");
     if($sub == 7) $tpl->setVar("SUB7"," class=\"on\"");
+    if($sub == 8) $tpl->setVar("SUB8"," class=\"on\"");
 
     $tpl->setVar("CSRF",$csrf);
 

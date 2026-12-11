@@ -224,13 +224,20 @@ class service_news_list
            $view = "";
 
            switch($row->section) {
-               case "so" : $view = "society_view"; break;
-               //case "lo" : $view = "local_view"; break;
-               case "lo" : $view = "global_view"; break;
-               case "pe" : $view = "political_economy_view"; break;
-               case "en" : $view = "entertainment_view"; break;
-               case "st" : $view = "sports_view"; break;
-               case "local" : $view = "localnews_view"; break;
+//               case "so" : $view = "society_view"; break;
+//               //case "lo" : $view = "local_view"; break;
+//               case "lo" : $view = "global_view"; break;
+//               case "pe" : $view = "political_economy_view"; break;
+//               case "en" : $view = "entertainment_view"; break;
+//               case "st" : $view = "sports_view"; break;
+//               case "local" : $view = "localnews_view"; break;
+                case "society" : $view = "society_view"; break;
+                case "international" : $view = "global_view"; break;
+                case "politics" : $view = "politics_view"; break;
+                case "economy" : $view = "economy_view"; break;
+                case "entertainment" : $view = "entertainment_view"; break;
+                case "sports" : $view = "sports_view"; break;
+                case "local" : $view = "localnews_view"; break;
            }
 
            $link = "/news/".$view.".php?id=" . $row->news_id;

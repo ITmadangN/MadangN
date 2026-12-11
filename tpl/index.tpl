@@ -238,13 +238,14 @@ document.addEventListener('DOMContentLoaded', function() {
                         <li class="uc-parent">
                             <a href="javascript:goUrl('/news/');">뉴스</a>
                             <ul class="uc-nav-sub" data-uc-nav="">
-                                   <li><a href="javascript:return false;" onclick="goUrl('/news/');">뉴스홈</span></a></li>
-                                    <li><a href="javascript:return false;" onclick="goUrl('/news/society.php');">사회</a></li>
-                                    <li><a href="javascript:return false;" onclick="goUrl('/news/global.php');">세계</a></li>
-                                    <li><a href="javascript:return false;" onclick="goUrl('/news/political_economy.php');">정치경제</a></li>
-                                    <li><a href="javascript:return false;" onclick="goUrl('/news/entertainment.php');">연예</a></li>
-                                    <li><a href="javascript:return false;" onclick="goUrl('/news/sports.php');">스포츠</a></li>
-                                    <li><a href="javascript:return false;" onclick="goUrl('/news/localnews.php');">로컬</a></li>
+                                <li><a href="javascript:return false;" onclick="goUrl('/news/');">뉴스홈</span></a></li>
+                                <li><a href="javascript:return false;" onclick="goUrl('/news/localnews.php');">로컬</a></li>
+                                <li><a href="javascript:return false;" onclick="goUrl('/news/economy.php');">경제</a></li>
+                                <li><a href="javascript:return false;" onclick="goUrl('/news/global.php');">세계</a></li>
+                                <li><a href="javascript:return false;" onclick="goUrl('/news/society.php');">사회</a></li>
+                                <li><a href="javascript:return false;" onclick="goUrl('/news/politics.php');">정치</a></li>
+                                <li><a href="javascript:return false;" onclick="goUrl('/news/entertainment.php');">연예</a></li>
+                                <li><a href="javascript:return false;" onclick="goUrl('/news/sports.php');">스포츠</a></li>
                             </ul>
                         </li>
                         <li class="uc-parent">
@@ -563,12 +564,21 @@ document.addEventListener('DOMContentLoaded', function() {
                                         <div class="uc-navbar-dropdown ft-primary text-unset fs-5 fw-medium p-3 rounded-0 hide-scrollbar w-auto" data-uc-drop=" offset: 0; boundary: !.uc-navbar; animation: uc-animation-slide-top-small; duration: 150;">
                                             <ul class="uc-nav uc-navbar-dropdown-nav" style="margin-top:-15px;">
                                                 <li><a href="javascript:return false;" onclick="goUrl('/news/');" style="color:#22548f"><b>뉴스홈</b></span></a></li>
+                                                <!--
                                                 <li><a href="javascript:return false;" onclick="goUrl('/news/society.php');">사회</a></li>
                                                 <li><a href="javascript:return false;" onclick="goUrl('/news/global.php');">세계</a></li>
                                                 <li><a href="javascript:return false;" onclick="goUrl('/news/political_economy.php');">정치경제</a></li>
                                                 <li><a href="javascript:return false;" onclick="goUrl('/news/entertainment.php');">연예</a></li>
                                                 <li><a href="javascript:return false;" onclick="goUrl('/news/sports.php');">스포츠</a></li>
                                                 <li><a href="javascript:return false;" onclick="goUrl('/news/localnews.php');">로컬</a></li>
+                                                -->
+                                                <li><a href="javascript:return false;" onclick="goUrl('/news/localnews.php');">로컬</a></li>
+                                                <li><a href="javascript:return false;" onclick="goUrl('/news/economy.php');">경제</a></li>
+                                                <li><a href="javascript:return false;" onclick="goUrl('/news/global.php');">세계</a></li>
+                                                <li><a href="javascript:return false;" onclick="goUrl('/news/society.php');">사회</a></li>
+                                                <li><a href="javascript:return false;" onclick="goUrl('/news/politics.php');">정치</a></li>
+                                                <li><a href="javascript:return false;" onclick="goUrl('/news/entertainment.php');">연예</a></li>
+                                                <li><a href="javascript:return false;" onclick="goUrl('/news/sports.php');">스포츠</a></li>
                                                
                                             </ul>
                                         </div>
@@ -784,7 +794,7 @@ document.addEventListener('DOMContentLoaded', function() {
                                                                     <div class="post-meta panel hstack justify-start gap-1 fs-7 fw-medium text-gray-900 text-opacity-60 d-none md:d-flex z-1">
                                                                         <div>
                                                                             <div class="post-category hstack gap-narrow fw-medium">
-                                                                                <a class="text-none text-secondary" href="/news/political_economy.php">정치경제</a>
+                                                                                <a class="text-none text-secondary" href="/news/politics.php">정치</a>
                                                                             </div>
                                                                         </div>
                                                                         <div class="sep d-none md:d-block">❘</div>
@@ -955,7 +965,7 @@ document.addEventListener('DOMContentLoaded', function() {
                                     <div class="block-layout grid-layout vstack gap-3 lg:gap-4 panel overflow-hidden">
                                         <div class="block-header panel border-top pt-2">
                                             <h2 class="h5  -ls-1 xl:-ls-2 m-0 text-inherit hstack gap-1">
-                                                <a class="text-none fw-bold hover:text-primary duration-150" href="/news/political_economy.php">정치경제</a>
+                                                <a class="text-none fw-bold hover:text-primary duration-150" href="/news/economy.php">경제</a>
                                             </h2>
                                         </div>
                                         <div class="block-content mt-n3">

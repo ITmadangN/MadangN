@@ -19,7 +19,7 @@ include("$DOCUMENT_ROOT/news/service/service_news_list.php");
 
 $fn_params = array(
     "page" => 1,
-    "section" => 'lo',
+    "section" => 'international',
     "s_kind" => '',
     "s_keyword" => '',        
     "page_set" => 30,
@@ -30,16 +30,16 @@ $fn_params = array(
     
 );
 
-$st_list = new service_news_list($db, $define_val, $fn_params);
+$international_list = new service_news_list($db, $define_val, $fn_params);
 
 $main="1";
-$sub="3";
+$sub="4";
 $page = "";
 
 $tpl = new BearTemplate("./tpl");
 $tpl->setFile("main", "global.tpl");
 
-$tpl->setLoop("T_SO", $st_list->loop);
+$tpl->setLoop("T_SO", $international_list->loop);
 
 include("$DOCUMENT_ROOT/include/common.php");
 
