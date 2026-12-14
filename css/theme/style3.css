@@ -8444,6 +8444,9 @@ img:hover,
 .w-33pro {
     width: 45% !important;
 }
+.w-30pron {
+    width: 30% !important;
+}
 
 .w-50pro {
     width: 13% !important;
@@ -8503,7 +8506,9 @@ img:hover,
 .w-33pro {
     width: 100% !important;
 }
-
+.w-30pron {
+    width: 100% !important;
+}
 .w-30pro {
     width: 100% !important;
 }

@@ -15,6 +15,7 @@ include("$DOCUMENT_ROOT/admin/include/db.php");
 $g_page = $_COOKIE['page'] ?? 1;
 $s_property_type = $_COOKIE['s_property_type'] ?? '';
 $s_property_sub_type = $_COOKIE['s_property_sub_type'] ?? '';
+$s_property_come_from = $_COOKIE['s_property_come_from'] ?? '';
 $s_state_code = $_COOKIE['s_state_code'] ?? 'CA';
 $s_city_name = $_COOKIE['s_city_name'] ?? '';
 $s_listing_price_start = $_COOKIE['s_listing_price_start'] ?? '';
@@ -40,6 +41,7 @@ $tpl->setVar("S_SELECT_PROPERTY_TYPE",DB_ARRAY_ARRAY_RETURN(-1,$s_property_type,
 $tpl->setVar("S_SELECT_PROPERTY_SUB_TYPE",DB_ARRAY_ARRAY_RETURN(-1,$s_property_sub_type,$db,"common_code","code_sub_name","code_sub_name","code = '{$s_property_type}' order by code_sub_name asc","선택"));
 //$tpl->setVar("S_SELECT_PROPERTY_SUB_TYPE",ARRAY_ARRAY_RETURN($define_val->DEFINE_realestate_property_sub_type[$property_type],-1,$s_property_sub_type,"형태"));
 if($s_state_code != "") $tpl->setVar("S_SELECT_CITY_NAME",DB_ARRAY_ARRAY_RETURN(1,'',$db,"common_code","code_sub_name","code_sub_name","code = '{$s_state_code}' order by code_sub_name asc"));
+$tpl->setVar("S_SELECT_PROPERTY_COME_FROM",ARRAY_ARRAY_RETURN($define_val->DEFINE_realestate_property_come_from,0,''));
 
 $tpl->setVar("G_PAGE", $g_page);
 

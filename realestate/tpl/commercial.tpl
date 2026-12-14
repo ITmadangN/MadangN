@@ -39,22 +39,32 @@
                                           <select class="js-example-basic-multiple fs-6 w-60pro" name="s_city_name[]" id="s_city_name" multiple="multiple">
                                                {{S_SELECT_CITY_NAME}}
                                           </select>  
-                                        <div class="w-276 d-flex items-start justify-between"> 
-                                            <input class="form-control form-control-sm h-40px fs-6 bg-white w-128px" type="text" placeholder="최소가격" id="s_min_price" value="{{S_MIN_PRICE}}"> ~
-                                            <input class="form-control form-control-sm h-40px fs-6 bg-white w-128px" type="text" placeholder="최대가격" id="s_max_price" value="{{S_MAX_PRICE}}">
-                                        
-                                       </div>
+                                            <div class="w-276 d-flex items-start justify-between">
+                                                <input class="form-control form-control-sm h-40px fs-6 bg-white w-128px" type="text" placeholder="최소가격" id="s_min_price" value="{{S_MIN_PRICE}}"> ~
+                                                <input class="form-control form-control-sm h-40px fs-6 bg-white w-128px" type="text" placeholder="최대가격" id="s_max_price" value="{{S_MAX_PRICE}}">
+
+                                           </div>
 
 
-                                            
+                                            <!--
                                             <select class="form-select rounded p-12 w-33pro fs-6 text-gray-400" id="s_property_type" name="s_property_type" onchange="GET_PROPERTY_TYPE_SUB();">
                                                 {{S_SELECT_PROPERTY_TYPE}}
                                             </select>
                                             <select class="form-select rounded p-12 w-33pro fs-6 text-gray-400" id="s_property_sub_type" name="s_property_sub_type">
                                                 {{S_SELECT_PROPERTY_SUB_TYPE}}
-                                             </select>
-                                                <button class="btn btn-primary btn-sm w-15pro tds" onclick="GET_PAGE();" type="button">검색</button>
-                                           </div>
+                                             </select> -->
+                                         <select class="form-select rounded p-12 w-30pron fs-6 text-gray-400" id="s_property_type" name="s_property_type" onchange="GET_PROPERTY_TYPE_SUB();">
+                                             {{S_SELECT_PROPERTY_TYPE}}
+                                         </select>
+                                         <select class="form-select rounded p-12 w-30pron fs-6 text-gray-400" id="s_property_sub_type" name="s_property_sub_type">
+                                             {{S_SELECT_PROPERTY_SUB_TYPE}}
+                                         </select>
+                                         <select class="form-select rounded p-12 w-30pron fs-6 text-gray-400" id="s_property_come_from" name="s_property_come_from">
+                                             {{S_SELECT_PROPERTY_COME_FROM}}
+                                         </select>
+
+                                                <button class="btn btn-primary btn-sm w-12pro tds" onclick="GET_PAGE();" type="button">검색</button>
+                                      </div>
                                       
                                      </form>
 

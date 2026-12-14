@@ -10,6 +10,7 @@ $fn_params = array(
         "s_menu" => $s_menu,
         "s_property_type" => '',
         "s_property_sub_type" => "",
+        "s_property_come_from" => "",
         "s_state_code" => "",
         "s_city_name" => "",
         "s_listing_price_start" => "",

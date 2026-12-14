@@ -26,8 +26,8 @@ class realestate_list
     private string $s_bathrooms_total = "";    
     private string $s_property_type = "";
     private string $s_property_sub_type = "";   // 세부 타입
-    
-    
+
+    private string $s_property_come_from = "";
     private string $s_kind = "";
     private string $s_keyword = "";
     private string $s_nynj = "";
@@ -53,6 +53,7 @@ class realestate_list
     private string $q_bathrooms_total = "";
     private string $q_property_type = "";
     private string $q_property_sub_type = "";
+    private string $q_property_come_from = "";
     private string $q_keyword = "";
     private string $q_agent = "";
     private string $q_office_key = "";    
@@ -78,8 +79,8 @@ class realestate_list
         $this->s_bathrooms_total = $fn_params['s_bathrooms_total'];
         $this->s_property_type = $fn_params['s_property_type'];
         $this->s_property_sub_type = $fn_params['s_property_sub_type'];
-        
-        
+        $this->s_property_come_from = $fn_params['s_property_come_from'];
+//        saveLog("s_property_come_from : ",$this->s_property_come_from);
         // 에이전트 매물리스트
         $this->agent_key = $fn_params['agent_key'];
         $this->office_key = $fn_params['office_key'];
@@ -117,6 +118,12 @@ class realestate_list
         if($this->s_property_sub_type != "-1" && $this->s_property_sub_type != "") {
 
             $this->q_property_sub_type = "AND A.property_sub_type = '{$this->s_property_sub_type}'";
+        }
+
+        if($this->s_property_come_from != "-1" && $this->s_property_come_from != "") {
+            if($this->s_property_come_from == "CRMLS" ) { $this->q_property_come_from = " AND ifnull(A.listing_id,'') != ''  ";}
+            if($this->s_property_come_from == "Pocket Listing" ) { $this->q_property_come_from = " AND ifnull(A.listing_id,'') = ''  ";}
+//            saveLog("q_property_come_from : ",$this->q_property_come_from);
         }
 
         if($this->s_state_code != "-1" && $this->s_state_code != "") {
@@ -213,6 +220,7 @@ class realestate_list
                         {$this->q_bathrooms_total}      
                         {$this->q_agent}
                         {$this->q_office_key}
+                        {$this->q_property_come_from}
                         ";
         
         $row_sql = "SELECT A.* FROM realestate_listing A where A.is_active = 1
@@ -226,6 +234,7 @@ class realestate_list
                         {$this->q_bathrooms_total}             
                         {$this->q_agent}
                         {$this->q_office_key}
+                        {$this->q_property_come_from}
                         ";
                      
         $pagination = new Pagination(

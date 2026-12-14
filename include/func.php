@@ -208,8 +208,8 @@ function DB_ARRAY_ARRAY_RETURN($flag,$cvalue, $db, $table_name, $db_col_name, $d
     if($flag == 0) $return_value .= "<option value=''>전체</option>\n";
     if($flag == -1) $return_value .= "<option value=''>$init_name</option>\n";
 
-    $query = "select $db_col_name, $db_col_value from $table_name where $where";
-
+    $query = "select $db_col_name, $db_col_value from $table_name where  is_active =1 and $where";
+//    saveLog("$query : ",$query);
     $db->query($query);
 
     while ($row = $db->fetch()) {

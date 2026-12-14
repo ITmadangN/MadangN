@@ -62,6 +62,7 @@ function GET_PAGE(state,city,nynj) {
     let s_menu = $("#s_menu").val();
     let s_property_type = $("#s_property_type").val();
     let s_property_sub_type = $("#s_property_sub_type").val();
+    let s_property_come_from = $("#s_property_come_from").val();
     
     let s_listing_price_start = $("#s_min_price").val();
     let s_listing_price_end = $("#s_max_price").val();
@@ -80,6 +81,7 @@ function GET_PAGE(state,city,nynj) {
     Cookies.set('s_property_type', s_property_type, { expires: 1 });
     Cookies.set('s_menu', s_menu, { expires: 1 });
     Cookies.set('s_property_sub_type', s_property_sub_type, { expires: 1 });
+    Cookies.set('s_property_come_from', s_property_come_from, { expires: 1 });
     Cookies.set('s_state_code', s_state_code, { expires: 1 });
     Cookies.set('s_city_name', city_name, { expires: 1 });
     Cookies.set('s_listing_price_start', s_listing_price_start, { expires: 1 });
@@ -100,6 +102,7 @@ function GET_PAGE(state,city,nynj) {
             s_menu : s_menu,
             s_property_type : s_property_type,
             s_property_sub_type : s_property_sub_type,
+            s_property_come_from : s_property_come_from,
             s_state_code : s_state_code,
             s_city_name : city_name,
             s_listing_price_start : s_listing_price_start,

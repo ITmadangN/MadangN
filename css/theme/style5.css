@@ -8278,7 +8278,9 @@ body {
 .w-33pro {
     width: 100% !important
 }
-
+.w-30pron {
+    width: 100% !important
+}
 .trds2{margin-top:20px !important;}
 
 }
@@ -8527,7 +8529,9 @@ img:hover,
 .w-33pro {
     width: 45% !important;
 }
-
+.w-30pron {
+    width: 30% !important;
+}
 .w-50pro {
     width: 13% !important;
 }
@@ -8710,6 +8714,10 @@ div.con_list ul li::before {
 .tds2{margin-bottom:10px !important;}
 
 .w-33pro {
+    width: 100% !important;
+}
+
+.w-30pron {
     width: 100% !important;
 }
 

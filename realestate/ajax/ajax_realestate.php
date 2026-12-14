@@ -26,6 +26,7 @@ if ($ac == "realestate_list") {
         "s_menu" => $_GET['s_menu'] ?? "",
         "s_property_type" => $_GET['s_property_type'] ?? "",
         "s_property_sub_type" => $_GET['s_property_sub_type'] ?? "",
+        "s_property_come_from" => $_GET['s_property_come_from'] ?? "",
         "s_state_code" => $_GET['s_state_code'] ?? "",
         "s_city_name" => $_GET['s_city_name'] ?? "",
         "s_listing_price_start" => $_GET['s_listing_price_start'] ?? "",
