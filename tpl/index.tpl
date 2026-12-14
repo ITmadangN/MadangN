@@ -249,19 +249,27 @@ document.addEventListener('DOMContentLoaded', function() {
                             </ul>
                         </li>
                         <li class="uc-parent">
-                             <a href="javascript:goUrl('/youtube/">유튜브</a>
-                            <ul class="uc-nav-sub" data-uc-nav="">
-                                <li><a href="javascript:return false;" onclick="goUrl('/youtube/');" style="color:#000000"><b>Youtube홈</b></a></li>
-                                        <li><a href="javascript:return false;" onclick="goUrl('/youtube/madangn.php');">MadangN TV</a></li>
-                                        <li><a href="javascript:return false;" onclick="goUrl('/youtube/financial.php');">재정/보험</a></li>
-                                        <li><a href="javascript:return false;" onclick="goUrl('/youtube/realestate.php');">부동산</a></li>
-                                        <li><a href="javascript:return false;" onclick="goUrl('/youtube/rogg.php');">ROGG</a></li>
-                            </ul>
+                             <a href="javascript:goUrl('/youtube/madangn.php">MadangN TV</a>
+                             <ul class="uc-nav-sub" data-uc-nav="">
+                                <!--    <li><a href="javascript:return false;" onclick="goUrl('/youtube/');" style="color:#000000"><b>Youtube홈</b></a></li> -->
+                                    <li><a href="javascript:return false;" onclick="goUrl('/youtube/madangn.php');">MadangN 홈</a></li>
+<!--
+                                  <li><a href="javascript:return false;" onclick="goUrl('/youtube/financial.php');">재정/보험</a></li>
+                                  <li><a href="javascript:return false;" onclick="goUrl('/youtube/realestate.php');">부동산</a></li> -->
+                                <!--
+                                <li><a href="javascript:return false;" onclick="goUrl('/youtube/madangn.php');">미부리</a></li>
+                                <li><a href="javascript:return false;" onclick="goUrl('/youtube/madangn.php');">지금 미국</a></li>
+                                <li><a href="javascript:return false;" onclick="goUrl('/youtube/madangn.php');">미국 지식카페</a></li>
+                                <li><a href="javascript:return false;" onclick="goUrl('/youtube/madangn.php');">보통이 아닌 사람들</a></li>
+                                <li><a href="javascript:return false;" onclick="goUrl('/youtube/madangn.php');">마음아 왜이래</a></li>
+                                <li><a href="javascript:return false;" onclick="goUrl('/youtube/madangn.php');">마당엔쇼츠</a></li>
+                                <li><a href="javascript:return false;" onclick="goUrl('/youtube/madangn.php');">ROGG</a></li> -->
+                                </ul>
                         </li>
                          <li class="uc-parent">
-                             <a href="/community/">커뮤니티</a>
+                             <a href="/community/recruit.php">커뮤니티</a>
                             <ul class="uc-nav-sub" data-uc-nav="">
-                                <li><a href="/community/" style="color:#6351ab"><b>커뮤니티홈</b></a></li>
+                           <!--     <li><a href="/community/" style="color:#6351ab"><b>커뮤니티홈</b></a></li> -->
                                         <li><a href="javascript:return false;" onclick="goUrl('/community/recruit.php');">구인/구직</a></li>
                                         <li><a href="javascript:return false;" onclick="goUrl('/community/market.php');">사고팔고</a></li>
                                         <li><a href="javascript:return false;" onclick="goUrl('/community/business.php');">비지니스 홍보</a></li>
@@ -269,9 +277,9 @@ document.addEventListener('DOMContentLoaded', function() {
                             </ul>
                         </li>
                          <li class="uc-parent">
-                             <a href="/towninfo/">타운정보</a>
+                             <a href="/towninfo/marketsale.php">타운정보</a>
                                 <ul class="uc-nav-sub" data-uc-nav="">
-                                    <li><a href="/towninfo/" style="color:#0b87ab"><b>타운정보홈</b></a></li>
+                                    <!-- <li><a href="/towninfo/" style="color:#0b87ab"><b>타운정보홈</b></a></li> -->
                                         <li><a href="javascript:return false;" onclick="goUrl('/towninfo/marketsale.php');">마켓세일</a></li>
                                         <li><a href="javascript:return false;" onclick="goUrl('/towninfo/find_people.php');">사람찾기</a></li>
                                         <li><a href="javascript:return false;" onclick="goUrl('/towninfo/notification.php');">행사/알림</a></li>
@@ -584,21 +592,22 @@ document.addEventListener('DOMContentLoaded', function() {
                                         </div>
                                     </li>
                                     <li>
-                                        <a href="javascript:return false;" onclick="goUrl('/youtube/');">유튜브<span data-uc-navbar-parent-icon></span></a>
+                                        <a href="javascript:return false;" onclick="goUrl('/youtube/madangn.php');">MadangN TV<span data-uc-navbar-parent-icon></span></a>
 
-                                         <div class="uc-navbar-dropdown ft-primary text-unset fs-5 fw-medium p-3 rounded-0 hide-scrollbar w-auto" data-uc-drop=" offset: 0; boundary: !.uc-navbar; animation: uc-animation-slide-top-small; duration: 150;">
-                                            <ul class="uc-nav uc-navbar-dropdown-nav" style="margin-top:-15px;">
-                                                <li><a href="javascript:return false;" onclick="goUrl('/youtube/');" style="color:#000000"><b>Youtube홈</b></a></li>
-                                                <li><a href="javascript:return false;" onclick="goUrl('/youtube/madangn.php');">MadangN TV</a></li>
-                                                <li><a href="javascript:return false;" onclick="goUrl('/youtube/financial.php');">재정/보험</a></li>
-                                                <li><a href="javascript:return false;" onclick="goUrl('/youtube/realestate.php');">부동산</a></li>
-                                                <li><a href="javascript:return false;" onclick="goUrl('/youtube/rogg.php');">ROGG</a></li>
-                                               
-                                            </ul>
-                                        </div>
-                                    </li>
-                                    <li>
-                                     <!--   <a href="javascript:return false;" onclick="goUrl('/community/');">커뮤니티<span data-uc-navbar-parent-icon></span></a> -->
+                                      <!--   <div class="uc-navbar-dropdown ft-primary text-unset fs-5 fw-medium p-3 rounded-0 hide-scrollbar w-auto" data-uc-drop=" offset: 0; boundary: !.uc-navbar; animation: uc-animation-slide-top-small; duration: 150;">  -->
+                                         <!--   <ul class="uc-nav uc-navbar-dropdown-nav" style="margin-top:-15px;"> -->
+                                            <!--    <li><a href="javascript:return false;" onclick="goUrl('/youtube/');" style="color:#000000"><b>Youtube홈</b></a></li> -->
+                                                <!--   <li><a href="javascript:return false;" onclick="goUrl('/youtube/madangn.php');">MadangN 홈</a></li>
+
+                                                 <li><a href="javascript:return false;" onclick="goUrl('/youtube/financial.php');">재정/보험</a></li>
+                                                 <li><a href="javascript:return false;" onclick="goUrl('/youtube/realestate.php');">부동산</a></li>
+                                                 <li><a href="javascript:return false;" onclick="goUrl('/youtube/rogg.php');">ROGG</a></li> -->
+
+                                             <!--       </ul> -->
+                                        <!--     </div> -->
+                                 </li>
+                                        <li>
+                                         <!--   <a href="javascript:return false;" onclick="goUrl('/community/');">커뮤니티<span data-uc-navbar-parent-icon></span></a> -->
                                         <a href="javascript:return false;" onclick="goUrl('/community/recruit.php');">커뮤니티<span data-uc-navbar-parent-icon></span></a>
 
                                           <div class="uc-navbar-dropdown ft-primary text-unset fs-6 fw-medium p-3 rounded-0 hide-scrollbar w-auto" data-uc-drop=" offset: 0; boundary: !.uc-navbar; animation: uc-animation-slide-top-small; duration: 150;">

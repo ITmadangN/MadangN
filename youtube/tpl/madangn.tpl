@@ -23,7 +23,8 @@
                         <div class="section-inner panel vstack gap-1">
                             <div class="block-header panel text-center">
                                  <div class="head_title">
-					               <h3 class="h5 lg:h5 m-0 fw-bolder">MadangN <span style="color:#b81c1c;">TV</span></h3>
+					         <!--      <h3 class="h5 lg:h5 m-0 fw-bolder">MadangN <span style="color:#b81c1c;">홈</span></h3> -->
+                                     <h3 class="h5 lg:h5 m-0 fw-bolder"> <span style="color:#b81c1c;"></span></h3>
 					              <div><a href="javascript:false;" onclick="GO_SORT(this,'newest');" class="text-none fs-6 fw-semibold nactive">최신순</a> &nbsp; <a href="javascript:false;" onclick="GO_SORT(this,'view');" class="text-none fs-6 fw-semibold">인기순</a></div>
 					             </div>
                             </div>
@@ -37,6 +38,7 @@
 							   <a href="javascript:false;" onclick="GO_SECTION('people');" id="people" class="text-none">보통이 아닌 사람들</a>
 							   <a href="javascript:false;" onclick="GO_SECTION('heart');" id="heart" class="text-none">마음아 왜이래</a>
 							   <a href="javascript:false;" onclick="GO_SECTION('mshorts');" id="mshorts" class="text-none">마당엔쇼츠</a>
+                                <a href="javascript:false;" onclick="GO_SECTION('styb');" id="styb" class="text-none nactive">Save This Yellow Bus</a>
 							</div>
                             <div class="block-content panel">
                                 <div class="row child-cols-6 md:child-cols-4 xl:child-cols-4 g-2" id="result_movie">

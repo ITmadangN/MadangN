@@ -41,7 +41,10 @@ class youtube
         $this->page_set = $fn_params['page_set'];
         $this->block_set = $fn_params['block_set'];
 
-        if($this->s_category_1 != "") {
+        if($this->s_category_2 == "styb") {
+            $this->s_category_1 = 'madangntv';
+        }
+        else if($this->s_category_1 != "") {
 
             $this->q_category_1 = "AND A.category_1 = '{$this->s_category_1}'";
         }
@@ -79,7 +82,7 @@ class youtube
 
         $row_sql = "SELECT B.*, A.youtube_featured_videos_id, A.category_1, A.category_2 FROM youtube_featured_videos A left join youtube_channel_featured_videos B on A.youtube_channel_featured_videos_id = B.youtube_channel_featured_videos_id where A.is_active = 1 {$this->q_category_1} {$this->q_category_2}  order by {$this->q_sort}";
         // $row_sql .= " Limit ".$pagination->limit_regno.", ".$pagination->page_set;
-
+//        saveLog("$row_sql : ",$row_sql);
         $this->db->query($row_sql);
 
         $this->make_data();
