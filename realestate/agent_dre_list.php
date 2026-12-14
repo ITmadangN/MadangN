@@ -1,5 +1,7 @@
 <?php
-
+//ini_set('display_errors', 1);
+//ini_set('display_startup_errors', 1);
+//error_reporting(E_ALL);
 use BearTemplate\BearTemplate;
 use user_service\realestate_list;
 
@@ -91,6 +93,7 @@ if ($p_logo_image_url != "") {
         "s_menu" => $_GET['s_menu'] ?? "",
         "s_property_type" => $_GET['s_property_type'] ?? "",
         "s_property_sub_type" => $_GET['s_property_sub_type'] ?? "",
+        "s_property_come_from" => $_GET['s_property_come_from'] ?? "",
         "s_state_code" => $_GET['s_state_code'] ?? "",
         "s_city_name" => $_GET['s_city_name'] ?? "",
         "s_listing_price_start" => $_GET['s_listing_price_start'] ?? "",
@@ -128,6 +131,7 @@ if ($p_logo_image_url != "") {
             "s_menu" => $_GET['s_menu'] ?? "",
             "s_property_type" => $_GET['s_property_type'] ?? "",
             "s_property_sub_type" => $_GET['s_property_sub_type'] ?? "",
+            "s_property_come_from" => $_GET['s_property_come_from'] ?? "",
             "s_state_code" => $_GET['s_state_code'] ?? "",
             "s_city_name" => $_GET['s_city_name'] ?? "",
             "s_listing_price_start" => $_GET['s_listing_price_start'] ?? "",
