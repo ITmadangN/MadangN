@@ -38,7 +38,7 @@
 							   <a href="javascript:false;" onclick="GO_SECTION('people');" id="people" class="text-none">보통이 아닌 사람들</a>
 							   <a href="javascript:false;" onclick="GO_SECTION('heart');" id="heart" class="text-none">마음아 왜이래</a>
 							   <a href="javascript:false;" onclick="GO_SECTION('mshorts');" id="mshorts" class="text-none">마당엔쇼츠</a>
-                                <a href="javascript:false;" onclick="GO_SECTION('styb');" id="styb" class="text-none nactive">Save This Yellow Bus</a>
+                                <a href="javascript:false;" onclick="GO_SECTION('roggstyb');" id="roggstyb" class="text-none nactive">ROGG</a>
 							</div>
                             <div class="block-content panel">
                                 <div class="row child-cols-6 md:child-cols-4 xl:child-cols-4 g-2" id="result_movie">

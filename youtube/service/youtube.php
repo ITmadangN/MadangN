@@ -41,15 +41,17 @@ class youtube
         $this->page_set = $fn_params['page_set'];
         $this->block_set = $fn_params['block_set'];
 
-        if($this->s_category_2 == "styb") {
-            $this->s_category_1 = 'madangntv';
+        if($this->s_category_2 == "roggstyb") {
+
+            $this->q_category_1 = "AND A.category_1 = 'rogg'";
+
         }
         else if($this->s_category_1 != "") {
 
             $this->q_category_1 = "AND A.category_1 = '{$this->s_category_1}'";
         }
 
-        if($this->s_category_2 != "") {
+        if($this->s_category_2 != "" && $this->s_category_2 != "roggstyb") {
 
             $this->q_category_2 = "AND A.category_2 = '{$this->s_category_2}'";
         }

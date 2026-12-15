@@ -18,8 +18,9 @@ function GO_SECTION(cate) {
     target.siblings().removeClass('nactive');
 
     target.addClass('nactive');
-
     if(cate !== "") category_2 = cate
+    // console.log ('c1 '+category_1);
+    // console.log ('c2 '+category_2);
     GET_HTML();
 
 }

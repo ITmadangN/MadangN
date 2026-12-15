@@ -26,8 +26,8 @@ class realestate_list_index
     private string $s_bathrooms_total = "";    
     private string $s_property_type = "";
     private string $s_property_sub_type = "";   // 세부 타입
-    
-    
+
+
     private string $s_kind = "";
     private string $s_keyword = "";
     private string $s_nynj = "";
@@ -81,7 +81,7 @@ class realestate_list_index
         $this->s_bathrooms_total = $fn_params['s_bathrooms_total'];
         $this->s_property_type = $fn_params['s_property_type'];
         $this->s_property_sub_type = $fn_params['s_property_sub_type'];
-        
+
         
         // 에이전트 매물리스트
         $this->agent_key = $fn_params['agent_key'];
