@@ -34,11 +34,11 @@
 							<div class="youtube_cate text-gray-500 fw-medium gap-2 lg:gap-3">
                                <a href="javascript:false;" onclick="GO_SECTION('miburi');" id="miburi" class="text-none nactive">미부리</a>
 							   <a href="javascript:false;" onclick="GO_SECTION('nowusa');" id="nowusa" class="text-none">지금 미국</a>
-							   <a href="javascript:false;" onclick="GO_SECTION('cafe');" id="cafe" class="text-none">미국 지식카페</a>
+							   <a href="javascript:false;" onclick="GO_SECTION('cafe');" id="cafe" class="text-none">미국 지식 카페</a>
 							   <a href="javascript:false;" onclick="GO_SECTION('people');" id="people" class="text-none">보통이 아닌 사람들</a>
 							   <a href="javascript:false;" onclick="GO_SECTION('heart');" id="heart" class="text-none">마음아 왜이래</a>
-							   <a href="javascript:false;" onclick="GO_SECTION('mshorts');" id="mshorts" class="text-none">마당엔쇼츠</a>
-                                <a href="javascript:false;" onclick="GO_SECTION('roggstyb');" id="roggstyb" class="text-none nactive">ROGG</a>
+							   <a href="javascript:false;" onclick="GO_SECTION('mshorts');" id="mshorts" class="text-none">마당엔 쇼츠</a>
+                                <a href="javascript:false;" onclick="GO_SECTION('rogg');" id="rogg" class="text-none nactive">ROGG</a>
 							</div>
                             <div class="block-content panel">
                                 <div class="row child-cols-6 md:child-cols-4 xl:child-cols-4 g-2" id="result_movie">
@@ -60,5 +60,11 @@
 <script defer src="/js/libs/jquery.min.js"></script>
 <script defer src="/js/youtube/youtube_common.js"></script>
 <script defer src="/js/iibiz_common.js"></script>
-
+<script>
+    if (window.location.search.includes('section=')) {
+        // 주소창의 ?section=nowusa 부분을 제거하고 /youtube/madangn.php 만 남김
+        const cleanUrl = window.location.pathname;
+        window.history.replaceState({}, document.title, cleanUrl);
+    }
+</script>
 <!-- INCLUDE FILE '../include/footer.php' -->

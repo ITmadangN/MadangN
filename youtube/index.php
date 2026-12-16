@@ -40,6 +40,7 @@ $tpl->setLoop("M_MSHORTS", $youtube_home->m_mshorts);
 $tpl->setLoop("M_EDITORS", $youtube_home->m_editors);
 
 $tpl->setLoop("M_MADANGNTV", $youtube_home->m_madangtv);
+$tpl->setLoop("M_MADANGNTV_OTHERS", $youtube_home->m_madangntv_others);
 
 $tpl->setLoop("M_INSURE", $youtube_home->m_insure);
 

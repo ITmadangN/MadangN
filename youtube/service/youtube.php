@@ -41,7 +41,7 @@ class youtube
         $this->page_set = $fn_params['page_set'];
         $this->block_set = $fn_params['block_set'];
 
-        if($this->s_category_2 == "roggstyb") {
+        if($this->s_category_2 == "rogg") {
 
             $this->q_category_1 = "AND A.category_1 = 'rogg'";
 
@@ -51,7 +51,7 @@ class youtube
             $this->q_category_1 = "AND A.category_1 = '{$this->s_category_1}'";
         }
 
-        if($this->s_category_2 != "" && $this->s_category_2 != "roggstyb") {
+        if($this->s_category_2 != "" && $this->s_category_2 != "rogg") {
 
             $this->q_category_2 = "AND A.category_2 = '{$this->s_category_2}'";
         }

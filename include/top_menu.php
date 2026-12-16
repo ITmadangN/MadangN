@@ -11,8 +11,8 @@
 <!-- IF END 'MAIN1_NAV' -->
 
 <!-- IF START 'MAIN2_NAV' -->
-<!-- <li {{SUB1}}><a href="javascript:return false;" onclick="goUrl('/youtube/');">유튜브홈</a></li> -->
-  <li {{SUB2}}><a href="javascript:return false;" onclick="goUrl('/youtube/madangn.php');">MadangN 홈</a></li>
+<li {{SUB1}}><a href="javascript:return false;" onclick="goUrl('/youtube/');">MadangN TV 홈</a></li>
+<li {{SUB2}}><a href="javascript:return false;" onclick="goUrl('/youtube/madangn.php');">MadangN 홈</a></li>
 <!--
 <li {{SUB3}}><a href="javascript:return false;" onclick="goUrl('/youtube/financial.php');">재정/보험</a></li>
 <li {{SUB4}}><a href="javascript:return false;" onclick="goUrl('/youtube/realestate.php');">부동산</a></li>

@@ -132,7 +132,7 @@
                 <li class="uc-parent">
                     <a href="javascript:return false;" onclick="goUrl('/news/');">뉴스</a>
                     <ul class="uc-nav-sub" data-uc-nav="">
-                        <li><a href="javascript:return false;" onclick="goUrl('/news/');">뉴스홈h1</span></a></li>
+                <!--        <li><a href="javascript:return false;" onclick="goUrl('/news/');">뉴스홈h1</span></a></li> -->
 <!--                        <li><a href="javascript:return false;" onclick="goUrl('/news/society.php');">사회</a></li>-->
 <!--                        <li><a href="javascript:return false;" onclick="goUrl('/news/global.php');">세계</a></li>-->
 <!--                        <li><a href="javascript:return false;" onclick="goUrl('/news/political_economy.php');">정치경제</a></li>-->
@@ -184,7 +184,7 @@
                     <a href="javascript:return false;" onclick="goUrl('/realestate/');">부동산</a>
                  <!--   <a href="javascript:void(0);" onclick="goUrl('/realestate/?popup=y');">부동산<span data-uc-navbar-parent-icon></span></a> -->
                     <ul class="uc-nav-sub" data-uc-nav="">
-                        <li><a href="javascript:return false;" onclick="goUrl('/realestate/');">부동산홈</a></li>
+                   <!--     <li><a href="javascript:return false;" onclick="goUrl('/realestate/');">부동산홈</a></li> -->
                         <li><a href="javascript:return false;" onclick="goUrl('/realestate/house.php');">주택</a></li>
                         <li><a href="javascript:return false;" onclick="goUrl('/realestate/rent.php');">렌트</a></li>
                         <li><a href="javascript:return false;" onclick="goUrl('/realestate/commercial.php');">커머셜</a></li>
@@ -450,7 +450,7 @@
                                 <a href="javascript:return false;"  onclick="goUrl('/news/');" {{MAIN1}}>뉴스<span data-uc-navbar-parent-icon></span></a>
                                 <div class="uc-navbar-dropdown ft-primary text-unset fs-5 fw-medium p-3 rounded-0 hide-scrollbar w-auto" data-uc-drop=" offset: 0; boundary: !.uc-navbar; animation: uc-animation-slide-top-small; duration: 150;">
                                     <ul class="uc-nav uc-navbar-dropdown-nav" style="margin-top:-15px;">
-                                        <li><a href="javascript:return false;" onclick="goUrl('/news/');" style="color:#22548f"><b>뉴스홈</b></span></a></li>
+                               <!--         <li><a href="javascript:return false;" onclick="goUrl('/news/');" style="color:#22548f"><b>뉴스홈</b></span></a></li> -->
 <!--                                        <li><a href="javascript:return false;" onclick="goUrl('/news/society.php');">사회</a></li>-->
 <!--                                        <li><a href="javascript:return false;" onclick="goUrl('/news/global.php');">세계</a></li>-->
 <!--                                        <li><a href="javascript:return false;" onclick="goUrl('/news/political_economy.php');">정치경제</a></li>-->
@@ -469,19 +469,26 @@
                                 </div>
                             </li>
                             <li>
-                                <a href="/youtube/madangn.php" {{MAIN2}}>MadangN TV<span data-uc-navbar-parent-icon></span></a>
+                                <a href="/youtube/" {{MAIN2}}>MadangN TV<span data-uc-navbar-parent-icon></span></a>
 
-                            <!--    <div class="uc-navbar-dropdown ft-primary text-unset fs-5 fw-medium p-3 rounded-0 hide-scrollbar w-auto" data-uc-drop=" offset: 0; boundary: !.uc-navbar; animation: uc-animation-slide-top-small; duration: 150;"> -->
-                                    <!--   <ul class="uc-nav uc-navbar-dropdown-nav" style="margin-top:-15px;"> -->
+                               <div class="uc-navbar-dropdown ft-primary text-unset fs-5 fw-medium p-3 rounded-0 hide-scrollbar w-auto" data-uc-drop=" offset: 0; boundary: !.uc-navbar; animation: uc-animation-slide-top-small; duration: 150;">
+                                       <ul class="uc-nav uc-navbar-dropdown-nav" style="margin-top:-15px;">
                                     <!--     <li><a href="javascript:return false;" onclick="goUrl('/youtube/');" style="color:#000000"><b>Youtube홈</b></a></li> -->
-                                        <!--      <li><a href="javascript:return false;" onclick="goUrl('/youtube/madangn.php');">MadangN 홈</a></li>
+                                            <li><a href="javascript:return false;" onclick="goUrl('/youtube/madangn.php');">MadangN 홈</a></li>
+                                           <!--
+                                              <li><a href="javascript:return false;" onclick="goUrl('/youtube/financial.php');">재정/보험</a></li>
+                                              <li><a href="javascript:return false;" onclick="goUrl('/youtube/realestate.php');">부동산</a></li>
+                                              <li><a href="javascript:return false;" onclick="goUrl('/youtube/rogg.php');">ROGG</a></li> -->
+                                           <li><a href="javascript:return false;" onclick="goUrl('/youtube/madangn.php?section=miburi');">미부리</a></li>
+                                           <li><a href="javascript:return false;" onclick="goUrl('/youtube/madangn.php?section=nowusa');">지금 미국</a></li>
+                                           <li><a href="javascript:return false;" onclick="goUrl('/youtube/madangn.php?section=cafe');">미국 지식 카페</a></li>
+                                           <li><a href="javascript:return false;" onclick="goUrl('/youtube/madangn.php?section=people');">보통이 아닌 사람들</a></li>
+                                           <li><a href="javascript:return false;" onclick="goUrl('/youtube/madangn.php?section=heart');">마음아 왜이래</a></li>
+                                           <li><a href="javascript:return false;" onclick="goUrl('/youtube/madangn.php?section=mshorts');">마당엔 쇼츠</a></li>
+                                           <li><a href="javascript:return false;" onclick="goUrl('/youtube/madangn.php?section=rogg');">ROGG</a></li>
 
-                                            <li><a href="javascript:return false;" onclick="goUrl('/youtube/financial.php');">재정/보험</a></li>
-                                            <li><a href="javascript:return false;" onclick="goUrl('/youtube/realestate.php');">부동산</a></li>
-                                            <li><a href="javascript:return false;" onclick="goUrl('/youtube/rogg.php');">ROGG</a></li> -->
-
-                                    <!-- </ul> -->
-                            <!--   </div> -->
+                                      </ul>
+                               </div>
                            </li>
                            <li>
                                <a href="/community/recruit.php" {{MAIN3}}>커뮤니티<span data-uc-navbar-parent-icon></span></a>
@@ -522,7 +529,7 @@
                                        </a> -->
                                        <div class="uc-navbar-dropdown ft-primary text-unset fs-6 fw-medium p-3 rounded-0 hide-scrollbar w-auto" data-uc-drop=" offset: 0; boundary: !.uc-navbar; animation: uc-animation-slide-top-small; duration: 150;">
                                            <ul class="uc-nav uc-navbar-dropdown-nav" style="margin-top:-15px;">
-                                               <li><a href="/realestate" style="color:#f39c04"><b>부동산홈</b></a></li>
+                                             <!--  <li><a href="/realestate" style="color:#f39c04"><b>부동산홈</b></a></li> -->
                                                <li><a href="javascript:return false;" onclick="goUrl('/realestate/house.php');">주택</a></li>
                                                <li><a href="javascript:return false;" onclick="goUrl('/realestate/rent.php');">렌트</a></li>
                                                <li><a href="javascript:return false;" onclick="goUrl('/realestate/commercial.php');">커머셜</a></li>

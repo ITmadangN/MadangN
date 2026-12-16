@@ -107,6 +107,7 @@ class agent_list
                                 from realestate_listing
                                 where standard_status in('Active','ComingSoon')
                                 and list_office_key in('3288918' ,'3285640' ,'3286864','5602073')
+                                and property_type <> 'ResidentialLease'
                                 group by list_agent_key ) B on A.agent_key = B.list_agent_key
                     where A.is_active = 1 
                       and ( A.is_preminum_agent = 1  or A.has_active_listings = 1 or ( A.has_active_advertisement = 1 and A.is_approved = 1 ) )

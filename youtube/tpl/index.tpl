@@ -62,6 +62,7 @@
     </div>
 </div>
 
+<!-- Top 6  Section start -->
 <div class="section panel overflow-hidden swiper-parent">
     <div class="max-w-xl">
         <div class="section-inner panel vstack gap-2">
@@ -191,8 +192,9 @@
 
 </div>
 
+<!-- Section end -->
 
-<!-- Section start -->
+<!-- Latest Video Section start -->
 <div class="section panel overflow-hidden swiper-parent sdtd" style="margin-top: 0.5rem !important">
     <div class="section-outer panel">
         <div class="max-w-xl">
@@ -246,7 +248,7 @@
 <!-- Section end -->
 
 
-<!-- Section start -->
+<!-- Popular Video Section start -->
 <div class="section panel overflow-hidden swiper-parent sdtd" style="margin-top: 0.5rem !important">
     <div class="section-outer panel">
         <div class="max-w-xl">
@@ -300,13 +302,13 @@
 <!-- Section end -->
 
 
-<!-- Section start -->
+<!-- 마당엔 쇼츠 Section start -->
 <div class="section panel overflow-hidden swiper-parent border mt-r1">
     <div class="section-outer panel py-3">
         <div class="container max-w-xl">
             <div class="section-inner panel vstack gap-4">
                 <div class="section-content">
-                    <div class="row child-cols-12 pt-0 mt-n2 sm:pt-1 sm:mt-0">
+                    <div class="row child-cols-12 pt-0 mt-n2 sm:pt-1 sm:mt-0">f
 
 
                         <div id="shorts-A" class="ms-total-wrap">
@@ -361,12 +363,12 @@
 <!-- Section end -->
 
 
-<!-- Section start -->
+<!-- Banner Section start -->
 <div class="section panel overflow-hidden mt-r1">
     <div class="section-outer panel">
         <div class="max-w-100">
             <div class="section-inner">
-                <a class="text-none" href="#" target="_blank" rel="nofollow">
+                <a class="text-none" href="https://www.youtube.com/@spoontv_Korean" target="_blank" rel="nofollow">
                     <img class="d-none md:d-block"
                          src="/images/youtube/youtube_img1.gif" alt="#">
                     <img class="d-block md:d-none"
@@ -380,7 +382,7 @@
 <!-- Section start -->
 
 
-<!-- Section start -->
+<!-- Editor's Pick Section start -->
 <div class="section panel overflow-hidden swiper-parent mt-r1 sdtd">
     <div class="section-outer panel py-2">
         <div class="max-w-xl">
@@ -433,7 +435,7 @@
 <!-- Section end -->
 
 
-<!-- Section start -->
+<!-- MadangN TV Section start -->
 <div class="section panel overflow-hidden swiper-parent mt-r2 sdtd">
     <div class="section-outer panel py-2">
         <div class="max-w-xl">
@@ -441,11 +443,13 @@
 
                 <div class="section-header panel vstack items-center justify-center text-center gap-1 mt-1">
                     <h2 class="h4  fw-bold -ls-1 xl:-ls-2 m-0 text-inherit hstack gap-1">
-                        <a class="text-none hover:text-primary duration-150" href="/youtube/madangn.php">MadangN TV <a
+                        <a class="text-none hover:text-primary duration-150" href="/youtube/madangn.php">MadangN 홈 <a
                                     href="https://www.youtube.com/@madangn5253" target="_blank"><i
                                         class="fa fa-youtube-play" aria-hidden="true" style="color:#ff0000;"></i></a>
                     </h2>
                 </div>
+
+
                 <div class="block-layout carousel-layout vstack gap-2 lg:gap-3 panel mt-r1">
                     <div class="block-content panel">
                         <div class="swiper"
@@ -479,6 +483,42 @@
                         </div>
                     </div>
                 </div>
+
+
+                <div class="block-layout carousel-layout vstack gap-2 lg:gap-3 panel mt-r1">
+                    <div class="block-content panel">
+                        <div class="swiper"
+                             data-uc-swiper="items: 1; gap: 16; dots: .dot-nav; next: .nav-next2; prev: .nav-prev2;"
+                             data-uc-swiper-s="items: 3; gap: 24;" data-uc-swiper-l="items: 3; gap: 18;">
+                            <div class="swiper-wrapper">
+                                <!-- LOOP START 'M_MADANGNTV_OTHERS' -->
+                                <div class="swiper-slide">
+                                    <div>
+                                        <article class="post type-post panel uc-transition-toggle">
+                                            <div class="col-auto">
+                                                <div class="post-media panel overflow-hidden w-full">
+                                                    <img src="{{M_MADANGNTV_OTHERS.T_IMG}}" data-src="{{M_MADANGNTV_OTHERS.T_IMG}}"
+                                                         alt="#" data-uc-img="loading: lazy">
+                                                    <a href="#uc-youtube-modal" class="position-cover youtube-trigger"
+                                                       data-video-id="{{M_MADANGNTV_OTHERS.T_VIDEO_ID}}" data-uc-toggle
+                                                       style="z-index: 20;"></a>
+                                                </div>
+                                            </div>
+                                        </article>
+                                    </div>
+                                </div>
+                                <!-- LOOP END 'M_MADANGNTV_OTHERS' -->
+                            </div>
+                        </div>
+                        <div class="swiper-nav nav-prev2 position-absolute top-50 start-20 translate-middle btn btn-alt-primary text-black rounded-circle p-0 border shadow-xs w-32px h-32px z-1">
+                            <i class="icon-1 unicon-chevron-left"></i>
+                        </div>
+                        <div class="swiper-nav nav-next2 position-absolute top-50 end-10 translate-middle btn btn-alt-primary text-black rounded-circle p-0 border shadow-xs w-32px h-32px z-1">
+                            <i class="icon-1 unicon-chevron-right"></i>
+                        </div>
+                    </div>
+                </div>
+
             </div>
         </div>
     </div>
@@ -487,12 +527,12 @@
 <!-- Section end -->
 
 
-<!-- Section start -->
+<!-- Banner Section start -->
 <div class="section panel overflow-hidden mt-1">
     <div class="section-outer panel">
         <div class="max-w-100">
             <div class="section-inner">
-                <a class="text-none" href="#" target="_blank" rel="nofollow">
+                <a class="text-none" href="https://bridgeoneins.com/" target="_blank" rel="nofollow">
                     <img class="d-none md:d-block"
                          src="/images/youtube/youtube_img2.gif" alt="#">
                     <img class="d-block md:d-none"
@@ -506,7 +546,8 @@
 <!-- Section start -->
 
 
-<!-- Section start -->
+<!-- 재정/보험 Section start -->
+<!--
 <div class="section panel overflow-hidden swiper-parent mt-r1 sdtd">
     <div class="section-outer panel py-2">
         <div class="max-w-xl">
@@ -525,7 +566,7 @@
                              data-uc-swiper="items: 1; gap: 16; dots: .dot-nav; next: .nav-next; prev: .nav-prev;"
                              data-uc-swiper-s="items: 3; gap: 24;" data-uc-swiper-l="items: 3; gap: 18;">
                             <div class="swiper-wrapper">
-                                <!-- LOOP START 'M_INSURE' -->
+
                                 <div class="swiper-slide">
                                     <div>
                                         <article class="post type-post panel uc-transition-toggle">
@@ -541,7 +582,7 @@
                                         </article>
                                     </div>
                                 </div>
-                                <!-- LOOP END 'M_INSURE' -->
+
                             </div>
                         </div>
                         <div class="swiper-nav nav-prev position-absolute top-50 start-20 translate-middle btn btn-alt-primary text-black rounded-circle p-0 border shadow-xs w-32px h-32px z-1">
@@ -556,10 +597,11 @@
         </div>
     </div>
 </div>
-
+-->
 <!-- Section end -->
 
-<!-- Section start -->
+<!--  재정/보험 other Section start -->
+<!--
 <div class="section panel overflow-hidden swiper-parent mt-n2 sdtd" style="margin-top:5px !important;">
     <div class="section-outer panel">
         <div class="max-w-xl">
@@ -572,7 +614,7 @@
                              data-uc-swiper="items: 1; gap: 16; dots: .dot-nav; next: .nav-next; prev: .nav-prev;"
                              data-uc-swiper-s="items: 3; gap: 24;" data-uc-swiper-l="items: 3; gap: 18;">
                             <div class="swiper-wrapper">
-                                <!-- LOOP START 'M_INSURE_OTHER' -->
+
                                 <div class="swiper-slide">
                                     <div>
                                         <article class="post type-post panel uc-transition-toggle">
@@ -589,7 +631,7 @@
                                         </article>
                                     </div>
                                 </div>
-                                <!-- LOOP END 'M_INSURE_OTHER' -->
+
 
                             </div>
                         </div>
@@ -605,11 +647,13 @@
         </div>
     </div>
 </div>
-
+-->
 <!-- Section end -->
 
 
+
 <!-- Section start -->
+<!--
 <div class="section panel overflow-hidden swiper-parent border mt-r3">
     <div class="section-outer panel py-3">
         <div class="container max-w-xl">
@@ -644,7 +688,7 @@
                             </div>
                             <div class="ms-right">
                                 <div class="ms-track-container" style="transform: translate3d(0px, 0px, 0px);">
-                                    <!-- LOOP START 'M_ISHORTS' -->
+
                                     <div class="ms-item">
                                         <a href="#uc-youtube-modal" class="youtube-trigger" data-video-id="{{M_ISHORTS.T_VIDEO_ID}}" data-uc-toggle="" role="button">
                                             <div class="ms-img-box">
@@ -653,14 +697,12 @@
                                         </a>
                                     </div>
 
-                                    <!-- LOOP END 'M_ISHORTS' -->
+
                                 </div>
                             </div>
 
                         </div>
 
-
-                        <!-- 쇼츠 end -->
 
 
                         <script>
@@ -733,7 +775,7 @@
                                     window.addEventListener('load', launch);
                                 }
                             })();
-                        </script><!-- 쇼츠 end -->
+                        </script>
 
                     </div>
                 </div>
@@ -741,10 +783,12 @@
         </div>
     </div>
 </div>
+-->
 <!-- Section end -->
 
 
-<!-- Section start -->
+<!-- Banner Section start -->
+<!--
 <div class="section panel overflow-hidden mt-r1">
     <div class="section-outer panel">
         <div class="max-w-100">
@@ -759,11 +803,12 @@
         </div>
     </div>
 </div>
+-->
+<!-- Banner Section end -->
 
-<!-- Section start -->
 
-
-<!-- Section start -->
+<!-- 부동산 Section start -->
+<!--
 <div class="section panel overflow-hidden pb-2 mt-1">
     <div class="section-outer panel">
         <div class="max-w-xl">
@@ -775,7 +820,7 @@
                 </div>
                 <div class="section-content mt-r3">
                     <div class="row child-cols-6 md:child-cols-4 lg:child-cols-3 g-2">
-                        <!-- LOOP START 'M_REALESTATE' -->
+
                         <div>
                             <article
                                     class="post type-post panel hstack sm:vstack items-start gap-0 p-0 overflow-hidden">
@@ -791,7 +836,6 @@
 
                             </article>
                         </div>
-                        <!-- LOOP END 'M_REALESTATE' -->
 
 
                     </div>
@@ -801,8 +845,8 @@
         </div>
     </div>
 </div>
-
-<!-- Section end -->
+ -->
+<!-- 부동산 Section end -->
 
 
 <!-- Section start -->
@@ -813,7 +857,7 @@
                 <div class="section-header panel vstack items-center justify-center text-center gap-1 mt-1">
                     <h2 class="h4  fw-bold -ls-1 xl:-ls-2 m-0 text-inherit hstack gap-1">
                         <a class="text-none hover:text-primary duration-150"
-                           href="/youtube/rogg.php?section=styb">ROGG</a>
+                           href="/youtube/madangn.php?section=rogg">ROGG</a>
                     </h2>
                 </div>
                 <div class="section-content mt-r3">
@@ -920,6 +964,78 @@
         }
 
 </script>
+<script>
+    (function () {
+        /**
+         * @param {string} sliderId - 슬라이더 고유 ID
+         */
+        function initMadangSlider(sliderId) {
+            const root = document.getElementById(sliderId);
+            if (!root) return;
+
+            const track = root.querySelector('.ms-track-container');
+            const btnPrev = root.querySelector('.ms-prev');
+            const btnNext = root.querySelector('.ms-next');
+            const items = track.querySelectorAll('.ms-item');
+
+            // 해당 슬라이더 전용 인덱스
+            let currentIndex = 0;
+
+            function updateSliderPosition() {
+                const visibleItems = window.innerWidth <= 991 ? 2 : 3;
+                const maxIdx = Math.max(0, items.length - visibleItems);
+
+                // 범위 보정
+                if (currentIndex < 0) currentIndex = 0;
+                if (currentIndex > maxIdx) currentIndex = maxIdx;
+
+                // 정확한 실제 너비 측정 (클릭 시점에 실시간 계산)
+                const itemWidth = items[0].getBoundingClientRect().width;
+                const gap = 15;
+                const moveX = currentIndex * (itemWidth + gap);
+
+                track.style.transform = `translate3d(-${moveX}px, 0, 0)`;
+            }
+
+            // 클릭 이벤트 (캡처링 true 옵션으로 다른 스크립트보다 우선 실행)
+            btnPrev.addEventListener('click', function (e) {
+                e.preventDefault();
+                e.stopImmediatePropagation(); // 다른 이벤트 리스너 실행 방지
+                currentIndex--;
+                updateSliderPosition();
+            }, true);
+
+            btnNext.addEventListener('click', function (e) {
+                e.preventDefault();
+                e.stopImmediatePropagation();
+                currentIndex++;
+                updateSliderPosition();
+            }, true);
+
+            // 리사이즈 시 초기화 및 위치 재조정
+            window.addEventListener('resize', function () {
+                currentIndex = 0;
+                updateSliderPosition();
+            });
+
+            // 초기 로딩 지연 대응 (이미지 로딩 등으로 인한 너비 오차 방지)
+            setTimeout(updateSliderPosition, 500);
+        }
+
+        // 문서가 준비되면 슬라이더들 가동
+        function launch() {
+            initMadangSlider('shorts-A');
+            // initMadangSlider('shorts-B');
+        }
+
+        if (document.readyState === 'complete') {
+            launch();
+        } else {
+            window.addEventListener('load', launch);
+        }
+    })();
+</script>
+
 <script defer src="/js/iibiz_common.js"></script>
 
 <!-- INCLUDE FILE '../include/footer.php' -->
