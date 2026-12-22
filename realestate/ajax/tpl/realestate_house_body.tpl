@@ -4,7 +4,8 @@
                     <div class="post-media panel overflow-hidden">
 
                         <!-- 2. 오른쪽: 값이 있을 때만 50% 너비의 빨간 배경으로 덮음 (값이 없으면 CSS로 자동 숨김) -->
-                        <div class="sale come-from-badge" style="background:#dc1e44; width:50%; left: auto; right: 0; text-align: right; z-index: 2;">{{T_LOOP.T_LISTING_COME_FROM}}</div>
+                    <!--    <div class="sale come-from-badge" style="background:#dc1e44; width:50%; left: auto; right: 0; text-align: right; z-index: 2;">{{T_LOOP.T_LISTING_COME_FROM}}</div> -->
+                        <div class="sale come-from-badge" style="background:#dc1e44; width: auto; height: auto; left: auto; right: 0; top: 0; line-height: 1.2; padding: 4px 8px; font-size: 11px; white-space: nowrap; border-radius: 0; z-index: 2;">{{T_LOOP.T_LISTING_COME_FROM}}</div>
 
 
                         <div class="featured-image bg-gray-25 ratio ratio-3x2">
