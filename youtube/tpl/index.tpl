@@ -69,7 +69,7 @@
 
 
             <div class="row child-cols-12 g-2">
-                <div class="lg:col-9">
+                <div class="lg:col-12">
                     <div class="block-layout slider-layout swiper-parent uc-dark">
                         <div class="block-content panel uc-visible-toggle">
 
@@ -81,7 +81,7 @@
 
                                     <!-- LOOP START 'M_TOP' -->
                                     <div class="swiper-slide"
-                                         style="width: 924px; transition-duration: 300ms; opacity: 0; transform: translate3d(0px, 0px, 0px);"
+                                         style=" transition-duration: 300ms; opacity: 0; transform: translate3d(0px, 0px, 0px);"
                                          role="group" aria-label="{{M_TOP.T_NO}}">
                                         <article
                                                 class="post type-post panel uc-transition-toggle vstack gap-2 lg:gap-3 h-100 overflow-hidden uc-dark">
@@ -135,7 +135,7 @@
                     </div>
                 </div>
 
-
+<!--
                 <div class="lg:col-3">
                     <div class="panel">
                         <div class="row child-cols-12 sm:child-cols-6 lg:child-cols-12 g-2">
@@ -186,6 +186,8 @@
                     </div>
 
                 </div>
+                -->
+
             </div>
         </div>
     </div>

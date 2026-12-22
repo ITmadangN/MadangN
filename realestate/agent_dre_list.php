@@ -24,6 +24,7 @@ $key = $_GET["key"];
 
 //$sql = "SELECT A.* FROM realestate_agents A where A.agent_key = :key and is_active = 1";
 $sql = "SELECT A.* FROM realestate_agents A where A.agent_dre_license = :key and is_active = 1 limit 0,1";
+
 $placeholders = ['key' => $key];
 $result = $db->query($sql, $placeholders);
 
@@ -65,6 +66,7 @@ $p_office_address2 = "";
 $sql = "SELECT * FROM realestate_office WHERE office_key = :office_key limit 0,1";
 $placeholders = ['office_key' => $p_office_key];
 $result = $db->query($sql, $placeholders);
+
 if (!$result) $p_logo_image_url = "";
 else { $row = $db->fetch();
         if (!$row) $p_logo_image_url = "";

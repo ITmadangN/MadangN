@@ -44,8 +44,12 @@ class realestate_list_index
 
     public array $loop_house = array();
     public array $loop_rent = array();
+    public array $loop_residential_income = array();
     public array $loop_commercial = array();
+    public array $loop_commercial_lease = array();
     public array $loop_business = array();
+    public array $loop_land = array();
+
     public string $paging;              
 
     private string $q_state_code = "";
@@ -245,12 +249,36 @@ class realestate_list_index
                 AND M.media_type IN ('Jpeg', 'jpg', 'png', 'gif')
             WHERE
                 A.is_active = 1
-                AND A.property_type IN ('CommercialLease', 'ResidentialLease')
+                AND A.property_type IN ('ResidentialLease')
                 and (A.list_office_key = '3288918' or A.list_office_key = '3285640' or A.list_office_key = '3286864')
             ORDER BY A.listing_contract_date DESC
             LIMIT {$this->page_set}
         )
+        
+        UNION ALL
 
+        (
+            SELECT
+                A.*,
+                'ResidentialIncome' as menu_type,
+                M.realestate_listing_media_id,
+                M.media_url,
+                M.created_at AS media_created_at,
+                M.is_show_website AS media_is_show_website,
+                '7' AS property_group
+            FROM realestate_listing AS A
+            INNER JOIN realestate_listing_media AS M
+                ON M.realestate_listing_id = A.realestate_listing_id
+                AND M.is_primary = 1
+                AND M.media_type IN ('Jpeg', 'jpg', 'png', 'gif')
+            WHERE
+                A.is_active = 1
+                AND A.property_type IN ('ResidentialIncome')
+                and (A.list_office_key = '3288918' or A.list_office_key = '3285640' or A.list_office_key = '3286864')
+            ORDER BY A.listing_contract_date DESC
+            LIMIT {$this->page_set}
+        )
+        
         UNION ALL
 
         (
@@ -269,12 +297,37 @@ class realestate_list_index
                 AND M.media_type IN ('Jpeg', 'jpg', 'png', 'gif')
             WHERE
                 A.is_active = 1
-                AND A.property_type IN ('CommercialSale', 'Land', 'ResidentialIncome')
+                AND A.property_type IN ('CommercialSale')
                 and (A.list_office_key = '3288918' or A.list_office_key = '3285640' or A.list_office_key = '3286864')                
             ORDER BY A.listing_contract_date DESC
             LIMIT {$this->page_set}
         )
 
+        UNION ALL
+
+        (
+            SELECT
+                A.*,
+                'CommercialLease' as menu_type,
+                M.realestate_listing_media_id,
+                M.media_url,
+                M.created_at AS media_created_at,
+                M.is_show_website AS media_is_show_website,
+                '8' AS property_group
+            FROM realestate_listing AS A
+            INNER JOIN realestate_listing_media AS M
+                ON M.realestate_listing_id = A.realestate_listing_id
+                AND M.is_primary = 1
+                AND M.media_type IN ('Jpeg', 'jpg', 'png', 'gif')
+            WHERE
+                A.is_active = 1
+                AND A.property_type IN ('CommercialLease')
+                and (A.list_office_key = '3288918' or A.list_office_key = '3285640' or A.list_office_key = '3286864')                
+            ORDER BY A.listing_contract_date DESC
+            LIMIT {$this->page_set}
+        )
+       
+        
         UNION ALL
 
         (
@@ -294,17 +347,43 @@ class realestate_list_index
             WHERE
                 A.is_active = 1
                 AND A.property_type = 'BusinessOpportunity'
-                and A.list_office_key = '3288918'                
+                 and (A.list_office_key = '3288918' or A.list_office_key = '3285640' or A.list_office_key = '3286864')                   
             ORDER BY A.listing_contract_date DESC
             LIMIT {$this->page_set}
-        );
+        )
+        
+        UNION ALL
+
+        (
+            SELECT
+                A.*,
+                'Land' as menu_type,
+                M.realestate_listing_media_id,
+                M.media_url,
+                M.created_at AS media_created_at,
+                M.is_show_website AS media_is_show_website,
+                '9' AS property_group
+            FROM realestate_listing AS A
+            INNER JOIN realestate_listing_media AS M
+                ON M.realestate_listing_id = A.realestate_listing_id
+                AND M.is_primary = 1
+                AND M.media_type IN ('Jpeg', 'jpg', 'png', 'gif')
+            WHERE
+                A.is_active = 1
+                AND A.property_type = 'Land'
+                 and (A.list_office_key = '3288918' or A.list_office_key = '3285640' or A.list_office_key = '3286864')                  
+            ORDER BY A.listing_contract_date DESC
+            LIMIT {$this->page_set}
+        )
+        
+        ;
         ";
                      
         
         
         $this->db->query($row_sql);
-      
-      
+
+
         $this->make_data();
 
     }
@@ -359,11 +438,11 @@ class realestate_list_index
                 
                 case "ManufacturedInPark": $t_3rd = $row->living_area ? number_format($row->living_area,0) . ' SF' : ''; $temp_php_view = "house_view"; $temp_site_property = "주택"; break;
                 case "Residential": $t_3rd = $row->living_area ? number_format($row->living_area,0) . ' SF' : ''; $temp_php_view = "house_view";  $temp_site_property = "주택"; break;
-                case "CommercialLease": $t_3rd = $row->living_area ? number_format($row->living_area,0) . ' SF' : ''; $temp_php_view = "rent_view";  $temp_site_property = "렌트"; break;
+                case "CommercialLease": $t_3rd = $row->living_area ? number_format($row->living_area,0) . ' SF' : ''; $temp_php_view = "commercial_lease_view";  $temp_site_property = "커머셜 리스"; break;
                 case "ResidentialLease": $t_3rd = $row->living_area ? number_format($row->living_area,0) . ' SF' : ''; $temp_php_view = "rent_view"; $temp_list_price_option = " /Monthly";  $temp_site_property = "렌트"; break;
                 case "CommercialSale": $t_3rd = $row->building_area_total ? number_format($row->building_area_total,0) . ' SF' : ''; $temp_php_view = "commercial_view";  $temp_site_property = "커머셜"; break;
-                case "Land": $t_3rd = $row->building_area_total ? number_format($row->building_area_total,0) . ' SF' : ''; $temp_php_view = "commercial_view";  $temp_site_property = "커머셜"; break;
-                case "ResidentialIncome": $t_3rd = $row->building_area_total ? number_format($row->building_area_total,0) . ' SF' : ''; $temp_php_view = "commercial_view";  $temp_site_property = "커머셜"; break;
+                case "Land": $t_3rd = $row->building_area_total ? number_format($row->building_area_total,0) . ' SF' : ''; $temp_php_view = "land_view";  $temp_site_property = "Land"; break;
+                case "ResidentialIncome": $t_3rd = $row->building_area_total ? number_format($row->building_area_total,0) . ' SF' : ''; $temp_php_view = "residential_income_view";  $temp_site_property = "Residential Income"; break;
                 case "BusinessOpportunity": $t_3rd = $row->building_area_total ? number_format($row->building_area_total,0) . ' SF' : ''; $temp_php_view = "business_view"; $temp_site_property = "사업체"; break;
                 
             }            
@@ -396,8 +475,11 @@ class realestate_list_index
             
             if($row->menu_type == "House") {$loop = &$this->loop_house; $i = $house_++; }
             if($row->menu_type == "Rent") {$loop = &$this->loop_rent; $i = $house_++; }
+            if($row->menu_type == "ResidentialIncome") {$loop = &$this->loop_residential_income; $i = $house_++; }
             if($row->menu_type == "Commercial") {$loop = &$this->loop_commercial; $i = $house_++; }
+            if($row->menu_type == "CommercialLease") {$loop = &$this->loop_commercial_lease; $i = $house_++; }
             if($row->menu_type == "Business") {$loop = &$this->loop_business; $i = $house_++; }
+            if($row->menu_type == "Land") {$loop = &$this->loop_land; $i = $house_++; }
             
             $loop[$i] = array(
                 'T_NUM' => $i+1,

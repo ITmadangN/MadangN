@@ -47,11 +47,11 @@ if ($ac == "realestate_list") {
     
     $realestate_list = new realestate_list($db, $define_val, $fn_params);
 
-    if($fn_params['s_menu'] == "House") $html_body__name = "realestate_house_body.tpl";
-    if($fn_params['s_menu'] == "Rental") $html_body__name = "realestate_rent_body.tpl";
-    if($fn_params['s_menu'] == "Commercial") $html_body__name = "realestate_commercial_body.tpl";
-    if($fn_params['s_menu'] == "Business") $html_body__name = "realestate_house_body.tpl";
-    
+//    if($fn_params['s_menu'] == "House") $html_body__name = "realestate_house_body.tpl";
+//    if($fn_params['s_menu'] == "Rental") $html_body__name = "realestate_rent_body.tpl";
+//    if($fn_params['s_menu'] == "Commercial") $html_body__name = "realestate_commercial_body.tpl";
+//    if($fn_params['s_menu'] == "Business") $html_body__name = "realestate_house_body.tpl";
+
     $html_body__name = "realestate_house_body.tpl";
     
     if($fn_params['agent_key'] != "") $html_body__name = "realestate_agent_dre_body.tpl";
@@ -112,6 +112,23 @@ if($ac == "select_one_property_type_sub") {
     $s_property_type = $_GET['s_property_type'] ?? "";
 
     $html = DB_ARRAY_CITY_NAME_RETURN($db, $s_property_type,'','전체');
+
+    $result_data = [
+        "status" => "success",
+        "msg" => "sucess",
+        "items" => array("item" => $html),
+
+    ];
+
+    echo json_encode($result_data, JSON_UNESCAPED_UNICODE);
+}
+
+if($ac == "select_one_property_type_subtype") {
+
+    $s_portal_section = $_GET['s_portal_section'] ?? "";
+    $s_property_type = $_GET['s_property_type'] ?? "";
+
+    $html = DB_ARRAY_REALESTATE_PROPERTY_SUBTYPE_RETURN($db,$s_portal_section, $s_property_type,'','전체');
 
     $result_data = [
         "status" => "success",

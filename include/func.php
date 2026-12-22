@@ -96,18 +96,34 @@ function ARRAY_SKIND_RETURN($kind,$skind) {
 }
 
 // 셀렉트 값이 들어 있는 배열값을 받아서 해당되는 값을 리턴한다.
-function ARRAY_RETURN($str,$cvalue) {
+//function ARRAY_RETURN($str,$cvalue) {
+//
+//    $return_msg  = "";
+//
+//    for($i=0;$i<(count($str)/2);$i++) {
+//
+//        if($cvalue == $str[$i*2]) $return_msg = $str[$i*2+1];
+//
+//    }
+//
+//    return $return_msg;
+//
+//}
 
-    $return_msg  = "";
+function ARRAY_RETURN($str, $cvalue) {
+    $return_msg = "";
 
-    for($i=0;$i<(count($str)/2);$i++) {
+    if (!is_array($str) || count($str) == 0) {
+        return $return_msg;
+    }
 
-        if($cvalue == $str[$i*2]) $return_msg = $str[$i*2+1];
-
+    for ($i = 0; $i < (count($str) / 2); $i++) {
+        if (isset($str[$i * 2 + 1]) && $cvalue == $str[$i * 2]) {
+            $return_msg = $str[$i * 2 + 1];
+        }
     }
 
     return $return_msg;
-
 }
 
 function ARRAY_RADIO_RETURN($str,$cvalue,$vardefine) {
@@ -210,6 +226,31 @@ function DB_ARRAY_ARRAY_RETURN($flag,$cvalue, $db, $table_name, $db_col_name, $d
 
     $query = "select $db_col_name, $db_col_value from $table_name where  is_active =1 and $where";
 //    saveLog("$query : ",$query);
+    $db->query($query);
+
+    while ($row = $db->fetch()) {
+
+        $name        = $row->$db_col_name;
+        $value       = $row->$db_col_value;
+
+        if($cvalue == $value)  $return_value .= "<option value='$value' selected>$name</option>\n";
+        else $return_value .= "<option value='$value'>$name</option>\n";
+
+    }
+
+    return $return_value;
+
+}
+
+function DB_ARRAY_REALESTATE_PROPERTY_TYPE_RETURN($flag,$cvalue, $db, $table_name, $db_col_name, $db_col_value, $where,$init_name = "") {
+
+    $return_value = "";
+
+    if($flag == 0) $return_value .= "<option value=''>전체</option>\n";
+    if($flag == -1) $return_value .= "<option value=''>$init_name</option>\n";
+
+    $query = "select $db_col_name, $db_col_value from $table_name where  is_active =1 and $where";
+    saveLog("$query : ",$query);
     $db->query($query);
 
     while ($row = $db->fetch()) {
@@ -445,7 +486,7 @@ function DB_ARRAY_CITY_NAME_RETURN($db,$state_code, $cvalue, $init_name = '') {
 
     $return_value = "";
 
-    $query = "select * from common_code where code = '$state_code' order by code_sub_name asc";
+    $query = "select * from common_code where is_active = 1 and code = '$state_code' order by code_sub_name asc";
     
     $db->query($query);
     
@@ -457,6 +498,33 @@ function DB_ARRAY_CITY_NAME_RETURN($db,$state_code, $cvalue, $init_name = '') {
 
         $name        = $row->code_sub_name;
         $value       = $row->code_sub_name;
+
+        if($cvalue == $value)  $return_value .= "<option value='$value' selected>$name</option>\n";
+        else $return_value .= "<option value='$value'>$name</option>\n";
+
+    }
+
+    return $return_value;
+
+}
+
+function DB_ARRAY_REALESTATE_PROPERTY_SUBTYPE_RETURN($db,$portal_section,$property_type, $cvalue, $init_name = '') {
+
+    $return_value = "";
+
+//    $query = "select * from common_code where is_active = 1 and code = '$state_code' order by code_sub_name asc";
+    $query = "select * from crmls_category_map where is_active = 1 and portal_section = '$portal_section'  and property_type = '$property_type' order by property_sub_type asc";
+
+    $db->query($query);
+//    saveLog("sql : ",$query);
+
+    if($init_name != "" ) $return_value .= "<option value=''>$init_name</option>\n";
+
+
+    while ($row = $db->fetch()) {
+
+        $name        = $row->property_sub_type;
+        $value       = $row->property_sub_type;
 
         if($cvalue == $value)  $return_value .= "<option value='$value' selected>$name</option>\n";
         else $return_value .= "<option value='$value'>$name</option>\n";

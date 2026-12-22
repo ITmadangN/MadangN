@@ -250,6 +250,54 @@ function GET_PROPERTY_TYPE_SUB() {
     });
 }
 
+function GET_PROPERTY_TYPE_SUBTYPE($portal_section) {
+
+    let s_portal_section = $portal_section;
+    let s_property_type = $("#s_property_type").val();
+
+    if(s_property_type == '-1') return;
+
+    $.ajax({
+        url : '/realestate/ajax/ajax_realestate.php',
+        type : 'GET',
+        dataType : "text",
+        data : {
+            ac : "select_one_property_type_subtype",
+            s_portal_section : s_portal_section,
+            s_property_type : s_property_type
+
+        },
+        timeout: 10000,
+        beforeSend:function(){
+        },
+        success : function(data){
+
+            let json_data = JSON.parse(data);
+
+            let status = json_data.status;
+
+            if(status === "success") {
+
+                let select_s_property_type_sub = json_data.items.item;
+
+                $("#s_property_sub_type").html(select_s_property_type_sub);
+
+            }
+
+
+        },
+        error : function(request, status, error){
+            alert("code:"+request.status+"\n"+"message:"+request.responseText+"\n"+"error:"+error);
+            var err=JSON.parse(request.responseText);
+
+            alert(err.resData[0].errorMsg);
+
+        },
+        complete:function(){
+        }
+    });
+}
+
 function GET_CITYNAME() {
 
     let city_name = $("#s_city_name").val();    

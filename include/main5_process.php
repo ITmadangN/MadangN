@@ -26,15 +26,23 @@
             
             switch($row->property_type) {                
                 
+//                case "ManufacturedInPark": $t_3rd = $row->living_area ? number_format($row->living_area,0) . ' SF' : ''; $temp_php_view = "house_view"; $temp_site_property = "주택"; break;
+//                case "Residential": $t_3rd = $row->living_area ? number_format($row->living_area,0) . ' SF' : ''; $temp_php_view = "house_view";  $temp_site_property = "주택"; break;
+//                case "CommercialLease": $t_3rd = $row->living_area ? number_format($row->living_area,0) . ' SF' : ''; $temp_php_view = "rent_view";  $temp_site_property = "렌트"; break;
+//                case "ResidentialLease": $t_3rd = $row->living_area ? number_format($row->living_area,0) . ' SF' : ''; $temp_php_view = "rent_view"; $temp_list_price_option = " /Monthly";  $temp_site_property = "렌트"; break;
+//                case "CommercialSale": $t_3rd = $row->building_area_total ? number_format($row->building_area_total,0) . ' SF' : ''; $temp_php_view = "commercial_view";  $temp_site_property = "커머셜"; break;
+//                case "Land": $t_3rd = $row->building_area_total ? number_format($row->building_area_total,0) . ' SF' : ''; $temp_php_view = "commercial_view";  $temp_site_property = "커머셜"; break;
+//                case "ResidentialIncome": $t_3rd = $row->building_area_total ? number_format($row->building_area_total,0) . ' SF' : ''; $temp_php_view = "commercial_view";  $temp_site_property = "커머셜"; break;
+//                case "BusinessOpportunity": $t_3rd = $row->building_area_total ? number_format($row->building_area_total,0) . ' SF' : ''; $temp_php_view = "business_view"; $temp_site_property = "사업체"; break;
+
                 case "ManufacturedInPark": $t_3rd = $row->living_area ? number_format($row->living_area,0) . ' SF' : ''; $temp_php_view = "house_view"; $temp_site_property = "주택"; break;
                 case "Residential": $t_3rd = $row->living_area ? number_format($row->living_area,0) . ' SF' : ''; $temp_php_view = "house_view";  $temp_site_property = "주택"; break;
-                case "CommercialLease": $t_3rd = $row->living_area ? number_format($row->living_area,0) . ' SF' : ''; $temp_php_view = "rent_view";  $temp_site_property = "렌트"; break;
+                case "CommercialLease": $t_3rd = $row->living_area ? number_format($row->living_area,0) . ' SF' : ''; $temp_php_view = "commercial_lease_view";  $temp_site_property = "커머셜 리스"; break;
                 case "ResidentialLease": $t_3rd = $row->living_area ? number_format($row->living_area,0) . ' SF' : ''; $temp_php_view = "rent_view"; $temp_list_price_option = " /Monthly";  $temp_site_property = "렌트"; break;
                 case "CommercialSale": $t_3rd = $row->building_area_total ? number_format($row->building_area_total,0) . ' SF' : ''; $temp_php_view = "commercial_view";  $temp_site_property = "커머셜"; break;
-                case "Land": $t_3rd = $row->building_area_total ? number_format($row->building_area_total,0) . ' SF' : ''; $temp_php_view = "commercial_view";  $temp_site_property = "커머셜"; break;
-                case "ResidentialIncome": $t_3rd = $row->building_area_total ? number_format($row->building_area_total,0) . ' SF' : ''; $temp_php_view = "commercial_view";  $temp_site_property = "커머셜"; break;
+                case "Land": $t_3rd = $row->building_area_total ? number_format($row->building_area_total,0) . ' SF' : ''; $temp_php_view = "land_view";  $temp_site_property = "LAND"; break;
+                case "ResidentialIncome": $t_3rd = $row->building_area_total ? number_format($row->building_area_total,0) . ' SF' : ''; $temp_php_view = "residential_income_view";  $temp_site_property = "Residential Income"; break;
                 case "BusinessOpportunity": $t_3rd = $row->building_area_total ? number_format($row->building_area_total,0) . ' SF' : ''; $temp_php_view = "business_view"; $temp_site_property = "사업체"; break;
-                
             }
                                     
             $house_img_link = $temp_php_view . ".php?id=".$row->realestate_listing_id;
@@ -45,15 +53,23 @@
         
             switch($row->property_type) {                
                 
+//                case "ManufacturedInPark": $t_3rd = $row->living_area ? number_format($row->living_area,0) . ' SF' : ''; $temp_php_view = "house_view"; $temp_site_property = "주택"; break;
+//                case "Residential": $t_3rd = $row->living_area ? number_format($row->living_area,0) . ' SF' : ''; $temp_php_view = "house_view";  $temp_site_property = "주택"; break;
+//                case "CommercialLease": $t_3rd = $row->living_area ? number_format($row->living_area,0) . ' SF' : ''; $temp_php_view = "rent_view";  $temp_site_property = "렌트"; break;
+//                case "ResidentialLease": $t_3rd = $row->living_area ? number_format($row->living_area,0) . ' SF' : ''; $temp_php_view = "rent_view"; $temp_list_price_option = " /Monthly";  $temp_site_property = "렌트"; break;
+//                case "CommercialSale": $t_3rd = $row->building_area_total ? number_format($row->building_area_total,0) . ' SF' : ''; $temp_php_view = "commercial_view";  $temp_site_property = "커머셜"; break;
+//                case "Land": $t_3rd = $row->building_area_total ? number_format($row->building_area_total,0) . ' SF' : ''; $temp_php_view = "commercial_view";  $temp_site_property = "커머셜"; break;
+//                case "ResidentialIncome": $t_3rd = $row->building_area_total ? number_format($row->building_area_total,0) . ' SF' : ''; $temp_php_view = "commercial_view";  $temp_site_property = "커머셜"; break;
+//                case "BusinessOpportunity": $t_3rd = $row->building_area_total ? number_format($row->building_area_total,0) . ' SF' : ''; $temp_php_view = "business_view"; $temp_site_property = "사업체"; break;
+
                 case "ManufacturedInPark": $t_3rd = $row->living_area ? number_format($row->living_area,0) . ' SF' : ''; $temp_php_view = "house_view"; $temp_site_property = "주택"; break;
                 case "Residential": $t_3rd = $row->living_area ? number_format($row->living_area,0) . ' SF' : ''; $temp_php_view = "house_view";  $temp_site_property = "주택"; break;
-                case "CommercialLease": $t_3rd = $row->living_area ? number_format($row->living_area,0) . ' SF' : ''; $temp_php_view = "rent_view";  $temp_site_property = "렌트"; break;
+                case "CommercialLease": $t_3rd = $row->living_area ? number_format($row->living_area,0) . ' SF' : ''; $temp_php_view = "commercial_lease_view";  $temp_site_property = "커머셜 리스"; break;
                 case "ResidentialLease": $t_3rd = $row->living_area ? number_format($row->living_area,0) . ' SF' : ''; $temp_php_view = "rent_view"; $temp_list_price_option = " /Monthly";  $temp_site_property = "렌트"; break;
                 case "CommercialSale": $t_3rd = $row->building_area_total ? number_format($row->building_area_total,0) . ' SF' : ''; $temp_php_view = "commercial_view";  $temp_site_property = "커머셜"; break;
-                case "Land": $t_3rd = $row->building_area_total ? number_format($row->building_area_total,0) . ' SF' : ''; $temp_php_view = "commercial_view";  $temp_site_property = "커머셜"; break;
-                case "ResidentialIncome": $t_3rd = $row->building_area_total ? number_format($row->building_area_total,0) . ' SF' : ''; $temp_php_view = "commercial_view";  $temp_site_property = "커머셜"; break;
+                case "Land": $t_3rd = $row->building_area_total ? number_format($row->building_area_total,0) . ' SF' : ''; $temp_php_view = "land_view";  $temp_site_property = "LAND"; break;
+                case "ResidentialIncome": $t_3rd = $row->building_area_total ? number_format($row->building_area_total,0) . ' SF' : ''; $temp_php_view = "residential_income_view";  $temp_site_property = "Residential Income"; break;
                 case "BusinessOpportunity": $t_3rd = $row->building_area_total ? number_format($row->building_area_total,0) . ' SF' : ''; $temp_php_view = "business_view"; $temp_site_property = "사업체"; break;
-                
             }
                         
             

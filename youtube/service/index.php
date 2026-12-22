@@ -58,6 +58,7 @@ class youtube_index
 
 //        Top 4
         $this->top_query = $query . "  and A.category_1 = 'madangntv' and A.home_pick = 'Y' order by B.puliishedat desc limit 0,4";
+//        saveLog("top_query : ",$this->top_query);
 //        $this->top_query = $query . " and A.category_1 = 'madangntv'
 //                                      and A.category_2 = 'miburi'
 //                                      AND NOT EXISTS (
@@ -119,7 +120,7 @@ class youtube_index
 
 // 마당엔 쇼츠
         $this->mshorts_query = $query . " and A.category_1 = 'madangntv' and A.category_2 = 'mshorts' order by B.puliishedat desc limit 0,8";
-        saveLog(" mshorts_query : ",$this->mshorts_query);
+//        saveLog(" mshorts_query : ",$this->mshorts_query);
 //MadangN TV
         $this->madangtv_query = $query . " and A.category_1 = 'madangntv'  and A.category_2 != 'mshorts' order by B.puliishedat desc limit 0,6";
 //MadangN TV Others
@@ -135,7 +136,7 @@ class youtube_index
     public function init() : void {
 
         $this->db->query($this->top_query); $this->m_top = $this->make_data();
-        $this->db->query($this->top_other_query); $this->m_top_other = $this->make_data();
+//        $this->db->query($this->top_other_query); $this->m_top_other = $this->make_data();
         $this->db->query($this->editors_query); $this->m_editors = $this->make_data();
         $this->db->query($this->insure_query); $this->m_insure = $this->make_data();
         $this->db->query($this->insure_other_query); $this->m_insure_other = $this->make_data();

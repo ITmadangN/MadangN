@@ -58,6 +58,30 @@
 
 
 
+<!-- Section start -->
+<div class="section panel overflow-hidden mt-2">
+    <div class="section-outer panel">
+        <div class="max-w-xl">
+            <div class="section-inner panel vstack gap-2">
+                <div class="section-header panel vstack items-center justify-center text-center gap-1 mt-2">
+                    <h2 class="h5  fw-medium -ls-1 xl:-ls-2 m-0 text-inherit hstack gap-1">
+                        <a class="text-none hover:text-primary duration-150" href="residential_income.php" style="font-family: 'Noto Sans KR', 'Pretendard', Arial, sans-serif; letter-spacing: 0;">Residential Income</a>
+                    </h2>
+                </div>
+                <div class="section-content">
+                    <div class="row child-cols-12 md:child-cols-6 lg:child-cols-4 g-2 gy-2">
+
+                        {{RESIDENTIAL_INCOME_HTML}}
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Section end -->
 
 
 
@@ -89,6 +113,31 @@
 
             <!-- Section end -->
 
+<!-- Section start -->
+<div class="section panel overflow-hidden mt-2">
+    <div class="section-outer panel">
+        <div class="max-w-xl">
+            <div class="section-inner panel vstack gap-2">
+                <div class="section-header panel vstack items-center justify-center text-center gap-1 mt-2">
+                    <h2 class="h5  fw-bold -ls-1 xl:-ls-2 m-0 text-inherit hstack gap-1">
+                        <a class="text-none hover:text-primary duration-150" href="commercial_lease.php">커머셜 리스</a>
+                    </h2>
+                </div>
+                <div class="section-content">
+                    <div class="row child-cols-12 md:child-cols-6 lg:child-cols-4 g-2 gy-2">
+
+                        {{COMMERCIAL_LEASE_HTML}}
+
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Section end -->
 
           <!-- Section start -->
             <div class="section panel overflow-hidden mt-2">
@@ -116,6 +165,31 @@
 
             <!-- Section end -->
 
+<!-- Section start -->
+<div class="section panel overflow-hidden mt-2">
+    <div class="section-outer panel">
+        <div class="max-w-xl">
+            <div class="section-inner panel vstack gap-2">
+                <div class="section-header panel vstack items-center justify-center text-center gap-1 mt-2">
+                    <h2 class="h5  fw-bold -ls-1 xl:-ls-2 m-0 text-inherit hstack gap-1">
+                        <a class="text-none hover:text-primary duration-150" href="land.php">LAND</a>
+                    </h2>
+                </div>
+                <div class="section-content">
+                    <div class="row child-cols-12 md:child-cols-6 lg:child-cols-4 g-2 gy-2">
+
+                        {{LAND_HTML}}
+
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Section end -->
 
           <!-- Section start -->
             <div class="section panel overflow-hidden mt-2">

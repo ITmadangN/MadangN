@@ -59,12 +59,27 @@ function make_realestate_html($db,$define_val,$page_set)  {
     $tpl->tprint("main");
     $content_rent = $tpl->content;
     unset($tpl);
+
+    $tpl = new BearTemplate('./ajax/tpl', false);
+    $tpl->setFile("main", "realestate_house_body.tpl");
+    $tpl->setLoop("T_LOOP", $realestate_list->loop_residential_income);
+    $tpl->tprint("main");
+    $content_residential_income = $tpl->content;
+    unset($tpl);
+
     
     $tpl = new BearTemplate('./ajax/tpl', false);
     $tpl->setFile("main", "realestate_commercial_body.tpl");
     $tpl->setLoop("T_LOOP", $realestate_list->loop_commercial);
     $tpl->tprint("main");
     $content_commercial = $tpl->content;
+    unset($tpl);
+
+    $tpl = new BearTemplate('./ajax/tpl', false);
+    $tpl->setFile("main", "realestate_house_body.tpl");
+    $tpl->setLoop("T_LOOP", $realestate_list->loop_commercial_lease);
+    $tpl->tprint("main");
+    $content_commercial_lease = $tpl->content;
     unset($tpl);
     
     $tpl = new BearTemplate('./ajax/tpl', false);
@@ -73,8 +88,15 @@ function make_realestate_html($db,$define_val,$page_set)  {
     $tpl->tprint("main");
     $content_business = $tpl->content;
     unset($tpl);
-    
-    return [$content_house, $content_rent, $content_commercial, $content_business];
+
+    $tpl = new BearTemplate('./ajax/tpl', false);
+    $tpl->setFile("main", "realestate_house_body.tpl");
+    $tpl->setLoop("T_LOOP", $realestate_list->loop_land);
+    $tpl->tprint("main");
+    $content_land = $tpl->content;
+    unset($tpl);
+
+    return [$content_house, $content_rent, $content_residential_income,$content_commercial,$content_commercial_lease, $content_business,$content_land];
 }
 
 function make_realestate_agent_html($db,$define_val) {
@@ -103,7 +125,7 @@ function make_realestate_agent_html($db,$define_val) {
 }
 
 
-[$house_html, $rent_html, $commercial_html, $business_html] = make_realestate_html($db,$define_val, 6);
+[$house_html, $rent_html,$residential_income_html, $commercial_html,$commercial_lease_html, $business_html,$land_html] = make_realestate_html($db,$define_val, 6);
 
 $agent_html = make_realestate_agent_html($db,$define_val);
 
@@ -118,8 +140,11 @@ $tpl->setFile("main", "index.tpl");
 
 $tpl->setVar("HOUSE_HTML",$house_html);
 $tpl->setVar("RENT_HTML",$rent_html);
+$tpl->setVar("RESIDENTIAL_INCOME_HTML",$residential_income_html);
 $tpl->setVar("COMMERCIAL_HTML",$commercial_html);
+$tpl->setVar("COMMERCIAL_LEASE_HTML",$commercial_lease_html);
 $tpl->setVar("BUSINESS_HTML",$business_html);
+$tpl->setVar("LAND_HTML",$land_html);
 $tpl->setVar("AGENT_HTML",$agent_html);
 
 include("$DOCUMENT_ROOT/include/common.php");

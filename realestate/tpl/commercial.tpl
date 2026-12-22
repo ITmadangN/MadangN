@@ -53,7 +53,7 @@
                                             <select class="form-select rounded p-12 w-33pro fs-6 text-gray-400" id="s_property_sub_type" name="s_property_sub_type">
                                                 {{S_SELECT_PROPERTY_SUB_TYPE}}
                                              </select> -->
-                                         <select class="form-select rounded p-12 w-30pron fs-6 text-gray-400" id="s_property_type" name="s_property_type" onchange="GET_PROPERTY_TYPE_SUB();">
+                                         <select class="form-select rounded p-12 w-30pron fs-6 text-gray-400" id="s_property_type" name="s_property_type" onchange="GET_PROPERTY_TYPE_SUBTYPE('commercial');">
                                              {{S_SELECT_PROPERTY_TYPE}}
                                          </select>
                                          <select class="form-select rounded p-12 w-30pron fs-6 text-gray-400" id="s_property_sub_type" name="s_property_sub_type">

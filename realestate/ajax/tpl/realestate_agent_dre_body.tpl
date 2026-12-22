@@ -8,10 +8,19 @@
                     <div class="sale" style="background:#130a47; width:160px; left: auto; right: 0; text-align: right; color: #ff4d4d;">{{T_LOOP.T_LISTING_COME_FROM}}</div>
                         -->
                         <!-- 1. 왼쪽: 항상 가로 100% 끝까지 남색 배경 -->
-                        <div class="sale" style="background:#130a47; width:50%;">{{T_LOOP.T_SITE_PROPERTY_NAME}}</div>
+                    <!--     <div class="sale" style="background:#130a47; width:50%;">{{T_LOOP.T_SITE_PROPERTY_NAME}}</div> -->
 
                         <!-- 2. 오른쪽: 값이 있을 때만 50% 너비의 빨간 배경으로 덮음 (값이 없으면 CSS로 자동 숨김) -->
-                        <div class="sale come-from-badge" style="background:#dc1e44; width:50%; left: auto; right: 0; text-align: right; z-index: 2;">{{T_LOOP.T_LISTING_COME_FROM}}</div>
+                        <!--     <div class="sale come-from-badge" style="background:#dc1e44; width:50%; left: auto; right: 0; text-align: right; z-index: 2;">{{T_LOOP.T_LISTING_COME_FROM}}</div> -->
+                        <!-- 기존 width:50% 두 줄을 지우고 아래 코드로 교체 -->
+                        <div class="d-flex justify-content-between align-items-start" style="position: absolute; top: 0; left: 0; right: 0; z-index: 2; pointer-events: none;">
+                            <!-- 1. 왼쪽 위 모서리에 딱 붙음 -->
+                            <div class="sale" style="position: static; background:#130a47; width: auto; height: auto; line-height: 1.2; padding: 4px 8px; font-size: 11px; white-space: nowrap; border-radius: 0;">{{T_LOOP.T_SITE_PROPERTY_NAME}}</div>
+
+                            <!-- 2. 오른쪽 위 모서리에 딱 붙음 -->
+                            <div class="sale come-from-badge" style="position: static; background:#dc1e44; width: auto; height: auto; line-height: 1.2; padding: 4px 8px; font-size: 11px; white-space: nowrap; border-radius: 0; margin-left: auto;">{{T_LOOP.T_LISTING_COME_FROM}}</div>
+                        </div>
+
 
 
                         <div class="featured-image bg-gray-25 ratio ratio-3x2">

@@ -104,10 +104,59 @@ class realestate_list
             if($this->agent_key == "" && $this->office_key == "") {
                 
                 switch($this->s_menu) {
-                    case "House": $q = "AND (A.property_type ='ManufacturedInPark' or A.property_type = 'Residential')";    break;
-                    case "Rental": $q = "AND (A.property_type ='CommercialLease' or A.property_type = 'ResidentialLease')";  break;
-                    case "Commercial": $q = "AND (A.property_type = 'CommercialSale' or A.property_type ='Land' or A.property_type = 'ResidentialIncome')";  break;
-                    case "Business": $q = "AND (A.property_type ='BusinessOpportunity')";  break;
+//                    case "House": $q = "AND (A.property_type ='ManufacturedInPark' or A.property_type = 'Residential')";    break;
+//                    case "Rental": $q = "AND (A.property_type ='CommercialLease' or A.property_type = 'ResidentialLease')";  break;
+//                    case "Commercial": $q = "AND (A.property_type = 'CommercialSale' or A.property_type ='Land' or A.property_type = 'ResidentialIncome')";  break;
+//                    case "Business": $q = "AND (A.property_type ='BusinessOpportunity')";  break;
+                    case "House": $q = "and EXISTS (
+                                                    SELECT 1
+                                                    FROM crmls_category_map AS m
+                                                    WHERE m.property_type = A.property_type
+                                                      AND ifnull(m.property_sub_type,'') = ifnull(A.property_sub_type,'')
+                                                      AND m.portal_section = 'residential')";    break;
+
+                    case "Rental": $q = "and EXISTS (
+                                                    SELECT 1
+                                                    FROM crmls_category_map AS m
+                                                    WHERE m.property_type = A.property_type
+                                                      AND ifnull(m.property_sub_type,'') = ifnull(A.property_sub_type,'')
+                                                      AND m.portal_section = 'residentiallease')";    break;
+
+                    case "ResidentialIncome": $q = "and EXISTS (
+                                                    SELECT 1
+                                                    FROM crmls_category_map AS m
+                                                    WHERE m.property_type = A.property_type
+                                                      AND ifnull(m.property_sub_type,'') = ifnull(A.property_sub_type,'')
+                                                      AND m.portal_section = 'residentialincome')";    break;
+
+                    case "Commercial": $q = "and EXISTS (
+                                                    SELECT 1
+                                                    FROM crmls_category_map AS m
+                                                    WHERE m.property_type = A.property_type
+                                                      AND ifnull(m.property_sub_type,'') = ifnull(A.property_sub_type,'')
+                                                      AND m.portal_section = 'commercial')";    break;
+
+                    case "CommercialLease": $q = "and EXISTS (
+                                                    SELECT 1
+                                                    FROM crmls_category_map AS m
+                                                    WHERE m.property_type = A.property_type
+                                                      AND ifnull(m.property_sub_type,'') = ifnull(A.property_sub_type,'')
+                                                      AND m.portal_section = 'commerciallease')";    break;
+
+                    case "Business": $q = "and EXISTS (
+                                                    SELECT 1
+                                                    FROM crmls_category_map AS m
+                                                    WHERE m.property_type = A.property_type
+                                                      AND ifnull(m.property_sub_type,'') = ifnull(A.property_sub_type,'')
+                                                      AND m.portal_section = 'business')";    break;
+
+                    case "Land": $q = "and EXISTS (
+                                                    SELECT 1
+                                                    FROM crmls_category_map AS m
+                                                    WHERE m.property_type = A.property_type
+                                                      AND ifnull(m.property_sub_type,'') = ifnull(A.property_sub_type,'')
+                                                      AND m.portal_section = 'land')";    break;
+
                 }
                 
                 $this->q_property_type = $q;
@@ -249,7 +298,8 @@ class realestate_list
         $this->paging = $pagination->Print_Paging();
         
         $this->no = $pagination->no;
-        
+//        saveLog("service list1 : ",$row_sql);
+//        saveLog("random : ",$this->random);
         if($this->random == "Y") {
             $row_sql = $row_sql." and A.list_office_key in ('3288918','3285640','3286864','5602073')";                      
             $row_sql = $row_sql . "UNION
@@ -261,17 +311,17 @@ class realestate_list
         }
         else {            
             if($this->agent_key != "" || $this->office_key != "") {
-                $row_sql .= " order by FIELD(A.property_type, 'ManufacturedInPark', 'Residential', 'CommercialLease', 'ResidentialLease', 'CommercialSale','Land','ResidentialIncome','BusinessOpportunity')";                
+                $row_sql .= " order by FIELD(A.property_type,'Residential', 'ManufacturedInPark', 'ResidentialIncome', 'CommercialSale','CommercialLease','BusinessOpportunity', 'Land','ResidentialLease')";
             }
             else {
-                $row_sql .= " order by A.is_coldwell desc, A.standard_status asc , A.listing_contract_date desc";            
+                $row_sql .= " order by A.is_coldwell desc, A.listing_contract_date desc,  A.standard_status asc ";
             }
             
             $row_sql .= " LIMIT " . $pagination->limit_regno . ", " . $pagination->page_set;   
         }
         
         $this->db->query($row_sql);
-//        saveLog("service list : ",$row_sql);
+//        saveLog("service list2 : ",$row_sql);
         // ③ 메인 결과를 배열에 담기
         $rows = [];
         while ($row = $this->db->fetch()) {
@@ -298,7 +348,7 @@ class realestate_list
             ";
             
             $this->db->query($media_sql);
-// saveLog("./realestate_log.txt" , $media_sql);
+// saveLog("media sql" , $media_sql);
 
             while ($media = $this->db->fetch()) {
                 $media_map[$media->realestate_listing_id] = $media;
@@ -358,21 +408,54 @@ class realestate_list
             $temp_php_view = "";
             $temp_list_price_option = "";
             $temp_site_property = "";
+//            saveLog("$property_type: ",$property_type);
+//                 saveLog("s_menu : ",$this->s_menu);
+//            saveLog("property_type : ",$this->property_type);
             
             switch($row->property_type) {                
                 
-                case "ManufacturedInPark": $t_3rd = $row->living_area ? number_format($row->living_area,0) . ' SF' : ''; $temp_php_view = "house_view"; $temp_site_property = "주택"; break;
-                case "Residential": $t_3rd = $row->living_area ? number_format($row->living_area,0) . ' SF' : ''; $temp_php_view = "house_view";  $temp_site_property = "주택"; break;
-                case "CommercialLease": $t_3rd = $row->living_area ? number_format($row->living_area,0) . ' SF' : ''; $temp_php_view = "rent_view";  $temp_site_property = "렌트"; break;
-                case "ResidentialLease": $t_3rd = $row->living_area ? number_format($row->living_area,0) . ' SF' : ''; $temp_php_view = "rent_view"; $temp_list_price_option = " /Monthly";  $temp_site_property = "렌트"; break;
-                case "CommercialSale": $t_3rd = $row->building_area_total ? number_format($row->building_area_total,0) . ' SF' : ''; $temp_php_view = "commercial_view";  $temp_site_property = "커머셜"; break;
-                case "Land": $t_3rd = $row->building_area_total ? number_format($row->building_area_total,0) . ' SF' : ''; $temp_php_view = "commercial_view";  $temp_site_property = "커머셜"; break;
-                case "ResidentialIncome": $t_3rd = $row->building_area_total ? number_format($row->building_area_total,0) . ' SF' : ''; $temp_php_view = "commercial_view";  $temp_site_property = "커머셜"; break;
-                case "BusinessOpportunity": $t_3rd = $row->building_area_total ? number_format($row->building_area_total,0) . ' SF' : ''; $temp_php_view = "business_view"; $temp_site_property = "사업체"; break;
-                
+//                case "ManufacturedInPark": $t_3rd = $row->living_area ? number_format($row->living_area,0) . ' SF' : ''; $temp_php_view = "house_view"; $temp_site_property = "주택"; break;
+//                case "Residential": $t_3rd = $row->living_area ? number_format($row->living_area,0) . ' SF' : ''; $temp_php_view = "house_view";  $temp_site_property = "주택"; break;
+//                case "CommercialLease": $t_3rd = $row->living_area ? number_format($row->living_area,0) . ' SF' : ''; $temp_php_view = "rent_view";  $temp_site_property = "렌트"; break;
+//                case "ResidentialLease": $t_3rd = $row->living_area ? number_format($row->living_area,0) . ' SF' : ''; $temp_php_view = "rent_view"; $temp_list_price_option = " /Monthly";  $temp_site_property = "렌트"; break;
+//                case "CommercialSale": $t_3rd = $row->building_area_total ? number_format($row->building_area_total,0) . ' SF' : ''; $temp_php_view = "commercial_view";  $temp_site_property = "커머셜"; break;
+//                case "Land": $t_3rd = $row->building_area_total ? number_format($row->building_area_total,0) . ' SF' : ''; $temp_php_view = "commercial_view";  $temp_site_property = "커머셜"; break;
+//                case "ResidentialIncome": $t_3rd = $row->building_area_total ? number_format($row->building_area_total,0) . ' SF' : ''; $temp_php_view = "commercial_view";  $temp_site_property = "커머셜"; break;
+//                case "BusinessOpportunity": $t_3rd = $row->building_area_total ? number_format($row->building_area_total,0) . ' SF' : ''; $temp_php_view = "business_view"; $temp_site_property = "사업체"; break;
+
+                case "ManufacturedInPark": $t_3rd = $row->living_area ? number_format($row->living_area,0) . ' SF' : '';  $temp_site_property = "주택"; break;
+                case "Residential": $t_3rd = $row->living_area ? number_format($row->living_area,0) . ' SF' : '';  $temp_site_property = "주택"; break;
+                case "CommercialLease": $t_3rd = $row->living_area ? number_format($row->living_area,0) . ' SF' : '';  $temp_site_property = "커머셜 리스"; break;
+                case "ResidentialLease": $t_3rd = $row->living_area ? number_format($row->living_area,0) . ' SF' : '';  $temp_list_price_option = " /Monthly";  $temp_site_property = "렌트"; break;
+                case "CommercialSale": $t_3rd = $row->building_area_total ? number_format($row->building_area_total,0) . ' SF' : '';   $temp_site_property = "커머셜"; break;
+                case "Land": $t_3rd = $row->building_area_total ? number_format($row->building_area_total,0) . ' SF' : '';  $temp_site_property = "LAND"; break;
+                case "ResidentialIncome": $t_3rd = $row->building_area_total ? number_format($row->building_area_total,0) . ' SF' : '';   $temp_site_property = "Residential Income"; break;
+                case "BusinessOpportunity": $t_3rd = $row->building_area_total ? number_format($row->building_area_total,0) . ' SF' : '';  $temp_site_property = "사업체"; break;
             }
-                        
-            
+
+            switch($this->s_menu) {
+
+                case "House": $temp_php_view = "house_view";    $temp_site_property = "주택";  break;
+                case "Rental":$temp_php_view = "rent_view";    $temp_site_property = "렌트";  break;
+                case "ResidentialIncome":$temp_php_view = "residential_income_view";    $temp_site_property = "Residential Income";  break;
+                case "Commercial": $temp_php_view = "commercial_view";   $temp_site_property = "커머셜";   break;
+                case "CommercialLease": $temp_php_view = "commercial_lease_view";  $temp_site_property = "커머셜 리스";   break;
+                case "Business": $temp_php_view = "business_view";  $temp_site_property = "사업체";    break;
+                case "Land": $temp_php_view = "land_view";  $temp_site_property = "Land";   break;
+
+            }
+            switch($property_type) {
+
+                case "Residential": $temp_php_view = "house_view";    $temp_site_property = "주택";  break;
+                case "ManufacturedInPark": $temp_php_view = "house_view";    $temp_site_property = "주택";  break;
+                case "ResidentialLease":$temp_php_view = "rent_view";    $temp_site_property = "렌트";  break;
+                case "ResidentialIncome":$temp_php_view = "residential_income_view";    $temp_site_property = "Residential Income";  break;
+                case "CommercialSale": $temp_php_view = "commercial_view";   $temp_site_property = "커머셜";   break;
+                case "CommercialLease": $temp_php_view = "commercial_lease_view";  $temp_site_property = "커머셜 리스";   break;
+                case "BusinessOpportunity": $temp_php_view = "business_view";  $temp_site_property = "사업체";    break;
+                case "Land": $temp_php_view = "land_view";  $temp_site_property = "Land";   break;
+
+            }
             // 에이전트일경우 해당 메뉴로 이동한다.
             if($this->php_view == "") $this->php_view = $temp_php_view;
             

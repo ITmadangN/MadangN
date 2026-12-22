@@ -197,7 +197,7 @@ class service_news_list
         
         $row_sql .= " Limit ".$pagination->limit_regno.", ".$pagination->page_set;
 
-//        if($this->section=='local'){
+//        if($this->section !='local'){
 //            saveLog("SQL : ",$row_sql);
 //        }
 

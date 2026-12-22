@@ -37,9 +37,12 @@ $tpl->setVar("S_MIN_PRICE",$s_listing_price_start);
 $tpl->setVar("S_MAX_PRICE",$s_listing_price_end);
 
 $tpl->setVar("S_SELECT_STATE_CODE",DB_ARRAY_ARRAY_RETURN(0,$s_state_code,$db,"common_code","code_sub_name","code_sub","code = 'state' order by sort asc"));
-$tpl->setVar("S_SELECT_PROPERTY_TYPE",DB_ARRAY_ARRAY_RETURN(-1,$s_property_type,$db,"common_code","code_sub_name","code_sub_name","code = 'Business' order by code_sub_name asc","선택"));
-$tpl->setVar("S_SELECT_PROPERTY_SUB_TYPE",DB_ARRAY_ARRAY_RETURN(-1,$s_property_sub_type,$db,"common_code","code_sub_name","code_sub_name","code = '{$s_property_type}' order by code_sub_name asc","선택"));
+//$tpl->setVar("S_SELECT_PROPERTY_TYPE",DB_ARRAY_ARRAY_RETURN(-1,$s_property_type,$db,"common_code","code_sub_name","code_sub_name","code = 'Business' order by code_sub_name asc","선택"));
+//$tpl->setVar("S_SELECT_PROPERTY_SUB_TYPE",DB_ARRAY_ARRAY_RETURN(-1,$s_property_sub_type,$db,"common_code","code_sub_name","code_sub_name","code = '{$s_property_type}' order by code_sub_name asc","선택"));
 //$tpl->setVar("S_SELECT_PROPERTY_SUB_TYPE",ARRAY_ARRAY_RETURN($define_val->DEFINE_realestate_property_sub_type[$property_type],-1,$s_property_sub_type,"형태"));
+$tpl->setVar("S_SELECT_PROPERTY_TYPE",DB_ARRAY_REALESTATE_PROPERTY_TYPE_RETURN(-1,$s_property_type,$db,"crmls_category_map","property_type","property_type","portal_section = 'business' group by property_type order by property_type asc","선택"));
+$tpl->setVar("S_SELECT_PROPERTY_SUB_TYPE",DB_ARRAY_REALESTATE_PROPERTY_SUBTYPE_RETURN($db,'business',$s_property_type,"","선택"));
+
 if($s_state_code != "") $tpl->setVar("S_SELECT_CITY_NAME",DB_ARRAY_ARRAY_RETURN(1,'',$db,"common_code","code_sub_name","code_sub_name","code = '{$s_state_code}' order by code_sub_name asc"));
 $tpl->setVar("S_SELECT_PROPERTY_COME_FROM",ARRAY_ARRAY_RETURN($define_val->DEFINE_realestate_property_come_from,0,''));
 $tpl->setVar("G_PAGE", $g_page);

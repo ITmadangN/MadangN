@@ -39,8 +39,11 @@
 <li {{SUB1}}><a href="javascript:return false;" onclick="goUrl('/realestate/');">부동산홈</a></li>
 <li {{SUB3}}><a href="javascript:return false;" onclick="goUrl('/realestate/house.php');">주택</a></li>
 <li {{SUB2}}><a href="javascript:return false;" onclick="goUrl('/realestate/rent.php');">렌트</a></li>
+<li {{SUB7}}><a href="javascript:return false;" onclick="goUrl('/realestate/residential_income.php');">Residential Income</a></li>
 <li {{SUB4}}><a href="javascript:return false;" onclick="goUrl('/realestate/commercial.php');">커머셜</a></li>
+<li {{SUB8}}><a href="javascript:return false;" onclick="goUrl('/realestate/commercial_lease.php');">커머셜 리스</a></li>
 <li {{SUB5}}><a href="javascript:return false;" onclick="goUrl('/realestate/business.php');">사업체</a></li>
+<li {{SUB9}}><a href="javascript:return false;" onclick="goUrl('/realestate/land.php');">LAND</a></li>
 <li {{SUB6}}><a href="javascript:return false;" onclick="goUrl('/realestate/agent.php');">에이전트</a></li>
 <!-- IF END 'MAIN5_NAV' -->
 

@@ -27,6 +27,10 @@ $tpl->setVar("T_STANDARD_STATUS",                     $p_standard_status);
 $tpl->setVar("T_MLS_STATUS",                          $p_mls_status);
 $tpl->setVar("T_PROPERTY_TYPE",                       $p_property_type);
 
+//saveLog("s_menu : ",$s_menu);
+//saveLog("p_property_sub_type : ",$p_property_sub_type);
+//saveLog("def : ",$define_val->DEFINE_realestate_property_sub_type[$s_menu]);
+//saveLog("return : ",ARRAY_RETURN($define_val->DEFINE_realestate_property_sub_type[$s_menu], $p_property_sub_type));
 if($p_property_sub_type == "") $tpl->setVar("T_PROPERTY_SUB_TYPE",  "-");
 else $tpl->setVar("T_PROPERTY_SUB_TYPE",       ARRAY_RETURN($define_val->DEFINE_realestate_property_sub_type[$s_menu], $p_property_sub_type));
 

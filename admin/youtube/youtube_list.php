@@ -53,7 +53,7 @@ if ($is_first_visit) {
     $s_kind = $_COOKIE['a_s_kind'] ?? '';
     $s_keyword = $_COOKIE['a_s_keyword'] ?? '';
     $s_cnt = $_COOKIE['a_s_cnt'] ?? 10;
-    saveLog("page2 : ",$g_page);
+//    saveLog("page2 : ",$g_page);
 }
 
 $tpl = new BearTemplate("./tpl");

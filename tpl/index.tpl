@@ -299,8 +299,11 @@ document.addEventListener('DOMContentLoaded', function() {
                                 <li><a href="/realestate" style="color:#f39c04"><b>부동산홈</b></a></li>
                                 <li><a href="javascript:return false;" onclick="goUrl('/realestate/house.php');">주택</a></li>
                                 <li><a href="javascript:return false;" onclick="goUrl('/realestate/rent.php');">렌트</a></li>
+                                <li><a href="javascript:return false;" onclick="goUrl('/realestate/residential_income.php');">Residential Income</a></li>
                                 <li><a href="javascript:return false;" onclick="goUrl('/realestate/commercial.php');">커머셜</a></li>
+                                <li><a href="javascript:return false;" onclick="goUrl('/realestate/commercial_lease.php');">커머셜 리스</a></li>
                                 <li><a href="javascript:return false;" onclick="goUrl('/realestate/business.php');">사업체</a></li>
+                                <li><a href="javascript:return false;" onclick="goUrl('/realestate/land.php');">LAND</a></li>
                                 <li><a href="javascript:return false;" onclick="goUrl('/realestate/agent.php');">에이전트</a></li>
                             </ul>
                         </li>
@@ -655,12 +658,15 @@ document.addEventListener('DOMContentLoaded', function() {
                                        <a href="javascript:return false;" onclick="goUrl('/realestate/');">부동산 <span data-uc-navbar-parent-icon></span></a>
                                     <!--    <a href="javascript:void(0);" onclick="goUrl('/realestate/?popup=y');">부동산<span data-uc-navbar-parent-icon></span></a> -->
                                         <div class="uc-navbar-dropdown ft-primary text-unset fs-6 fw-medium p-3 rounded-0 hide-scrollbar w-auto" data-uc-drop=" offset: 0; boundary: !.uc-navbar; animation: uc-animation-slide-top-small; duration: 150;">
-                                            <ul class="uc-nav uc-navbar-dropdown-nav" style="margin-top:-15px;">
+                                            <ul class="uc-nav uc-navbar-dropdown-nav" style="margin-top:-15px; white-space: nowrap;">
                                                 <!--    <li><a href="/realestate" style="color:#f39c04"><b>부동산홈</b></a></li> -->
                                         <li><a href="javascript:return false;" onclick="goUrl('/realestate/house.php');">주택</a></li>
                                         <li><a href="javascript:return false;" onclick="goUrl('/realestate/rent.php');">렌트</a></li>
+                                        <li><a href="javascript:return false;" onclick="goUrl('/realestate/residential_income.php');">Residential Income</a></li>
                                         <li><a href="javascript:return false;" onclick="goUrl('/realestate/commercial.php');">커머셜</a></li>
+                                        <li><a href="javascript:return false;" onclick="goUrl('/realestate/commercial_lease.php');">커머셜 리스</a></li>
                                         <li><a href="javascript:return false;" onclick="goUrl('/realestate/business.php');">사업체</a></li>
+                                        <li><a href="javascript:return false;" onclick="goUrl('/realestate/land.php');">LAND</a></li>
                                         <li><a href="javascript:return false;" onclick="goUrl('/realestate/agent.php');">에이전트</a></li>
                                          
                                             </ul>

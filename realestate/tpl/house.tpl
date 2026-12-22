@@ -59,7 +59,7 @@
                                             </select>
 
                                             
-                                            <select class="form-select rounded p-12 w-22pro fs-6 " id="s_property_type" name="s_property_type" onchange="GET_PROPERTY_TYPE_SUB();">
+                                            <select class="form-select rounded p-12 w-22pro fs-6 " id="s_property_type" name="s_property_type" onchange="GET_PROPERTY_TYPE_SUBTYPE('residential');">
                                                 {{S_SELECT_PROPERTY_TYPE}}
                                             </select>
                                             <select class="form-select rounded p-12 w-22pro fs-6 " id="s_property_sub_type" name="s_property_sub_type">
