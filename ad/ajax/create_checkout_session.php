@@ -5,8 +5,8 @@ ini_set('display_errors', '1');
 
 $DOCUMENT_ROOT = $_SERVER['DOCUMENT_ROOT'];
 
-include("$DOCUMENT_ROOT/admin/include/db.php");
 include("$DOCUMENT_ROOT/include/define.php");
+include("$DOCUMENT_ROOT/admin/include/db.php");
 
 require_once __DIR__ . '/../../../vendor/autoload.php';
 
