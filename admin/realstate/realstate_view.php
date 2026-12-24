@@ -78,9 +78,12 @@ $p_longitude                               = $row->longitude;
 $p_covered_spaces                          = $row->covered_spaces;
 $p_garage_spaces                           = $row->garage_spaces;
 $p_parking_total                           = $row->parking_total;
+$p_realestate_listingcol                   = $row->realestate_listingcol;
 $p_parking_features                        = $row->parking_features;
 $p_carport_yn                              = $row->carport_yn;
+$p_carport_spaces                          = $row->carport_spaces;
 $p_open_parking_spaces                     = $row->open_parking_spaces;
+$p_uncovered_spaces                        = $row->uncovered_spaces;
 $p_subdivision_name                        = $row->subdivision_name;
 $p_high_school_district                    = $row->high_school_district;
 $p_elementary_school                       = $row->elementary_school;
@@ -96,24 +99,24 @@ $p_association_fee_includes                = $row->association_fee_includes;
 $p_tax_annual_amount                       = $row->tax_annual_amount;
 $p_special_listing_conditions              = $row->special_listing_conditions;
 $p_lease_term                              = $row->lease_term;
-$p_price_per_sqft                          = $row->price_per_sqft;
-$p_lease_rate                              = $row->lease_rate;
-$p_lease_rate_type                         = $row->lease_rate_type;
-$p_lease_rate_frequency                    = $row->lease_rate_frequency;
 $p_lease_amount                            = $row->lease_amount;
 $p_lease_amount_frequency                  = $row->lease_amount_frequency;
-$p_lease_square_feet                       = $row->lease_square_feet;
+$p_rent_includes                           = $row->rent_includes;
 $p_internet_entire_listing_display_yn      = $row->internet_entire_listing_display_yn;
 $p_internet_address_display_yn             = $row->internet_address_display_yn;
 $p_water_source                            = $row->water_source;
+$p_sewer                                   = $row->sewer;
 $p_zoning                                  = $row->zoning;
 $p_zoning_description                      = $row->zoning_description;
 $p_appliances                              = $row->appliances;
 $p_laundry_features                        = $row->laundry_features;
+$p_pool_features                           = $row->pool_features;
+$p_cooling                                 = $row->cooling;
+$p_heating                                 = $row->heating;
+$p_security_features                       = $row->security_features;
 $p_interior_features                       = $row->interior_features;
 $p_units_total                             = $row->units_total;
 $p_business_type                           = $row->business_type;
-$p_sale_type                               = $row->sale_type;
 $p_public_remarks                          = $row->public_remarks;
 $p_private_remarks                         = $row->private_remarks;
 $p_gross_income                            = $row->gross_income;
@@ -200,19 +203,15 @@ $tpl->setVar("T_LEASE_TERM",                        $p_lease_term);
 $tpl->setVar("T_LIST_PRICE",                        fmt_price($p_list_price));
 $tpl->setVar("T_ORIGINAL_LIST_PRICE",               fmt_price($p_original_list_price));
 $tpl->setVar("T_CLOSE_PRICE",                       fmt_price($p_close_price));
-$tpl->setVar("T_PRICE_PER_SQFT",                    $p_price_per_sqft ? '$' . number_format($p_price_per_sqft, 2) . ' /sqft' : '');
 $tpl->setVar("T_ASSOCIATION_FEE",                   fmt_price($p_association_fee));
 $tpl->setVar("T_ASSOCIATION_FEE_FREQUENCY",         $p_association_fee_frequency);
 $tpl->setVar("T_ASSOCIATION_FEE_INCLUDES",          $p_association_fee_includes);
 $tpl->setVar("T_TAX_ANNUAL_AMOUNT",                 fmt_price($p_tax_annual_amount));
 
 // 임대 정보
-$tpl->setVar("T_LEASE_RATE",                        $p_lease_rate);
-$tpl->setVar("T_LEASE_RATE_TYPE",                   $p_lease_rate_type);
-$tpl->setVar("T_LEASE_RATE_FREQUENCY",              $p_lease_rate_frequency);
 $tpl->setVar("T_LEASE_AMOUNT",                      $p_lease_amount);
 $tpl->setVar("T_LEASE_AMOUNT_FREQUENCY",            $p_lease_amount_frequency);
-$tpl->setVar("T_LEASE_SQUARE_FEET",                 $p_lease_square_feet ? number_format($p_lease_square_feet) . ' sqft' : '');
+$tpl->setVar("T_RENT_INCLUDES",                     $p_rent_includes);
 
 // 주소 정보
 $tpl->setVar("T_UNPARSED_ADDRESS",                  $p_unparsed_address);
@@ -248,24 +247,31 @@ $tpl->setVar("T_ZONING_DESCRIPTION",                $p_zoning_description);
 $tpl->setVar("T_COVERED_SPACES",                    $p_covered_spaces);
 $tpl->setVar("T_GARAGE_SPACES",                     $p_garage_spaces);
 $tpl->setVar("T_CARPORT_YN",                        $p_carport_yn ? 'Y' : 'N');
+$tpl->setVar("T_CARPORT_SPACES",                    $p_carport_spaces);
 $tpl->setVar("T_OPEN_PARKING_SPACES",               $p_open_parking_spaces);
+$tpl->setVar("T_UNCOVERED_SPACES",                  $p_uncovered_spaces);
 $tpl->setVar("T_PARKING_TOTAL",                     $p_parking_total);
+$tpl->setVar("T_REALESTATE_LISTINGCOL",             $p_realestate_listingcol);
 $tpl->setVar("T_PARKING_FEATURES",                  $p_parking_features);
 
 // 내부 시설 정보
 $tpl->setVar("T_APPLIANCES",                        $p_appliances);
 $tpl->setVar("T_LAUNDRY_FEATURES",                  $p_laundry_features);
+$tpl->setVar("T_POOL_FEATURES",                     $p_pool_features);
+$tpl->setVar("T_COOLING",                           $p_cooling);
+$tpl->setVar("T_HEATING",                           $p_heating);
+$tpl->setVar("T_SECURITY_FEATURES",                 $p_security_features);
 $tpl->setVar("T_INTERIOR_FEATURES",                 $p_interior_features);
 
 // 유틸리티 / 도로 정보
 $tpl->setVar("T_WATER_SOURCE",                      $p_water_source);
+$tpl->setVar("T_SEWER",                             $p_sewer);
 $tpl->setVar("T_UTILITIES",                         $p_utilities);
 $tpl->setVar("T_ROAD_FRONTAGE_TYPE",                $p_road_frontage_type);
 $tpl->setVar("T_ROAD_SURFACE_TYPE",                 $p_road_surface_type);
 
 // 상업용 / 수익용 정보
 $tpl->setVar("T_BUSINESS_TYPE",                     $p_business_type);
-$tpl->setVar("T_SALE_TYPE",                         $p_sale_type);
 $tpl->setVar("T_UNITS_TOTAL",                       $p_units_total);
 $tpl->setVar("T_NUMBER_OF_BUILDINGS",               $p_number_of_buildings);
 $tpl->setVar("T_DEVELOPMENT_STATUS",                $p_development_status);

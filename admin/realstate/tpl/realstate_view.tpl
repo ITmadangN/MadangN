@@ -89,10 +89,6 @@
                     <div class="detail-field-value">{{T_CLOSE_PRICE}}</div>
                 </div>
                 <div class="detail-field">
-                    <div class="detail-field-label">㎡당 가격 <span class="field-name">(price_per_sqft)</span></div>
-                    <div class="detail-field-value">{{T_PRICE_PER_SQFT}}</div>
-                </div>
-                <div class="detail-field">
                     <div class="detail-field-label">HOA 월 관리비 <span class="field-name">(association_fee)</span></div>
                     <div class="detail-field-value">{{T_ASSOCIATION_FEE}}</div>
                 </div>
@@ -116,18 +112,6 @@
             <div class="detail-section-label">임대 정보</div>
             <div class="detail-grid">
                 <div class="detail-field">
-                    <div class="detail-field-label">임대료 <span class="field-name">(lease_rate)</span></div>
-                    <div class="detail-field-value">{{T_LEASE_RATE}}</div>
-                </div>
-                <div class="detail-field">
-                    <div class="detail-field-label">임대료 유형 <span class="field-name">(lease_rate_type)</span></div>
-                    <div class="detail-field-value">{{T_LEASE_RATE_TYPE}}</div>
-                </div>
-                <div class="detail-field">
-                    <div class="detail-field-label">임대료 납부 주기 <span class="field-name">(lease_rate_frequency)</span></div>
-                    <div class="detail-field-value">{{T_LEASE_RATE_FREQUENCY}}</div>
-                </div>
-                <div class="detail-field">
                     <div class="detail-field-label">임대 금액 <span class="field-name">(lease_amount)</span></div>
                     <div class="detail-field-value">{{T_LEASE_AMOUNT}}</div>
                 </div>
@@ -136,8 +120,8 @@
                     <div class="detail-field-value">{{T_LEASE_AMOUNT_FREQUENCY}}</div>
                 </div>
                 <div class="detail-field" style="border-bottom:none;">
-                    <div class="detail-field-label">임대 면적 <span class="field-name">(lease_square_feet)</span></div>
-                    <div class="detail-field-value">{{T_LEASE_SQUARE_FEET}}</div>
+                    <div class="detail-field-label">임대료 포함 항목 <span class="field-name">(rent_includes)</span></div>
+                    <div class="detail-field-value">{{T_RENT_INCLUDES}}</div>
                 </div>
             </div>
         </div>
@@ -277,12 +261,24 @@
                     <div class="detail-field-value">{{T_CARPORT_YN}}</div>
                 </div>
                 <div class="detail-field">
+                    <div class="detail-field-label">카포트 공간 수 <span class="field-name">(carport_spaces)</span></div>
+                    <div class="detail-field-value">{{T_CARPORT_SPACES}}</div>
+                </div>
+                <div class="detail-field">
                     <div class="detail-field-label">오픈 주차 공간 수 <span class="field-name">(open_parking_spaces)</span></div>
                     <div class="detail-field-value">{{T_OPEN_PARKING_SPACES}}</div>
                 </div>
                 <div class="detail-field">
+                    <div class="detail-field-label">지붕 없는 주차 공간 <span class="field-name">(uncovered_spaces)</span></div>
+                    <div class="detail-field-value">{{T_UNCOVERED_SPACES}}</div>
+                </div>
+                <div class="detail-field">
                     <div class="detail-field-label">총 주차 공간 수 <span class="field-name">(parking_total)</span></div>
                     <div class="detail-field-value">{{T_PARKING_TOTAL}}</div>
+                </div>
+                <div class="detail-field">
+                    <div class="detail-field-label">기타 <span class="field-name">(realestate_listingcol)</span></div>
+                    <div class="detail-field-value">{{T_REALESTATE_LISTINGCOL}}</div>
                 </div>
                 <div class="detail-field" style="border-bottom:none;">
                     <div class="detail-field-label">주차 특징 <span class="field-name">(parking_features)</span></div>
@@ -303,6 +299,22 @@
                     <div class="detail-field-label">세탁 시설 <span class="field-name">(laundry_features)</span></div>
                     <div class="detail-field-value">{{T_LAUNDRY_FEATURES}}</div>
                 </div>
+                <div class="detail-field">
+                    <div class="detail-field-label">수영장 <span class="field-name">(pool_features)</span></div>
+                    <div class="detail-field-value">{{T_POOL_FEATURES}}</div>
+                </div>
+                <div class="detail-field">
+                    <div class="detail-field-label">냉방 <span class="field-name">(cooling)</span></div>
+                    <div class="detail-field-value">{{T_COOLING}}</div>
+                </div>
+                <div class="detail-field">
+                    <div class="detail-field-label">난방 <span class="field-name">(heating)</span></div>
+                    <div class="detail-field-value">{{T_HEATING}}</div>
+                </div>
+                <div class="detail-field">
+                    <div class="detail-field-label">보안 시설 <span class="field-name">(security_features)</span></div>
+                    <div class="detail-field-value">{{T_SECURITY_FEATURES}}</div>
+                </div>
                 <div class="detail-field" style="border-bottom:none;">
                     <div class="detail-field-label">내부 특징 <span class="field-name">(interior_features)</span></div>
                     <div class="detail-field-value">{{T_INTERIOR_FEATURES}}</div>
@@ -317,6 +329,10 @@
                 <div class="detail-field">
                     <div class="detail-field-label">수원 <span class="field-name">(water_source)</span></div>
                     <div class="detail-field-value">{{T_WATER_SOURCE}}</div>
+                </div>
+                <div class="detail-field">
+                    <div class="detail-field-label">하수 시설 <span class="field-name">(sewer)</span></div>
+                    <div class="detail-field-value">{{T_SEWER}}</div>
                 </div>
                 <div class="detail-field">
                     <div class="detail-field-label">유틸리티 <span class="field-name">(utilities)</span></div>
@@ -340,10 +356,6 @@
                 <div class="detail-field">
                     <div class="detail-field-label">사업 유형 <span class="field-name">(business_type)</span></div>
                     <div class="detail-field-value">{{T_BUSINESS_TYPE}}</div>
-                </div>
-                <div class="detail-field">
-                    <div class="detail-field-label">판매 유형 <span class="field-name">(sale_type)</span></div>
-                    <div class="detail-field-value">{{T_SALE_TYPE}}</div>
                 </div>
                 <div class="detail-field">
                     <div class="detail-field-label">총 유닛 수 <span class="field-name">(units_total)</span></div>
@@ -501,11 +513,11 @@
             class="cancel-button btn btn-light btn-px-4 py-3 border font-weight-semibold text-color-dark text-3">목록</a>
     </div>
     <div class="d-flex gap-2">
-        <!--button type="button"
+<!-- IF START 'T_UPDELETE' -->        
+        <button type="button"
                 class="delete-button btn btn-primary btn-px-4 py-3 d-flex align-items-center font-weight-semibold line-height-1"
                 onclick="GO_UPDATE('{{T_REALESTATE_LISTING_ID}}');"><i class="bx bx-save text-4 me-2"></i> 수정
-        </button-->
-<!-- IF START 'T_UPDELETE' -->        
+        </button>
         <button type="button"
                 class="delete-button btn btn-danger btn-px-4 py-3 d-flex align-items-center font-weight-semibold line-height-1"
                 onclick="GO_DELETE('{{T_REALESTATE_LISTING_ID}}');"><i class="bx bx-trash text-4 me-2"></i> 삭제

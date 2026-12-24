@@ -59,7 +59,7 @@ $sql2 = "SELECT A.*
         ";
         
 $placeholders = ['realestate_listing_id' => $realestate_listing_id, 'agent_key' => $agent_key];
-echo $sql2;
+
 $result = $db->query($sql, $placeholders);
 if (!$result) {
     echo "데이터가 없습니다.";
