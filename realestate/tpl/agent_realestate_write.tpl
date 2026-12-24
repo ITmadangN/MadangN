@@ -90,7 +90,7 @@
                                                      <div class="post-meta panel hstack justify-start gap-1 fs-63 fw-bold text-gray-900 text-opacity-60  md:d-flex z-1">
                                                                   <div class="min-w-180px">Property Type(*)</div>
                                                                   <div class="w-full">
-                                                                       <select class="form-select rounded text-gray-900 fs-63 w-full h-32px p-narrow text-opacity-60" id="property_type" name="property_type" onchange="GET_PROPERTY_TYPE_SUB();" required>
+                                                                       <select class="form-select rounded text-gray-900 fs-63 w-full h-32px p-narrow text-opacity-60" id="property_type" name="property_type" onchange="GET_PROPERTY_TYPE_SUB_NEW();" required>
                                                                             {{S_SELECT_PROPERTY_TYPE}}
                                                                         </select>
                                                                    </div>

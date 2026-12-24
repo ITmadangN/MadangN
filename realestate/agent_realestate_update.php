@@ -333,8 +333,11 @@ $tpl->setVar("T_AGENT_COMMENT",                          $p_agent_comment);
 
 $tpl->setVar("S_SELECT_STATE_CODE",DB_ARRAY_ARRAY_RETURN(1,$p_state_or_province,$db,"common_code","code_sub_name","code_sub","code = 'state' order by sort asc"));
 $tpl->setVar("S_SELECT_CITY", DB_ARRAY_ARRAY_RETURN(-1, $p_city, $db, "common_code", "code_sub_name", "code_sub", "code = '{$p_state_or_province}' order by code_sub_name asc","선택"));
-$tpl->setVar("S_SELECT_PROPERTY_TYPE",DB_ARRAY_ARRAY_RETURN(1,$p_property_type,$db,"common_code","code_sub_name","code_sub_name","code = 'realestate' order by code_sub_name asc","선택"));
-$tpl->setVar("S_SELECT_PROPERTY_SUB_TYPE",DB_ARRAY_ARRAY_RETURN(1,$p_property_sub_type,$db,"common_code","code_sub_name","code_sub_name","code = '{$p_property_type}' order by code_sub_name asc","선택"));
+//$tpl->setVar("S_SELECT_PROPERTY_TYPE",DB_ARRAY_ARRAY_RETURN(1,$p_property_type,$db,"common_code","code_sub_name","code_sub_name","code = 'realestate' order by code_sub_name asc","선택"));
+//$tpl->setVar("S_SELECT_PROPERTY_SUB_TYPE",DB_ARRAY_ARRAY_RETURN(1,$p_property_sub_type,$db,"common_code","code_sub_name","code_sub_name","code = '{$p_property_type}' order by code_sub_name asc","선택"));
+$tpl->setVar("S_SELECT_PROPERTY_TYPE",DB_ARRAY_REALESTATE_PROPERTY_TYPE_RETURN(-1,$p_property_type,$db,"crmls_category_map","property_type",'property_type'," is_active = 1 group by property_type order by property_type asc",$p_property_type));
+$tpl->setVar("S_SELECT_PROPERTY_SUB_TYPE",DB_ARRAY_REALESTATE_PROPERTY_SUBTYPE_RETURN_NEW($db,$p_property_type, $p_property_sub_type,$p_property_sub_type));
+
 
 $tpl->setVar("SELECT_STANDARD_STATUS",ARRAY_ARRAY_RETURN($define_val->DEFINE_realestate_standard_status,1,$p_standard_status));
 $tpl->setVar("SELECT_ASSOCIATION_FEE_FREQUENCY",ARRAY_ARRAY_RETURN($define_val->DEFINE_realestate_lassociation_fee_frequency,-1,$p_association_fee_frequency,"선택"));

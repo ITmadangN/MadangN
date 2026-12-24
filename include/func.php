@@ -250,7 +250,7 @@ function DB_ARRAY_REALESTATE_PROPERTY_TYPE_RETURN($flag,$cvalue, $db, $table_nam
     if($flag == -1) $return_value .= "<option value=''>$init_name</option>\n";
 
     $query = "select $db_col_name, $db_col_value from $table_name where  is_active =1 and $where";
-    saveLog("$query : ",$query);
+//    saveLog("$query : ",$query);
     $db->query($query);
 
     while ($row = $db->fetch()) {
@@ -498,6 +498,33 @@ function DB_ARRAY_CITY_NAME_RETURN($db,$state_code, $cvalue, $init_name = '') {
 
         $name        = $row->code_sub_name;
         $value       = $row->code_sub_name;
+
+        if($cvalue == $value)  $return_value .= "<option value='$value' selected>$name</option>\n";
+        else $return_value .= "<option value='$value'>$name</option>\n";
+
+    }
+
+    return $return_value;
+
+}
+
+function DB_ARRAY_REALESTATE_PROPERTY_SUBTYPE_RETURN_NEW($db,$property_type, $cvalue, $init_name = '') {
+
+    $return_value = "";
+
+//    $query = "select * from common_code where is_active = 1 and code = '$state_code' order by code_sub_name asc";
+    $query = "select * from crmls_category_map where is_active = 1 and  property_type = '$property_type' order by property_sub_type asc";
+
+    $db->query($query);
+//    saveLog("sql : ",$query);
+
+    if($init_name != "" ) $return_value .= "<option value=''>$init_name</option>\n";
+
+
+    while ($row = $db->fetch()) {
+
+        $name        = $row->property_sub_type;
+        $value       = $row->property_sub_type;
 
         if($cvalue == $value)  $return_value .= "<option value='$value' selected>$name</option>\n";
         else $return_value .= "<option value='$value'>$name</option>\n";

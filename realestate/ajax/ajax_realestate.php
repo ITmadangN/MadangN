@@ -123,6 +123,22 @@ if($ac == "select_one_property_type_sub") {
     echo json_encode($result_data, JSON_UNESCAPED_UNICODE);
 }
 
+if($ac == "select_one_property_type_sub_new") {
+
+    $s_property_type = $_GET['s_property_type'] ?? "";
+
+    $html = DB_ARRAY_REALESTATE_PROPERTY_SUBTYPE_RETURN_NEW($db, $s_property_type,'','전체');
+
+    $result_data = [
+        "status" => "success",
+        "msg" => "sucess",
+        "items" => array("item" => $html),
+
+    ];
+
+    echo json_encode($result_data, JSON_UNESCAPED_UNICODE);
+}
+
 if($ac == "select_one_property_type_subtype") {
 
     $s_portal_section = $_GET['s_portal_section'] ?? "";

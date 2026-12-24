@@ -48,7 +48,53 @@ function GET_CITY_NAME() {
     });
 }
 
-function GET_PROPERTY_TYPE_SUB() {
+// function GET_PROPERTY_TYPE_SUB() {
+//
+//     let s_property_type = $("#property_type").val();
+//
+//     if(s_property_type == '-1') return;
+//
+//     $.ajax({
+//         url : '/realestate/ajax/ajax_realestate.php',
+//         type : 'GET',
+//         dataType : "text",
+//         data : {
+//             ac : "select_one_property_type_sub",
+//             s_property_type : s_property_type
+//
+//         },
+//         timeout: 10000,
+//         beforeSend:function(){
+//         },
+//         success : function(data){
+//
+//             let json_data = JSON.parse(data);
+//
+//             let status = json_data.status;
+//
+//             if(status === "success") {
+//
+//                 let select_s_property_type_sub = json_data.items.item;
+//
+//                 $("#property_sub_type").html(select_s_property_type_sub);
+//
+//             }
+//
+//
+//         },
+//         error : function(request, status, error){
+//             alert("code:"+request.status+"\n"+"message:"+request.responseText+"\n"+"error:"+error);
+//             var err=JSON.parse(request.responseText);
+//
+//             alert(err.resData[0].errorMsg);
+//
+//         },
+//         complete:function(){
+//         }
+//     });
+// }
+
+function GET_PROPERTY_TYPE_SUB_NEW() {
 
     let s_property_type = $("#property_type").val();
 
@@ -59,7 +105,7 @@ function GET_PROPERTY_TYPE_SUB() {
         type : 'GET',
         dataType : "text",
         data : {
-            ac : "select_one_property_type_sub",
+            ac : "select_one_property_type_sub_new",
             s_property_type : s_property_type
 
         },
@@ -76,7 +122,7 @@ function GET_PROPERTY_TYPE_SUB() {
 
                 let select_s_property_type_sub = json_data.items.item;
 
-                $("#property_sub_type").html(select_s_property_type_sub);                              
+                $("#property_sub_type").html(select_s_property_type_sub);
 
             }
 
