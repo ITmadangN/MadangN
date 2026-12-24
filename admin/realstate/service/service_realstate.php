@@ -35,7 +35,8 @@ class realstate_list
     private string $q_property_type = "";
     private string $q_state_code = "";
     private string $q_city_name = "";
-    private string $q_keyword = "";
+//    private string $q_keyword = "";
+    private string $q_kind = "";
     private int $no;
 
     public function __construct(Db $db, define_val $define_val, array $fn_params)
@@ -69,28 +70,46 @@ class realstate_list
             $this->q_city_name = "AND A.city = '{$this->s_city_name}'";
         }
 
-        if ($this->s_keyword != "") {
+//        if ($this->s_keyword != "") {
+//
+//            $column = "A.year_built";
+//
+//            switch ($this->s_kind) {
+//                case "build":
+//                    $column = "A.year_built";
+//                    break;
+//                case "bed":
+//                    $column = "A.bedrooms_total";
+//                    break;
+//                case "bath":
+//                    $column = "A.bathrooms_total";
+//                    break;
+//            }
+//
+//            $temp = "%" . $this->s_keyword . "%";
+//            $this->q_keyword = "AND $column like '$temp'";
+//
+//            if ($this->s_kind == "") {
+//                $this->q_keyword = "AND (A.year_built like '$temp' or A.bedrooms_total like '$temp' or A.bathrooms_total like '$temp')";
+//            }
+//        }
 
-            $column = "A.year_built";
+        if ($this->s_kind != "") {
 
             switch ($this->s_kind) {
-                case "build":
-                    $column = "A.year_built";
+                case "CRMLS":
+                    $q_kind = " AND ifnull(A.listing_id,'') != '' ";
                     break;
-                case "bed":
-                    $column = "A.bedrooms_total";
+                case "Pocket Listing":
+                    $q_kind = " AND ifnull(A.listing_id,'') = '' ";
                     break;
-                case "bath":
-                    $column = "A.bathrooms_total";
-                    break;    
+//                case "Sell by Owner":
+//                    $column = "A.bathrooms_total";
+//                    break;
             }
 
-            $temp = "%" . $this->s_keyword . "%";
-            $this->q_keyword = "AND $column like '$temp'";
+            $this->q_kind = $q_kind;
 
-            if ($this->s_kind == "") {
-                $this->q_keyword = "AND (A.year_built like '$temp' or A.bedrooms_total like '$temp' or A.bathrooms_total like '$temp')";
-            }
         }
 
         $this->init();
@@ -103,7 +122,7 @@ class realstate_list
             SELECT count(*) as cnt FROM madangn.realestate_listing A
             WHERE 1=1
             {$this->q_is_active} 
-            {$this->q_property_type} {$this->q_state_code} {$this->q_city_name} {$this->q_keyword}
+            {$this->q_property_type} {$this->q_state_code} {$this->q_city_name} {$this->q_kind}
         ";
 
         $pagination = new Pagination(
@@ -123,7 +142,7 @@ class realstate_list
             SELECT A.* FROM madangn.realestate_listing A
             WHERE 1=1
             {$this->q_is_active} 
-            {$this->q_property_type} {$this->q_state_code} {$this->q_city_name} {$this->q_keyword}
+            {$this->q_property_type} {$this->q_state_code} {$this->q_city_name} {$this->q_kind}
             ORDER BY A.realestate_listing_id DESC
             LIMIT " . $pagination->limit_regno . ", " . $pagination->page_set;
 

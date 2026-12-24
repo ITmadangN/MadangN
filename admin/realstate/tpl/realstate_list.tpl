@@ -40,6 +40,17 @@
                                                 {{S_SELECT_REALSTATE_KIND}}
                                             </select>
                                         </div>
+
+                                        <div class="col-12 col-lg-auto ps-lg-1">
+                                            <div class="search search-style-1 search-style-1-lg mx-lg-auto">
+
+                                                    <button type="button" class="btn btn-default" onclick="GO_PAGE(1)"><i
+                                                                class="bx bx-search"></i></button>
+
+                                            </div>
+                                        </div>
+
+<!--
                                         <div class="col-12 col-lg-auto ps-lg-1">
                                             <div class="search search-style-1 search-style-1-lg mx-lg-auto">
                                                 <div class="input-group">
@@ -49,7 +60,7 @@
                                                                 class="bx bx-search"></i></button>
                                                 </div>
                                             </div>
-                                        </div>
+                                        </div> -->
 
                                     </div>
                                 </div>
