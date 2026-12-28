@@ -87,7 +87,7 @@
                             <select class="detail-form-control"
                                     name="property_type"
                                     id="property_type"
-                                    onchange="GET_PROPERTY_TYPE_SUB();" required>
+                                    onchange="GET_PROPERTY_TYPE_SUB_NEW();" required>
                                 {{S_SELECT_PROPERTY_TYPE}}
                             </select>
                         </div>

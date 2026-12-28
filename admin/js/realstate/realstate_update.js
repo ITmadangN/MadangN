@@ -53,6 +53,34 @@ function GET_PROPERTY_TYPE_SUB() {
     });
 }
 
+function GET_PROPERTY_TYPE_SUB_NEW() {
+    let s_property_type = $("#property_type").val();
+    console.log ('s_property_type '+ s_property_type);
+    if (s_property_type === '-1') {
+        return;
+    }
+    // console.log ('s_property_type '+ s_property_type);
+
+    $.ajax({
+        url: '/realestate/ajax/ajax_realestate.php',
+        type: 'GET',
+        dataType: "text",
+        data: {
+            ac: "select_one_property_type_sub_new",
+            s_property_type: s_property_type
+        },
+        timeout: 10000,
+        success: function(data) {
+            let json_data = JSON.parse(data);
+            if (json_data.status === "success") {
+                $("#property_sub_type").html(json_data.items.item);
+            }
+        },
+        error: function(request, status, error) {
+            alert("code:" + request.status + "\n" + "message:" + request.responseText + "\n" + "error:" + error);
+        }
+    });
+}
 $(document).ready(function() {
 
     var options = {

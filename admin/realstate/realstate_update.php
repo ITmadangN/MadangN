@@ -180,8 +180,12 @@ $tpl->setVar("T_ID",                                $p_realestate_listing_id);
 $tpl->setVar("T_LISTING_KEY",                       fmt_val($p_listing_key));
 $tpl->setVar("T_LISTING_ID",                        fmt_val($p_listing_id));
 $tpl->setVar("T_MLS_STATUS",                        fmt_val($p_mls_status));
-$tpl->setVar("S_SELECT_PROPERTY_TYPE",              fmt_option(DB_ARRAY_ARRAY_RETURN(1, $p_property_type, $db, "common_code", "code_sub_name", "code_sub_name", "code = 'realestate' order by code_sub_name asc"), $p_property_type));
-$tpl->setVar("S_SELECT_PROPERTY_SUB_TYPE",          fmt_option(DB_ARRAY_ARRAY_RETURN(1, $p_property_sub_type, $db, "common_code", "code_sub_name", "code_sub_name", "code = '{$p_property_type}' order by code_sub_name asc"), $p_property_sub_type));
+//$tpl->setVar("S_SELECT_PROPERTY_TYPE",              fmt_option(DB_ARRAY_ARRAY_RETURN(1, $p_property_type, $db, "common_code", "code_sub_name", "code_sub_name", "code = 'realestate' order by code_sub_name asc"), $p_property_type));
+//$tpl->setVar("S_SELECT_PROPERTY_SUB_TYPE",          fmt_option(DB_ARRAY_ARRAY_RETURN(1, $p_property_sub_type, $db, "common_code", "code_sub_name", "code_sub_name", "code = '{$p_property_type}' order by code_sub_name asc"), $p_property_sub_type));
+
+$tpl->setVar("S_SELECT_PROPERTY_TYPE",DB_ARRAY_REALESTATE_PROPERTY_TYPE_RETURN(1,$p_property_type,$db,"crmls_category_map","property_type",'property_type'," is_active = 1 group by property_type order by property_type asc",$p_property_type));
+$tpl->setVar("S_SELECT_PROPERTY_SUB_TYPE",DB_ARRAY_REALESTATE_PROPERTY_SUBTYPE_RETURN_NEW($db,$p_property_type, $p_property_sub_type,$p_property_sub_type));
+
 $tpl->setVar("T_SPECIAL_LISTING_CONDITIONS",        fmt_val($p_special_listing_conditions));
 $tpl->setVar("T_LISTING_CONTRACT_DATE",             $p_listing_contract_date);
 $tpl->setVar("T_LIST_PRICE",                        $p_list_price);

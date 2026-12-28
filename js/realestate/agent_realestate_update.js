@@ -97,6 +97,7 @@ function GET_CITY_NAME() {
 function GET_PROPERTY_TYPE_SUB_NEW() {
 
     let s_property_type = $("#property_type").val();
+    // console.log ('type '+ s_property_type);
 
     if(s_property_type == '-1') return;
 
