@@ -84,6 +84,11 @@ $p_updated_at = $row->updated_at;
 $p_ip_address = $row->ip_address;
 $p_has_active_advertisement = $row->has_active_advertisement;
 
+$p_advertising_level_array[$g_num] = $row->advertising_level;
+$p_job_type_array[$g_num] = $row->business_type;
+
+$g_num++;
+
 $blank_img = "";
 
 if ($p_main_image_url != "") {
@@ -185,6 +190,15 @@ $tpl->setVar("T_STATE_CODE", @DB_ARRAY_RETURN($db, "common_code", "code_sub_name
 $tpl->setVar("T_CITY_NAME", @DB_ARRAY_RETURN($db, "common_code", "code_sub_name", "code = '{$p_state_code}' and code_sub = '{$p_city_name}'"));
 
 $tpl->setVar("T_IS_MODIFY_YN",ARRAY_RETURN($define_val->DEFINE_is_active, $p_is_modify_yn));
+
+$loop = array();
+for($i=0;$i<count($p_advertising_level_array);$i++) {
+
+    $al = ARRAY_RETURN($define_val->DEFINE_recruit_advertising_level, $p_advertising_level_array[$i]);
+    $jt = ARRAY_RETURN($define_val->DEFINE_business_type, $p_job_type_array[$i]);
+    $loop[$i] = array("T_NO" => $i + 1, "T_ADVERTISING_LEVEL" => $al, "T_JOB_TYPE" => $jt);
+}
+$tpl->setLoop("T_LOOP", $loop);
 
 include("$DOCUMENT_ROOT/admin/include/common.php");
 

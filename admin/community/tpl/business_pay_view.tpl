@@ -13,8 +13,10 @@
                 </div>
             </div>
             <div class="detail-loop-row">
-                <span class="detail-loop-label">광고 신창종류</span>
-                <span class="detail-level-badge">{{T_LOOP.T_BUSINESS_TYPE}}</span>
+                <span class="detail-loop-label">광고 신청종류</span>
+                <!-- LOOP START 'T_LOOP' -->
+                <span class="detail-level-badge">{{T_LOOP.T_ADVERTISING_LEVEL}} / {{T_LOOP.T_JOB_TYPE}}</span>
+                <!-- LOOP END 'T_LOOP' -->
             </div>
         </div>
 

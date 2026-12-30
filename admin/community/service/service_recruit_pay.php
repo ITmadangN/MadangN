@@ -126,7 +126,7 @@ class recruit_pay_list
                     break;
             }
 
-            $temp =  $this->s_keyword . "%";
+            $temp =  "%". $this->s_keyword . "%";
             $this->q_keyword = "AND $column like '$temp'";
 
             if($this->s_kind == "") {

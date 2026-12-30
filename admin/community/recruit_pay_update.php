@@ -148,6 +148,7 @@ $tpl->setVar("T_COMPANY_WEBSITE", $p_company_website);
 $tpl->setVar("T_COMPANY_ADDRESS", $p_company_address);
 
 $tpl->setVar("T_IS_PAID", $p_is_paid);
+$tpl->setVar("SELECT_IS_PAID", ARRAY_ARRAY_RETURN($define_val->DEFINE_is_paid, 1, $p_is_paid));
 $tpl->setVar("T_PAYMENT_DATE", $p_payment_date);
 $tpl->setVar("T_PAYMENT_AMOUNT", $p_payment_amount);
 $tpl->setVar("T_PAYMENT_METHOD", $p_payment_method);
@@ -201,7 +202,7 @@ for($i=0;$i<count($p_job_type_array);$i++) {
 
 $tpl->setVar("SELECT_IS_ACTIVE", ARRAY_ARRAY_RETURN($define_val->DEFINE_is_active, 1, $p_is_active));
 $tpl->setVar("SELECT_IS_APPROVED", ARRAY_ARRAY_RETURN($define_val->DEFINE_is_active, 1, $p_is_approved));
-$tpl->setVar("SELECT_IS_PAID", ARRAY_ARRAY_RETURN($define_val->DEFINE_is_paid, 1, $p_is_active));
+//$tpl->setVar("SELECT_IS_PAID", ARRAY_ARRAY_RETURN($define_val->DEFINE_is_paid, 1, $p_is_active));
 $tpl->setVar("T_HAS_ACTIVE_ADVERTISEMENT", ARRAY_RETURN($define_val->DEFINE_is_active, $p_has_active_advertisement));
 $tpl->setVar("SELECT_ADVERTISING_LEVEL", ARRAY_ARRAY_RETURN($define_val->DEFINE_recruit_advertising_level, 1, $p_advertising_level));
 $tpl->setVar("SELECT_COMPANY_STATE_CODE", DB_ARRAY_ARRAY_RETURN(1, $p_company_state_code, $db, "common_code", "code_sub_name", "code_sub", "code = 'state' order by code_sub_name asc"));

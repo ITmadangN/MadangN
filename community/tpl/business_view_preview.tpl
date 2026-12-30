@@ -154,7 +154,7 @@
                                             <div class="post-header panel vstack justify-between gap-1">
                                                 <div class="post-meta panel hstack justify-start gap-1 fs-6 fw-bold text-gray-900 text-opacity-60  md:d-flex z-1">
                                                     <div><i class="fa fa-phone-square"></i></div>
-                                                    <div class="w-48px">연럭처</div>
+                                                    <div class="w-48px">연락처</div>
                                                     <div class="text-primary text-opacity-80 fs-6"><a class="text-none"
                                                                                                       href="tel:">{{T_CONTACT_PHONE}}</a>
                                                     </div>
