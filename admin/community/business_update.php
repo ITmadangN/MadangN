@@ -177,7 +177,7 @@ $tpl->setLoop("T_LOOP", array(array("T_ADVERTISING_LEVEL" => $t_advertising_leve
 
 $tpl->setVar("T_TITLE", $p_title);
 $tpl->setVar("SELECT_STATE_CODE", DB_ARRAY_ARRAY_RETURN(1, $p_state_code, $db, "common_code", "code_sub_name", "code_sub", "code = 'state' order by code_sub_name asc"));
-$tpl->setVar("SELECT_CITY_NAME", DB_ARRAY_ARRAY_RETURN(1, $p_city_name, $db, "common_code", "code_sub_name", "code_sub", "code = '{$p_state_code}' order by code_sub_name asc"));
+$tpl->setVar("SELECT_CITY_NAME", DB_ARRAY_ARRAY_RETURN(0, $p_city_name, $db, "common_code", "code_sub_name", "code_sub", "code = '{$p_state_code}' order by code_sub_name asc"));
 $tpl->setVar("T_CONTACT_NAME", $p_contact_name);
 $tpl->setVar("T_CONTACT_EMAIL", $p_contact_email);
 $tpl->setVar("T_CONTACT_PHONE", $p_contact_phone);

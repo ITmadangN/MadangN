@@ -122,7 +122,7 @@ $tpl->setVar("T_DESIRED_END_DATE", $p_desired_end_date);
 $tpl->setVar("T_START_DATE", $p_start_date);
 $tpl->setVar("T_END_DATE", $p_end_date);
 $tpl->setVar("SELECT_VALIDITY_PERIOD", ARRAY_ARRAY_RETURN($define_val->DEFINE_validity_period,1,$p_validity_period));
-$tpl->setVar("SELECT_IS_PAID", ARRAY_ARRAY_RETURN($define_val->DEFINE_is_paid, 1, $p_is_active));
+$tpl->setVar("SELECT_IS_PAID", ARRAY_ARRAY_RETURN($define_val->DEFINE_is_paid, 1, $p_is_paid));
 $tpl->setVar("T_PAYMENT_DATE", $p_payment_date);
 $tpl->setVar("T_PAYMENT_AMOUNT", $p_payment_amount);
 $tpl->setVar("T_PAYMENT_METHOD", $p_payment_method);
