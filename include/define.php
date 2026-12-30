@@ -102,7 +102,7 @@ public array $DEFINE_youtube_category2_rogg          = array('','전체','styb',
     public array $DEFINE_business_type = array('','전체','organization','기관단체','build','건축/공사/운송','academy','교육','loan','대출/융자','beauty','미용/뷰티/건강','law','법률','tax','세무/회계','restaurant','식당/카페','visa','이민/비자','travel','여행','medical','의료','etc','기타');
 
     public array $DEFINE_business_s_kind = array('','전체','title','제목','content','내용');
-
+    public array $DEFINE_business_s_kind2 = array('','전체','title','제목','content','내용','company_name','회사이름');
     // public array $DEFINE_business_type = array('','전체','lawyer','변호사','legal_services','법률서비스','translation','번역/공증','architecture','건축/공사.','medical','의료/건강','beauty','미용/패션');
 
     public array $DEFINE_vehicle_dealer_s_kind = array('','전체','name','딜러명','company_name','회사이름','user_id','사용자 id');

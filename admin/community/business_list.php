@@ -77,6 +77,7 @@ $tpl->setVar("S_SELECT_STATE_CODE", DB_ARRAY_ARRAY_RETURN(-1, $s_state_code, $db
 if($s_state_code != "") $tpl->setVar("S_SELECT_CITY_NAME",DB_ARRAY_ARRAY_RETURN(-1,$s_city_name,$db,"common_code","code_sub_name","code_sub_name","code = '{$s_state_code}' order by code_sub_name asc","도시전체"));
 else $tpl->setVar("S_SELECT_CITY_NAME", ARRAY_ARRAY_RETURN($define_val->DEFINE_blank, -1, "","도시선택"));
 $tpl->setVar("S_SELECT_BUSINESS_KIND", ARRAY_ARRAY_RETURN($define_val->DEFINE_business_s_kind, 0, $s_kind));
+$tpl->setVar("S_SELECT_BUSINESS_KIND", ARRAY_ARRAY_RETURN($define_val->DEFINE_business_s_kind2, 0, $s_kind));
 $tpl->setVar("S_KEYWORD",$s_keyword);
 $tpl->setVar("S_SELECT_CNT",ARRAY_ARRAY_RETURN($define_val->DEFINE_list_count,0,$s_cnt));
 
