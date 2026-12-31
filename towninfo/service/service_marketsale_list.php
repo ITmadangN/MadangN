@@ -49,9 +49,11 @@ class service_marketsale_list
 
     private function init() {
 
-        // 커뮤니티 첫화면일 경우                
+        // 커뮤니티 첫화면일 경우
+//        커뮤니티 첫화면 즉 커뮤니티홈이 있을 경우   group by flyer.towninfo_marketsale_flyer_id 는 뻬라
+//        같은 전단지라도 홈에 여러개의 branch 를 보여주고 싶으면 branch.is_default =1 인 것 만큼 보여주면 됨
         if($this->indexYN == 'Y') {
-            $row_sql = "SELECT  
+            $row_sql = "SELECT
                     flyer.towninfo_marketsale_flyer_id,
                     branch.towninfo_marketsale_branch_id,
                     market.towninfo_marketsale_market_id,
@@ -64,62 +66,62 @@ class service_marketsale_list
                     flyer.title,
                     flyer.main_image_url,
                     concat(date_format(flyer.sale_start_date,'%m/%d'),' ~ ',date_format(flyer.sale_end_date,'%m/%d') ) as sale_period
-                       
+
                     FROM towninfo_marketsale_flyer flyer
                     join towninfo_marketsale_branch branch on flyer.towninfo_marketsale_flyer_id = branch.towninfo_marketsale_flyer_id
                     join towninfo_marketsale_market market on market.towninfo_marketsale_market_id = branch.towninfo_marketsale_market_id
 
-                    where flyer.is_active = 1      
+                    where flyer.is_active = 1
                     and ifnull(flyer.main_image_url,'') <> ''
-                    and branch.is_active = 1      
-                    and branch.is_default =1  
-                    and market.is_active = 1      
+                    and branch.is_active = 1
+                    and branch.is_default =1
+                    and market.is_active = 1
 
-                    group by flyer.towninfo_marketsale_flyer_id
+                    -- group by flyer.towninfo_marketsale_flyer_id
                     order by flyer.towninfo_marketsale_flyer_id
             ";
             
-            // 박경원 수정
-            $row_sql = "SELECT  
-                            flyer.towninfo_marketsale_flyer_id,
-
-                            ANY_VALUE(branch.towninfo_marketsale_branch_id) AS towninfo_marketsale_branch_id,
-                            ANY_VALUE(market.towninfo_marketsale_market_id) AS towninfo_marketsale_market_id,
-                            ANY_VALUE(market.market_name) AS market_name,
-                            ANY_VALUE(market.market_logo_url) AS market_logo_url,
-
-                            ANY_VALUE(branch.branch_name) AS branch_name,
-                            ANY_VALUE(branch.state_code) AS state_code,
-                            ANY_VALUE(branch.county_name) AS county_name,
-
-                            ANY_VALUE(flyer.title) AS title,
-                            ANY_VALUE(flyer.main_image_url) AS main_image_url,
-
-                            CONCAT(
-                                DATE_FORMAT(ANY_VALUE(flyer.sale_start_date), '%m/%d'),
-                                ' ~ ',
-                                DATE_FORMAT(ANY_VALUE(flyer.sale_end_date), '%m/%d')
-                            ) AS sale_period
-
-                        FROM towninfo_marketsale_flyer flyer
-
-                        JOIN towninfo_marketsale_branch branch
-                            ON flyer.towninfo_marketsale_flyer_id =
-                               branch.towninfo_marketsale_flyer_id
-
-                        JOIN towninfo_marketsale_market market
-                            ON market.towninfo_marketsale_market_id =
-                               branch.towninfo_marketsale_market_id
-
-                        WHERE flyer.is_active = 1
-                          AND IFNULL(flyer.main_image_url, '') <> ''
-                          AND branch.is_active = 1
-                          AND branch.is_default = 1
-                          AND market.is_active = 1
-
-                        GROUP BY flyer.towninfo_marketsale_flyer_id
-
-                        ORDER BY flyer.towninfo_marketsale_flyer_id";
+//            // 박경원 수정
+//            $row_sql = "SELECT
+//                            flyer.towninfo_marketsale_flyer_id,
+//
+//                            ANY_VALUE(branch.towninfo_marketsale_branch_id) AS towninfo_marketsale_branch_id,
+//                            ANY_VALUE(market.towninfo_marketsale_market_id) AS towninfo_marketsale_market_id,
+//                            ANY_VALUE(market.market_name) AS market_name,
+//                            ANY_VALUE(market.market_logo_url) AS market_logo_url,
+//
+//                            ANY_VALUE(branch.branch_name) AS branch_name,
+//                            ANY_VALUE(branch.state_code) AS state_code,
+//                            ANY_VALUE(branch.county_name) AS county_name,
+//
+//                            ANY_VALUE(flyer.title) AS title,
+//                            ANY_VALUE(flyer.main_image_url) AS main_image_url,
+//
+//                            CONCAT(
+//                                DATE_FORMAT(ANY_VALUE(flyer.sale_start_date), '%m/%d'),
+//                                ' ~ ',
+//                                DATE_FORMAT(ANY_VALUE(flyer.sale_end_date), '%m/%d')
+//                            ) AS sale_period
+//
+//                        FROM towninfo_marketsale_flyer flyer
+//
+//                        JOIN towninfo_marketsale_branch branch
+//                            ON flyer.towninfo_marketsale_flyer_id =
+//                               branch.towninfo_marketsale_flyer_id
+//
+//                        JOIN towninfo_marketsale_market market
+//                            ON market.towninfo_marketsale_market_id =
+//                               branch.towninfo_marketsale_market_id
+//
+//                        WHERE flyer.is_active = 1
+//                          AND IFNULL(flyer.main_image_url, '') <> ''
+//                          AND branch.is_active = 1
+//                          AND branch.is_default = 1
+//                          AND market.is_active = 1
+//
+//                        GROUP BY flyer.towninfo_marketsale_flyer_id
+//
+//                        ORDER BY flyer.towninfo_marketsale_flyer_id";
         }
         else {  // 마켓세일 눌렀을때
             /*
@@ -162,35 +164,36 @@ class service_marketsale_list
            "; 
            */
            
-           $row_sql = "SELECT  
-                    flyer.towninfo_marketsale_flyer_id,
-                    branch.towninfo_marketsale_branch_id,
-                    market.towninfo_marketsale_market_id,
-                    market.market_name,
-                    market.market_logo_url,                  
+//           $row_sql = "SELECT
+//                    flyer.towninfo_marketsale_flyer_id,
+//                    branch.towninfo_marketsale_branch_id,
+//                    market.towninfo_marketsale_market_id,
+//                    market.market_name,
+//                    market.market_logo_url,
+//
+//                    branch.branch_name,
+//                    branch.state_code,
+//                    branch.county_name,
+//                    flyer.title,
+//                    flyer.main_image_url,
+//                    concat(date_format(flyer.sale_start_date,'%m/%d'),' ~ ',date_format(flyer.sale_end_date,'%m/%d') ) as sale_period
+//
+//                    FROM towninfo_marketsale_flyer flyer
+//                    join towninfo_marketsale_branch branch on flyer.towninfo_marketsale_flyer_id = branch.towninfo_marketsale_flyer_id
+//                    join towninfo_marketsale_market market on market.towninfo_marketsale_market_id = branch.towninfo_marketsale_market_id
+//
+//                    where flyer.is_active = 1
+//                    and ifnull(flyer.main_image_url,'') <> ''
+//                    and branch.is_active = 1
+//                    AND branch.is_default = 1
+//                    and market.is_active = 1
+//                    {$this->q_state_code}
+//                    {$this->q_county}
+//                    -- group by flyer.towninfo_marketsale_flyer_id
+//                    order by  market.towninfo_marketsale_market_id,flyer.towninfo_marketsale_flyer_id";
 
-                    branch.branch_name,
-                    branch.state_code,
-                    branch.county_name,
-                    flyer.title,
-                    flyer.main_image_url,
-                    concat(date_format(flyer.sale_start_date,'%m/%d'),' ~ ',date_format(flyer.sale_end_date,'%m/%d') ) as sale_period
-                       
-                    FROM towninfo_marketsale_flyer flyer
-                    join towninfo_marketsale_branch branch on flyer.towninfo_marketsale_flyer_id = branch.towninfo_marketsale_flyer_id
-                    join towninfo_marketsale_market market on market.towninfo_marketsale_market_id = branch.towninfo_marketsale_market_id
-
-                    where flyer.is_active = 1      
-                    and ifnull(flyer.main_image_url,'') <> ''
-                    and branch.is_active = 1      
-                    and market.is_active = 1   
-                    {$this->q_state_code}                       
-                    {$this->q_county} 
-                    group by flyer.towninfo_marketsale_flyer_id
-                    order by flyer.towninfo_marketsale_flyer_id";
-
-           // 박경원 수정         
-           $row_sql = "SELECT  
+//           // 박경원 수정
+           $row_sql = "SELECT
                             flyer.towninfo_marketsale_flyer_id,
 
                             ANY_VALUE(branch.towninfo_marketsale_branch_id) AS towninfo_marketsale_branch_id,
@@ -223,14 +226,14 @@ class service_marketsale_list
 
                         WHERE flyer.is_active = 1
                           AND IFNULL(flyer.main_image_url, '') <> ''
-                          AND branch.is_active = 1                          
+                          AND branch.is_active = 1
                           AND market.is_active = 1
-                          {$this->q_state_code}                       
-                          {$this->q_county} 
+                          {$this->q_state_code}
+                          {$this->q_county}
 
                         GROUP BY flyer.towninfo_marketsale_flyer_id
 
-                        ORDER BY flyer.towninfo_marketsale_flyer_id";             
+                        ORDER BY flyer.towninfo_marketsale_flyer_id";
             
         }
 
