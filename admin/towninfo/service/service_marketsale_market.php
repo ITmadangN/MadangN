@@ -117,6 +117,7 @@ class marketsale_market_list
                 'T_LINK' => $link,
                 'T_IMG' =>  $img,
                 'T_MARKET_NAME' => $row->market_name,
+                'T_MARKET_WEBSITE_URL' => $row->market_website_url,
                 'T_CONTACT_NAME' => $row->contact_name,
                 'T_CREATED_USER' => $row->created_user,
                 'T_CREATE_AT' => DATETOSTRING_USA2($row->created_at,"/"),

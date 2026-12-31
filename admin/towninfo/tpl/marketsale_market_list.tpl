@@ -64,7 +64,8 @@
                         <tr>
                             <th width="8%">번호</th>
                             <th width="15%">로고</th>
-                            <th width="/">마켓명</th>                            
+                            <th width="/">마켓명</th>
+                            <th width="15%">웹사이트</th>
                             <th width="10%">등록자</th>
                             <th width="10%">등록일</th>
                             <th width="10%">현재상태</th>

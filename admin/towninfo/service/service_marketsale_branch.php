@@ -34,6 +34,7 @@ class marketsale_branch_list
     private int $no;
     private string $s_market = "";
     private string $q_market = "";
+    private string $q_state_code = "";
 
     public function __construct(Db $db, define_val $define_val, array $fn_params)
     {
@@ -42,6 +43,7 @@ class marketsale_branch_list
         $this->page = $fn_params['page'];
         $this->s_is_active = $fn_params['s_is_active'];
         $this->s_market = $fn_params['s_market'];
+        $this->s_state_code = $fn_params['s_state_code'];
         $this->s_kind = $fn_params['s_kind'];
         $this->s_keyword = $fn_params['s_keyword'];
         $this->page_set = $fn_params['page_set'];
@@ -56,6 +58,10 @@ class marketsale_branch_list
             $this->q_market = "AND A.towninfo_marketsale_market_id = '{$this->s_market}'";
         }
 
+        if ($this->s_state_code != "-1" && $this->s_state_code != "") {
+
+            $this->q_state_code = "AND A.state_code = '{$this->s_state_code}'";
+        }
         if ($this->s_keyword != "") {
 
             switch ($this->s_kind) {
@@ -84,7 +90,7 @@ class marketsale_branch_list
         $count_sql = "SELECT count(*) as cnt FROM towninfo_marketsale_branch A 
                     left join towninfo_marketsale_flyer B on A.towninfo_marketsale_flyer_id = B.towninfo_marketsale_flyer_id 
                     left join towninfo_marketsale_market C on A.towninfo_marketsale_market_id = C.towninfo_marketsale_market_id
-                    WHERE 1=1 {$this->q_is_active} {$this->q_market} {$this->q_keyword}";
+                    WHERE 1=1 {$this->q_is_active} {$this->q_market} {$this->q_state_code} {$this->q_keyword}";
 
         $pagination = new Pagination(
             $this->db,
@@ -101,11 +107,11 @@ class marketsale_branch_list
         $row_sql = "SELECT A.*, B.title, C.market_logo_url, C.market_name FROM towninfo_marketsale_branch A 
                     left join towninfo_marketsale_flyer B on A.towninfo_marketsale_flyer_id = B.towninfo_marketsale_flyer_id 
                     left join towninfo_marketsale_market C on A.towninfo_marketsale_market_id = C.towninfo_marketsale_market_id
-                    WHERE 1=1 {$this->q_is_active} {$this->q_market} {$this->q_keyword}";
+                    WHERE 1=1 {$this->q_is_active} {$this->q_market} {$this->q_state_code} {$this->q_keyword}";
         $row_sql .= " order by towninfo_marketsale_branch_id desc Limit " . $pagination->limit_regno . ", " . $pagination->page_set;
 
         $this->db->query($row_sql);
-
+        saveLog("$row_sql : ",$row_sql);
         $this->make_data();
 
         $this->navigation_text = "Total(" . number_format($pagination->getTotal(), 0) . ") [Page : " . number_format($this->page, 0) . "/" . number_format($pagination->getTotalPage(), 0) . "]";

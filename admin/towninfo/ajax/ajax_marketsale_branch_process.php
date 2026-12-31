@@ -26,6 +26,7 @@ if ($ac == "marketsale_branch_list") {
         "page" => $_GET['page'] ?? 1,
         "s_is_active" => $_GET['s_is_active'] ?? "",
         "s_market" => $_GET['s_market'] ?? "",
+        "s_state_code" => $_GET['s_state_code'] ?? "",
         "s_kind" => $_GET['s_kind'] ?? "",
         "s_keyword" => $_GET['s_keyword'] ?? "",
         "page_set" => $_GET['s_cnt'] ? (int)$_GET['s_cnt'] : 10,

@@ -22,6 +22,12 @@
                                             </select>
                                         </div>
                                         <div class="me-2">
+                                            <select class="form-control select-style-1" name="s_state_code"
+                                                    id="s_state_code">
+                                                {{S_SELECT_STATE_CODE}}
+                                            </select>
+                                        </div>
+                                        <div class="me-2">
                                             <select class="form-control select-style-1" name="s_kind" id="s_kind">
                                                 {{S_SELECT_MARKETSALE_BRANCH_KIND}}
                                             </select>

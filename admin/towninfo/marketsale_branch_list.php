@@ -28,6 +28,7 @@ $tpl->setFile("main", "marketsale_branch_list.tpl");
 
 $tpl->setVar("S_SELECT_S_IS_ACTIVE",ARRAY_ARRAY_RETURN($define_val->DEFINE_is_active,-1,"","Active 여부"));
 $tpl->setVar("S_SELECT_MARKET", DB_ARRAY_MARKET_RETURN(-1, '', $db, "마켓"));
+$tpl->setVar("S_SELECT_STATE_CODE", DB_ARRAY_ARRAY_RETURN(-1, "", $db, "common_code", "code_sub_name", "code_sub", "code = 'state' order by sort asc","주선택"));
 $tpl->setVar("S_SELECT_MARKETSALE_BRANCH_KIND", ARRAY_ARRAY_RETURN($define_val->DEFINE_marketsale_branch_s_kind, 0, ""));
 $tpl->setVar("S_SELECT_CNT", ARRAY_ARRAY_RETURN($define_val->DEFINE_list_count, 0, ""));
 

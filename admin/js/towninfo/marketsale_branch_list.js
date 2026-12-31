@@ -15,6 +15,7 @@ function GET_PAGE() {
             page: g_page,
             s_is_active : $("#s_is_active").val(),
             s_market: $("#s_market").val(),
+            s_state_code: $("#s_state_code").val(),
             s_kind: $("#s_kind").val(),
             s_keyword: $("#s_keyword").val(),
             s_cnt: $("#s_cnt").val()
