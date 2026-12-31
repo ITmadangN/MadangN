@@ -136,8 +136,10 @@ class marketsale_branch_list
                 'T_MARKET_NAME' =>  $row->market_name,
                 'T_BRANCH_NAME' => $row->branch_name,
                 'T_STATE_CODE' => $row->state_code,
+                'T_STATE_NAME' => $row->state_name,
                 'T_COUNTY_NAME' => $row->county_name,
                 'T_CITY_NAME' => $row->city_name,
+                'T_WEEKLY_ADS_FLYER_SITE' => $row->weekly_ads_flyer_site,
                 'T_ACTIVE_IMG' => $is_active_img,
                 'T_IS_ACTIVE' => ARRAY_RETURN($this->define_val->DEFINE_is_active, $row->is_active)
             );

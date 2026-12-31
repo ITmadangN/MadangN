@@ -77,8 +77,10 @@
                             <th width="20%">마켓명</th>
                             <th width="/">지점명</th>
                             <th width="10%">주</th>
+                            <th width="10%"></th>
                             <th width="10%">카운티</th>
                             <th width="10%">도시</th>
+                            <th width="10%">주간 광고 전단지</th>
                             <th width="10%">현재상태</th>
                         </tr>
                         </thead>
