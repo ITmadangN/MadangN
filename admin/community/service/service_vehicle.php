@@ -102,7 +102,7 @@ class vehicle_list
                     break;
             }
 
-            $temp = addslashes($this->s_keyword) . "%";
+            $temp = "%".addslashes($this->s_keyword) . "%";
             $this->q_keyword = "AND $column like '$temp'";
 
             if($this->s_kind == "") {

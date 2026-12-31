@@ -117,7 +117,7 @@ class recruit_list
         $row_sql .= " order by A.created_at desc Limit ".$pagination->limit_regno.", ".$pagination->page_set;
 
         $this->db->query($row_sql);
-
+//        saveLog("sql" , $row_sql);
         $this->make_data();
 
         $this->navigation_text = "총 (".number_format($pagination->getTotal(),0).")개 [전체 :".number_format($this->page,0)."/".number_format($pagination->getTotalPage(),0)."] 페이지";

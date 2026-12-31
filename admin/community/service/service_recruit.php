@@ -99,7 +99,7 @@ class recruit_list
                 case "company_name": $column = "A.company_name"; break;
             }
 
-            $temp = $this->s_keyword."%";
+            $temp = "%".$this->s_keyword."%";
             $this->q_keyword = "AND $column like '$temp'";
 
             if($this->s_kind == "") {

@@ -105,32 +105,33 @@ class vehicle_dealer_pay_list
 
                 case "company_name":
                     $column = "B.company_name";                    
-                    $temp = addslashes($this->s_keyword) . "%";
+                    $temp = "%".addslashes($this->s_keyword) . "%";
                     break;
                 case "user_id":
                     $column = "B.user_id";
-                    $temp = addslashes($this->s_keyword);
+                    $temp = "%".addslashes($this->s_keyword);
                     break;    
                 case "contact_name":
                     $column = "B.contact_name";
-                    $temp = addslashes($this->s_keyword) . "%";
+                    $temp = "%".addslashes($this->s_keyword) . "%";
                     break;
-                case "desired_start_date":
-                    $column = "A.desired_start_date";
-                    $temp = addslashes($this->s_keyword);
-                    break;
-                case "start_date":
-                    $column = "A.start_date";
-                    $temp = addslashes($this->s_keyword);
-                    break;
+//                case "desired_start_date":
+//                    $column = "A.desired_start_date";
+//                    $temp = addslashes($this->s_keyword);
+//                    break;
+//                case "start_date":
+//                    $column = "A.start_date";
+//                    $temp = addslashes($this->s_keyword);
+//                    break;
             }
             
             $this->q_keyword = "AND $column like '$temp'";
 
             if($this->s_kind == "") {
             
-                $temp = addslashes($this->s_keyword) . "%";
-                $this->q_keyword = "AND (B.company_name like '$temp' OR B.contact_name like '$temp' or A.desired_start_date like '$temp' OR A.start_date like '$temp')";
+                $temp = addslashes("%".$this->s_keyword) . "%";
+//                $this->q_keyword = "AND (B.company_name like '$temp' OR B.contact_name like '$temp' or A.desired_start_date like '$temp' OR A.start_date like '$temp')";
+                $this->q_keyword = "AND (B.company_name like '$temp' OR B.contact_name like '$temp' or B.user_id like '$temp' )";
             }
         }
 
@@ -174,7 +175,7 @@ class vehicle_dealer_pay_list
         $row_sql .= " Limit " . $pagination->limit_regno . ", " . $pagination->page_set;
 
         $this->db->query($row_sql);
-
+//        saveLog("sql" , $row_sql);
         $this->make_data();
 
         $this->navigation_text = "Total(" . number_format($pagination->getTotal(), 0) . ") [Page : " . number_format($this->page, 0) . "/" . number_format($pagination->getTotalPage(), 0) . "]";
